@@ -1,4 +1,6 @@
-﻿namespace INetz.Games.Mobile;
+﻿using INetz.Games.Mobile.Games.Sha.Views;
+
+namespace INetz.Games.Mobile;
 
 public partial class MainPage : ContentPage
 {
@@ -19,5 +21,10 @@ public partial class MainPage : ContentPage
 			CounterBtn.Text = $"Clicked {count} times";
 
 		SemanticScreenReader.Announce(CounterBtn.Text);
+	}
+
+	private async void OnShaBoardPreviewClicked(object? sender, EventArgs e)
+	{
+		await Shell.Current.GoToAsync(nameof(ShaBoardPreviewPage));
 	}
 }

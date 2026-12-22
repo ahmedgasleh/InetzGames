@@ -23,8 +23,10 @@ rules.
 **Context:** The Sha library contains topology, immutable game-state data
 models, placement and movement transitions, capture execution, and
 pending-capture state. It has no dependency on MAUI, persistence, networking,
-or other platform services. The Sha test project references the Sha library;
-no other project references have been added.
+or other platform services. The Sha test project and mobile presentation
+project reference the Sha library; the mobile layer reads immutable board
+snapshots and static topology without adding presentation dependencies to the
+engine.
 
 ## DEC-003 - Reuse the same engine for local and server play
 
@@ -53,11 +55,13 @@ verification of traditional rules.
 
 ## DEC-005 - Require Somali and English localization
 
-**Status:** Accepted requirement; not yet implemented  
+**Status:** Accepted requirement; preview labels localized in Somali and English
 **Decision:** Support Somali (`so`) and English (`en`). Do not hardcode
 user-facing strings when implementing localized features.  
 **Context:** The current MAUI starter page still contains template text and
-does not constitute a localized product experience.
+does not constitute a localized product experience. The Sha board preview
+uses Somali and English resources; this does not localize the existing
+starter page or represent a complete product localization.
 
 ## DEC-006 - Keep financial authority on the server
 

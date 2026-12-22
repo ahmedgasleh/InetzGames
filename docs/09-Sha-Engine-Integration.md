@@ -2,15 +2,17 @@
 
 ## Status and boundaries
 
-`INetz.Games.Sha` is a pure .NET 10 game library. A MAUI ViewModel can own the
-current immutable `ShaGameState`, query the engine for available actions,
-submit a user-selected action, and replace its snapshot only after success.
-The ViewModel should present the returned state; it must not reproduce board
-connectivity, formation, turn, capture, or winning rules.
+`INetz.Games.Sha` is a pure .NET 10 game library. The MAUI app references the
+library. A MAUI ViewModel can own the current immutable `ShaGameState`, query
+the engine for available actions, submit a user-selected action, and replace
+its snapshot only after success. The ViewModel should present the returned
+state; it must not reproduce board connectivity, formation, turn, capture, or
+winning rules.
 
-The mobile application does not yet reference or consume the Sha library.
-This guide documents its current public API for a separately approved MAUI
-integration step. No MAUI, UI, platform, persistence, or networking dependency
+The current mobile usage is limited to the presentation-only board preview
+documented in [Sha Mobile Board Preview](10-Sha-Mobile-Board.md). It displays
+empty and legally constructed occupied board snapshots but does not execute
+gameplay from the UI. No MAUI, platform, persistence, or networking dependency
 is introduced by the engine or its tests.
 
 ## Create a game

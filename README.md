@@ -25,7 +25,8 @@ Somali-speaking communities.
 - **Domino** - two-player game; planned.
 
 The catalogue describes product scope; the Sha implementation status is
-summarized below. The current mobile page and API are starter templates.
+summarized below. The mobile app retains its starter counter page and now
+includes a presentation-only Sha board preview; it is not a playable game UI.
 
 ## Solution structure
 
@@ -44,9 +45,10 @@ placement, movement, formation detection, initial and normal capture
 execution, turn transitions, confirmed losing-condition evaluation, and
 diagnostics for unresolved blocked/no-target states. It does not resolve
 unconfirmed rules such as draws or blocked movement with more than three
-pieces. There is no game board UI, authentication, multiplayer, wallet,
-payment flow, or persistence layer. The Sha test project references the Sha
-library; no other project references were introduced. See
+pieces. The mobile project references the Sha library to render its board
+topology and immutable occupancy in a navigable development preview. There is
+no playable game UI, authentication, multiplayer, wallet, payment flow, or
+persistence layer. The Sha test project also references the Sha library. See
 [System Architecture](docs/02-System-Architecture.md) for the implemented
 and intended boundaries and [Development Roadmap](docs/03-Development-Roadmap.md)
 for planned milestones.
@@ -79,3 +81,4 @@ Repository-wide development constraints are in [AGENTS.md](AGENTS.md).
 - [Sha Board Definition](docs/07-Sha-Board-Definition.md)
 - [Sha Test Scenarios](docs/08-Sha-Test-Scenarios.md)
 - [Sha Engine Integration Guide](docs/09-Sha-Engine-Integration.md)
+- [Sha Mobile Board Preview](docs/10-Sha-Mobile-Board.md)
