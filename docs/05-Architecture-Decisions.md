@@ -94,3 +94,34 @@ step.
 **Context:** The machine has .NET SDKs 6.0.428, 8.0.415, 9.0.313, 10.0.203,
 and 11.0.101 installed and currently selects 11.0.101. See
 [Baseline Verification](04-Baseline-Verification.md).
+
+## DEC-009 - Start a Sha rematch with the confirmed previous winner
+
+**Status:** Implemented in the local mobile game lifecycle
+
+**Decision:** When a completed game has an engine-confirmed winner, that
+player starts the next game. An active or unresolved game has no winner for
+this purpose; abandoning it requires confirmation and a fresh explicit
+starting-player selection.
+
+**Context:** The application reads `Outcome.Winner` from the immutable
+completed engine state and passes that player identity to
+`ShaGameState.CreateNew`. It does not infer a winner from piece counts,
+diagnostics, or an unfinished game. The game engine remains responsible for
+game outcomes; the mobile layer handles rematch flow.
+
+## Step 05A local game lifecycle
+
+The local gameplay page preserves the completed engine snapshot, board,
+counts, outcome reason, and normal application navigation. Its Play Again
+action creates a fresh state using only the completed outcome's confirmed
+winner. A confirmed restart during active or diagnostically unresolved play
+abandons the state and returns to explicit starter selection; cancellation
+does not mutate the game. There is no game-history persistence or automatic
+resignation.
+
+Language changes continue to refresh presentation resources without
+recreating active or completed game state. See
+[Sha Mobile Board Preview](10-Sha-Mobile-Board.md) and the
+[offline prototype verification guide](12-Sha-Offline-Prototype-Verification.md)
+for behavior and manual checks.

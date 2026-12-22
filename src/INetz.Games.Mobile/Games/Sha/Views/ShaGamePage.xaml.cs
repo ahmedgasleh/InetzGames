@@ -50,10 +50,9 @@ public partial class ShaGamePage : ContentPage
 
     private async void OnStartOrRestartClicked(object? sender, EventArgs e)
     {
-        var discardConfirmed = false;
         if (_viewModel.HasActiveGame)
         {
-            discardConfirmed = await DisplayAlertAsync(
+            var discardConfirmed = await DisplayAlertAsync(
                 ShaGameLabels.Get("RestartConfirmationTitle"),
                 ShaGameLabels.Get("RestartConfirmationMessage"),
                 ShaGameLabels.Get("RestartConfirmationAccept"),
@@ -62,9 +61,18 @@ public partial class ShaGamePage : ContentPage
             {
                 return;
             }
+
+            _viewModel.AbandonActiveGame();
+            return;
         }
 
-        _viewModel.StartNewGame(discardConfirmed);
+        if (_viewModel.IsGameCompleted)
+        {
+            _viewModel.StartRematch();
+            return;
+        }
+
+        _viewModel.StartSelectedGame();
     }
 
     private void OnBoardPositionSelected(

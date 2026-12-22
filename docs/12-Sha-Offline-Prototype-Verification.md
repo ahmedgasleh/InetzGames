@@ -1,0 +1,125 @@
+# Sha Offline Prototype Verification
+
+## Status
+
+This guide is the repeatable manual checklist prepared for Step 05B. The
+Windows and Android application scenarios below have not been run; none is
+marked as passed. Record the device, OS, build, date, and observed result for
+each run. Automated builds and engine tests are reported separately and do
+not establish that the UI behaves correctly.
+
+The application has previously required selecting `INetz.Games.Mobile` as
+the MAUI startup project before launch. If the IDE reports no startup project,
+select the existing mobile project and Windows or Android target; do not
+recreate the solution or projects.
+
+## Environment record
+
+| Field | Record |
+| --- | --- |
+| Tester and date | Not run |
+| Commit or working-tree revision | Not run |
+| IDE and version | Not run |
+| Target device/emulator and OS | Not run |
+| Selected language | Not run |
+| Result and notes | Not run |
+
+## Windows and Android launch
+
+For each available target:
+
+1. Select `INetz.Games.Mobile` as the startup project and launch the app.
+2. Verify Home opens, Sha routes to the existing game page, and Settings
+   remains accessible through the existing application navigation.
+3. Repeat on Windows Local Machine and an Android device or emulator when
+   available. Record unavailable targets as not run rather than passed.
+
+## Board and complete-game interaction
+
+1. Check the original alternating light/dark board, ivory and terracotta
+   pieces, player panels, responsive square layout, and absence of visible
+   connection lines.
+2. Resize the Windows window through narrow and wide layouts. On Android,
+   check the available screen sizes and orientations. Verify text wraps,
+   controls remain reachable, and the board remains square and tappable.
+3. Start games separately with PlayerOne and PlayerTwo. Place all 24 pieces
+   in alternating turns. Verify board occupancy, the two 12-piece
+   allocations, turn indicators, placement progress, and phase prompts.
+4. Include placements that make both players form a valid three-piece
+   formation, in either first-formation order. Verify initial captures follow
+   the engine's entitlement and ordering. Repeat with only one qualifying
+   player, and with neither qualifying to exercise the documented fallback.
+5. In normal movement, verify own-piece selection, legal connected moves,
+   rejected movement without state loss, capture prompting, a completed
+   capture, and the next turn. Verify a new formation can earn a capture
+   again after being broken and restored. Check that capturing a piece in an
+   existing formation is allowed by the engine.
+6. Exercise a recurring double-formation strategy. Verify each newly formed
+   formation permits its engine-reported capture and that the opposing player
+   continues to receive normal turns; do not treat the strategy as a
+   guaranteed win.
+7. Reach confirmed completed outcomes for each possible winner. Verify the
+   winner and reason come from the engine, final board and piece counts stay
+   visible, and board interaction is disabled.
+
+## Rematch and restart lifecycle
+
+1. After a PlayerOne win, choose Play Again. Verify PlayerOne starts the new
+   placement phase. Repeat after a PlayerTwo win and verify PlayerTwo starts.
+2. For each rematch, verify the board is empty, both players have 12 unplaced
+   pieces, identities and visual piece ownership are unchanged, and the
+   previous outcome, capture entitlement, pending capture, selection, and
+   diagnostic feedback do not carry over.
+3. During an active game, invoke New Game and cancel. Verify the entire
+   current snapshot and presentation remain unchanged, including board,
+   current player, selected piece, and any pending capture.
+4. Invoke New Game again and confirm. Verify the old game is abandoned
+   without a winner or loss, the board is not replaced with a fresh game yet,
+   and the starter must be explicitly selected before starting.
+5. Repeat confirmation and cancellation from an unresolved diagnostic state.
+   Verify there is no winner-based rematch, inferred draw, turn skip, or
+   automatic board change.
+
+## Language and saved preference
+
+1. Switch between English and Soomaali from Settings. Check navigation,
+   player/status panels, phase instructions, errors, confirmed outcomes,
+   restart confirmation, Play Again, and previous-winner feedback.
+2. Change language during an active game with a selected piece and during a
+   pending capture. Verify the language changes but the game, selection,
+   current player, board, and entitlement are preserved.
+3. Change language on a completed game. Verify its final board and confirmed
+   outcome remain unchanged and Play Again still uses the same winner.
+4. Close and relaunch the app after selecting each language. Verify the saved
+   preference is restored. Check for clipping or overlap on small layouts.
+5. Somali text is provisional. Record terminology or phrasing concerns for
+   native-speaker review rather than silently treating translation as
+   approved.
+
+## Reproduce the unresolved Seed 31 state
+
+Use the recorded legal action sequence in
+[Sha Engine Integration - Reproduced unresolved blocked state](09-Sha-Engine-Integration.md#reproduced-unresolved-blocked-state).
+After the final initial captures, verify the app presents the
+`BlockedMovementRuleUnresolved` diagnostic with PlayerTwo unable to move
+while holding more than three pieces. Verify the board is unchanged and
+read-only, no winner or draw is shown, no turn is skipped, and no rematch is
+offered. Use the confirmed New Game flow to abandon this state and choose an
+explicit starter.
+
+## Results
+
+| Scenario | Automated or manual | Result |
+| --- | --- | --- |
+| Windows launch and board interaction | Manual | Not run |
+| Android launch and board interaction | Manual | Not run |
+| Placement and initial-capture ordering | Manual | Not run |
+| Movement, recurring formation, and capture | Manual | Not run |
+| Completed outcome and PlayerOne winner rematch | Manual | Not run |
+| PlayerTwo winner rematch | Manual | Not run |
+| Active-game restart cancellation and confirmation | Manual | Not run |
+| Unresolved Seed 31 handling | Manual | Not run |
+| Language switching, state preservation, and preference restoration | Manual | Not run |
+
+Automated validation results for Step 05A are recorded in the completion
+report and are not represented as manual runtime results.

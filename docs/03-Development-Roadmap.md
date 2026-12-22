@@ -96,22 +96,34 @@ and request confirmation before encoding them.
    [Somali Translation Review](11-Somali-Translation-Review.md). Runtime
    language-switch verification remains blocked until a MAUI startup project
    is configured.
-14. **Resolve remaining Sha requirements.** Seek expert/product-owner
+14. **Step 05A - Complete the local Sha game lifecycle (implemented;
+   runtime verification pending).** Preserve confirmed outcomes and final
+   boards, offer a rematch with the previous winner starting, and require
+   explicit starter selection after a confirmed active-game abandonment.
+   Unresolved games do not produce a winner. See
+   [Sha Mobile Board Preview](10-Sha-Mobile-Board.md) and the
+   [offline prototype verification guide](12-Sha-Offline-Prototype-Verification.md).
+15. **Step 05B - Verify the offline Sha prototype.** Run the repeatable
+   Windows and Android scenarios in the offline verification guide, including
+   board interaction, completed-game rematches, restart cancellation,
+   localization, and the recorded Seed 31 unresolved state. Keep manual
+   results distinct from automated test results.
+16. **Resolve remaining Sha requirements.** Seek expert/product-owner
    verification for the listed open rules and any additional edge cases.
    Record decisions before using the unresolved cases as implementation
    requirements. The approved placement, movement, and capture subsets do
    not resolve other rules.
-15. **Continue implementing confirmed Sha gameplay.** Through separately
+17. **Continue implementing confirmed Sha gameplay.** Through separately
    approved steps, extend the UI-, persistence-, and network-independent
    engine and add automated tests for agreed behavior; do not infer answers
    to unresolved rules.
-16. **Build the Sha mobile experience.** Present the confirmed game in MAUI,
+18. **Build the Sha mobile experience.** Present the confirmed game in MAUI,
    with Somali and English localization and no hardcoded user-facing strings.
    Reuse the same engine for local single-player play.
-17. **Add backend-authoritative multiplayer.** After a separately approved
+19. **Add backend-authoritative multiplayer.** After a separately approved
    scope, host multiplayer game state and rule enforcement on the backend
    using the same game engine. Do not trust client-reported game outcomes.
-18. **Plan later catalogue games.** Define and approve separate requirements
+20. **Plan later catalogue games.** Define and approve separate requirements
    and scopes for 4Deks and Domino before adding game modules or implementing
    their rules.
 

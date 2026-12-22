@@ -19,7 +19,10 @@ or its tests.
 ## Create a game
 
 The caller supplies the starting player explicitly. First-game starter
-selection and previous-game winner policy are not implemented by the engine.
+selection remains a presentation-layer choice. The engine does not store or
+select a previous-game winner; the mobile app's rematch flow reads the
+confirmed winner from the immediately preceding completed outcome and passes
+that identity to `CreateNew`.
 
 ```csharp
 var engine = new ShaGameEngine();

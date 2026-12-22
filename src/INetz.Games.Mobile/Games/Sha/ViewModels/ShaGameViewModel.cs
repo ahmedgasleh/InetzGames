@@ -55,13 +55,23 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
         }
     }
 
-    public bool CanStartGame => _selectedStartingPlayer.HasValue;
+    public bool CanStartGame =>
+        HasActiveGame
+        || CanStartRematch
+        || (_gameState is null && _selectedStartingPlayer.HasValue);
+
+    public bool CanChooseStartingPlayer => _gameState is null;
 
     public bool HasGame => _gameState is not null;
 
     public bool HasActiveGame => _gameState is not null && !_gameState.Outcome.IsCompleted;
 
     public bool IsGameCompleted => _gameState?.Outcome.IsCompleted == true;
+
+    public bool CanStartRematch =>
+        IsGameCompleted
+        && _gameState?.Outcome.Winner is ShaPlayerId winner
+        && winner.IsSupported();
 
     public bool IsPlacementPhase => _gameState?.Phase == ShaGamePhase.Placement;
 
@@ -150,7 +160,12 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
             : ShaGameLabels.Get("ChooseStarterPrompt");
 
     public string StartGameButtonText =>
-        ShaGameLabels.Get(HasActiveGame ? "NewGame" : "StartGame");
+        ShaGameLabels.Get(
+            HasActiveGame
+                ? "NewGame"
+                : CanStartRematch
+                    ? "PlayAgain"
+                    : "StartGame");
 
     public string CurrentPlayerText =>
         _gameState is null
@@ -255,6 +270,11 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
             throw new ArgumentOutOfRangeException(nameof(playerId), playerId, "Unsupported Sha player.");
         }
 
+        if (!CanChooseStartingPlayer)
+        {
+            return;
+        }
+
         if (_selectedStartingPlayer == playerId)
         {
             return;
@@ -268,11 +288,26 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
         SetActionFeedback(null);
     }
 
-    public bool StartNewGame(bool activeGameDiscardConfirmed)
+    public bool AbandonActiveGame()
     {
-        if (HasActiveGame && !activeGameDiscardConfirmed)
+        if (!HasActiveGame)
         {
-            SetActionFeedback("RestartConfirmationMessage");
+            return false;
+        }
+
+        _gameState = null;
+        _selectedStartingPlayer = null;
+        _selectedPosition = null;
+        SetActionFeedback(null);
+        OnPropertyChanged(nameof(SelectedStartingPlayer));
+        NotifyGameStateChanged();
+        return true;
+    }
+
+    public bool StartSelectedGame()
+    {
+        if (_gameState is not null)
+        {
             return false;
         }
 
@@ -282,11 +317,36 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
             return false;
         }
 
+        CreateNewGame(startingPlayer, feedbackResourceKey: null);
+        return true;
+    }
+
+    public bool StartRematch()
+    {
+        if (!CanStartRematch || _gameState is null)
+        {
+            return false;
+        }
+
+        var winner = _gameState.Outcome.Winner
+            ?? throw new InvalidOperationException("A completed Sha game must have a winner.");
+        if (!winner.IsSupported())
+        {
+            throw new InvalidOperationException("A completed Sha game must have a supported winner.");
+        }
+
+        _selectedStartingPlayer = winner;
+        OnPropertyChanged(nameof(SelectedStartingPlayer));
+        CreateNewGame(winner, "PreviousWinnerStarts");
+        return true;
+    }
+
+    private void CreateNewGame(ShaPlayerId startingPlayer, string? feedbackResourceKey)
+    {
         _gameState = ShaGameState.CreateNew(startingPlayer);
         _selectedPosition = null;
-        SetActionFeedback(null);
+        SetActionFeedback(feedbackResourceKey);
         NotifyGameStateChanged();
-        return true;
     }
 
     public void HandlePositionSelected(ShaPosition position)
@@ -476,6 +536,10 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(HasGame));
         OnPropertyChanged(nameof(HasActiveGame));
         OnPropertyChanged(nameof(IsGameCompleted));
+        OnPropertyChanged(nameof(CanStartRematch));
+        OnPropertyChanged(nameof(CanStartGame));
+        OnPropertyChanged(nameof(CanChooseStartingPlayer));
+        OnPropertyChanged(nameof(StartingPlayerText));
         OnPropertyChanged(nameof(IsPlacementPhase));
         OnPropertyChanged(nameof(CanInteractWithBoard));
         OnPropertyChanged(nameof(IsBoardInputTransparent));

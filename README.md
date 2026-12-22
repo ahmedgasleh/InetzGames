@@ -29,6 +29,10 @@ summarized below. The mobile app retains its starter counter page and includes
 both a read-only board preview and a local two-player Sha gameplay prototype.
 Its Settings page lets users choose Somali or English; the selection is
 persisted locally and can be changed without restarting an active Sha game.
+Completed local games retain their final board and offer a rematch started by
+the confirmed previous winner. See the [offline prototype verification
+guide](docs/12-Sha-Offline-Prototype-Verification.md) for repeatable manual
+checks; these checks have not been run on a device.
 
 ## Solution structure
 
@@ -88,3 +92,4 @@ Repository-wide development constraints are in [AGENTS.md](AGENTS.md).
 - [Sha Engine Integration Guide](docs/09-Sha-Engine-Integration.md)
 - [Sha Mobile Board Preview](docs/10-Sha-Mobile-Board.md)
 - [Somali Translation Review](docs/11-Somali-Translation-Review.md)
+- [Sha Offline Prototype Verification](docs/12-Sha-Offline-Prototype-Verification.md)

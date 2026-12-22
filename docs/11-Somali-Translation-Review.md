@@ -7,10 +7,10 @@ No native-speaker or experienced-player review has been performed. This
 document records the current wording for a future review; it is not a
 translation approval.
 
-The resource audit found 15 matching application keys and 59 matching Sha
-keys. There were no missing or extra Somali keys, empty translations, or
-format-placeholder mismatches. Placeholder checks establish structural
-consistency only, not translation quality.
+The Step 04D resource audit found 15 matching application keys and 59
+matching Sha keys. Step 05A adds two matching Sha keys. Resource and
+placeholder consistency is rechecked as part of that step; structural checks
+do not establish translation quality.
 
 ## Application resources
 
@@ -60,6 +60,8 @@ consistency only, not translation quality.
 | StartingPlayerText | Starting player: {0} | Ciyaaryahanka bilaabaya: {0} | Provisional |
 | StartGame | Start game | Bilow ciyaarta | Provisional |
 | NewGame | New game | Ciyaar cusub | Provisional |
+| PlayAgain | Play again | Ciyaar mar kale | Provisional |
+| PreviousWinnerStarts | The previous game's winner places first. | Guuleystihii ciyaartii hore ayaa marka hore dhigaya. | Provisional |
 | CurrentPlayerText | Current player: {0} | Waa wareegga: {0} | Provisional |
 | PieceCounts | {0}: {1} on board, {2} unplaced   {3}: {4} on board, {5} unplaced | {0}: {1} loox saaran, {2} aan la dhigin   {3}: {4} loox saaran, {5} aan la dhigin | Provisional |
 | PlacementInstruction | {0}: place a piece. | {0}: dhig hal xabbo. | Provisional |

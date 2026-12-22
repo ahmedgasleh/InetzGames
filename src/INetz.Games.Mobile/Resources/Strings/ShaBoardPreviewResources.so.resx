@@ -84,6 +84,12 @@
   <data name="NewGame" xml:space="preserve">
     <value>Ciyaar cusub</value>
   </data>
+  <data name="PlayAgain" xml:space="preserve">
+    <value>Ciyaar mar kale</value>
+  </data>
+  <data name="PreviousWinnerStarts" xml:space="preserve">
+    <value>Guuleystihii ciyaartii hore ayaa marka hore dhigaya.</value>
+  </data>
   <data name="CurrentPlayerText" xml:space="preserve">
     <value>Waa wareegga: {0}</value>
   </data>

@@ -160,8 +160,10 @@
                 <Button x:Name="SettingsButton"
                         Clicked="OnSettingsClicked" />
                 <Button Text="{Binding PlayerOneLabel}"
+                        IsEnabled="{Binding CanChooseStartingPlayer}"
                         Clicked="OnPlayerOneSelected" />
                 <Button Text="{Binding PlayerTwoLabel}"
+                        IsEnabled="{Binding CanChooseStartingPlayer}"
                         Clicked="OnPlayerTwoSelected" />
                 <Button Text="{Binding StartGameButtonText}"
                         IsEnabled="{Binding CanStartGame}"

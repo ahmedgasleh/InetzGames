@@ -120,17 +120,29 @@ was completed and asks for an opposing piece. Initial captures retain their
 separate engine-provided phase instruction.
 
 Completed games show the engine-reported winner and localized confirmed
-outcome reason while retaining the final board and counts. Engine diagnostics
-show the unresolved situation without assigning a winner, drawing the game,
-skipping a turn, or altering state. Existing localized action-error feedback
-remains non-modal. English resources provide the fallback/source text, while
-Somali player/status strings remain provisional and require native-speaker
-review; see [Somali Translation Review](11-Somali-Translation-Review.md).
+outcome reason while retaining the final board and counts. The Play Again
+action uses only that completed outcome's confirmed winner as the next
+starting player. It creates a new immutable state with an empty board, 12
+unplaced pieces per player, and fresh capture and outcome state; the engine
+player identity and its visual piece ownership remain unchanged. No rematch
+is started automatically.
 
-The local players must explicitly select which seat starts before pressing
-Start. The game then begins empty in placement phase with 12 unplaced pieces
-per player. Starting again during an unfinished game prompts for confirmation;
-there is no automatic starter choice.
+Engine diagnostics show the unresolved situation without assigning a winner,
+drawing the game, skipping a turn, or altering state. Existing localized
+action-error feedback remains non-modal. English resources provide the
+fallback/source text, while Somali player/status strings remain provisional
+and require native-speaker review; see
+[Somali Translation Review](11-Somali-Translation-Review.md).
+
+Before a first game, the local players explicitly select which seat starts.
+The game then begins empty in placement phase with 12 unplaced pieces per
+player. Starting a new game during active play, including an unresolved
+diagnostic state, prompts for confirmation. Cancel preserves the current
+state. Confirming abandons the current game without recording a result and
+returns to starter selection; a fresh game is created only after the players
+choose a starter. A completed game instead offers Play Again, which uses the
+confirmed previous winner. The UI does not infer a starter from an abandoned
+or unresolved game.
 
 The board remains in the flexible center row between the compact player
 panels, phase/status text, and controls. Its existing geometry preserves a
@@ -190,17 +202,27 @@ Somali gameplay copy is provisional and requires native-speaker review.
 5. Complete a formation and verify the capture instruction, active player,
    feedback, captured-piece count, and subsequent turn follow the engine.
 6. Reach a confirmed outcome and verify the winner, reason, final board, and
-   counts. Inspect unresolved diagnostic states and verify they remain
-   read-only without a fabricated result.
-7. Attempt a new game during active play and cancel, then confirm restart.
-   Verify completed games do not accept input.
-8. Resize the window and repeat coordinate-sensitive taps near board edges
+   counts. Verify the board is read-only and Play Again is available.
+7. Complete separate games with PlayerOne and PlayerTwo as winners. For each,
+   select Play Again and verify that the confirmed winner becomes the starter,
+   both player identities and piece ownership remain unchanged, the board is
+   empty, both players have 12 unplaced pieces, and old captures, selection,
+   diagnostics, and outcome feedback are cleared.
+8. During active play, attempt New Game and cancel. Verify the complete game
+   state, board, selected piece, turn, and pending capture are unchanged.
+   Confirm New Game and verify the abandoned game has no result, both starter
+   choices are available, and no new board state is created until one player
+   is explicitly selected and Start is pressed.
+9. Inspect unresolved diagnostic states and verify they remain read-only,
+   show no winner or draw, and cannot offer a winner-based rematch. Confirm
+   New Game and verify explicit starter selection is required.
+10. Resize the window and repeat coordinate-sensitive taps near board edges
    and corners. Verify panels, wrapped text, controls, board proportions,
    palette, and piece markings remain usable.
-9. From Home, open Settings and switch between English and Soomaali. Verify
+11. From Home, open Settings and switch between English and Soomaali. Verify
    page titles, Shell navigation, home labels, preview controls, player
    indicators, instructions, errors, outcomes, and diagnostics update.
-10. Start a Sha game, place pieces, and select a piece. Open Settings from the
+12. Start a Sha game, place pieces, and select a piece. Open Settings from the
     gameplay page, change the language, then return. Verify the board,
     current player, phase, counters, selected piece, and any pending capture
     remain unchanged while the copy refreshes.

@@ -84,6 +84,12 @@
   <data name="NewGame" xml:space="preserve">
     <value>New game</value>
   </data>
+  <data name="PlayAgain" xml:space="preserve">
+    <value>Play again</value>
+  </data>
+  <data name="PreviousWinnerStarts" xml:space="preserve">
+    <value>The previous game's winner places first.</value>
+  </data>
   <data name="CurrentPlayerText" xml:space="preserve">
     <value>Current player: {0}</value>
   </data>

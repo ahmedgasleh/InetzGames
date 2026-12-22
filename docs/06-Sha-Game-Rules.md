@@ -13,6 +13,9 @@ verified with traditional-game experts or real players. Items in
 The initial-capture transition order specified below is accepted for
 prototype development, subject to expert and real-player validation.
 Additional scenarios and tests are described in [Sha Test Scenarios](08-Sha-Test-Scenarios.md).
+The local mobile prototype implements the confirmed previous-winner-first
+rematch behavior; the first game's starting player still requires explicit
+selection.
 
 ## Supplied rules for this specification
 
