@@ -20,8 +20,9 @@ because `global.json` is absent. See [Baseline Verification](04-Baseline-Verific
 **Decision:** Game engines must remain independent of MAUI, persistence, and
 networking. Keep platform presentation, transport, and storage outside game
 rules.  
-**Context:** The repository has separate project scaffolds, but currently has
-no project-to-project references or implemented engine.
+**Context:** The Sha library contains topology and immutable game-state data
+models, but no gameplay transitions or rule execution. The Sha test project
+references the Sha library; no other project references have been added.
 
 ## DEC-003 - Reuse the same engine for local and server play
 
@@ -64,8 +65,9 @@ this baseline.
 
 **Status:** Accepted requirement; not yet satisfied  
 **Decision:** Validate implemented game logic with automated unit tests.  
-**Context:** Each of the four current test projects has one empty template
-test. The current four passes are scaffolding checks, not behavior coverage.
+**Context:** The Sha test project covers static topology and data-model
+invariants. The other three test projects still have one empty template test
+each; those passes are not behavior coverage.
 
 ## DEC-008 - Do not pin SDK without approval in this step
 

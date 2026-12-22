@@ -26,11 +26,12 @@ implementation.
 ## Current implementation status
 
 The repository contains eight source projects and four test projects. The
-mobile app and API are starter templates; the other projects are scaffolds.
-There is no implemented game engine, game board, authentication, multiplayer,
-wallet, payment flow, or persistence layer. The four test projects currently
-contain one empty template test each; their passing status does not demonstrate
-gameplay correctness.
+mobile app and API are starter templates. The Sha library defines static board
+geometry and immutable game-state data models, but has no gameplay
+transitions or implemented rules. There is no game board UI, authentication,
+multiplayer, wallet, payment flow, or persistence layer. The Sha test project
+covers topology and data-model invariants; the other three test projects
+still contain one empty template test each.
 
 Refer to [System Architecture](02-System-Architecture.md),
 [Development Roadmap](03-Development-Roadmap.md), and

@@ -38,11 +38,12 @@ mobile page and API are starter templates.
 - `src/INetz.Games.Sha` - Sha game project boundary.
 - `tests/` - four xUnit test projects for API, Application, Core, and Sha.
 
-The projects are currently scaffolds: project boundaries exist, but there are
-no project-to-project references or implemented game engines yet. See
-[System Architecture](docs/02-System-Architecture.md) for the intended
-boundaries and [Development Roadmap](docs/03-Development-Roadmap.md) for
-planned milestones.
+The Sha project contains immutable board topology and game-state data models,
+but no gameplay transitions or implemented game rules. The Sha test project
+references the Sha library; no other project references were introduced. See
+[System Architecture](docs/02-System-Architecture.md) for the implemented and
+intended boundaries and [Development Roadmap](docs/03-Development-Roadmap.md)
+for planned milestones.
 
 ## Development
 

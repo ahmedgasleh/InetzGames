@@ -1,5 +1,98 @@
 # Sha Board Definition
 
+## Step 03A implementation
+
+The static topology is implemented in the pure .NET 10
+`INetz.Games.Sha` library under `INetz.Games.Sha.Board`. It does not depend on
+MAUI, ASP.NET Core, persistence, networking, or other platform services.
+
+`ShaPosition` uses zero-based indexes: row 0 is row 1 at the top, and column 0
+is column A at the left. `ShaPosition.Parse` and `TryParse` convert
+human-readable coordinates A1-G7; parsing is case-insensitive. D4 is a valid
+grid coordinate, but is not playable. A default `ShaPosition` is invalid.
+
+Public static board APIs:
+
+- `ShaBoardDefinition.RowCount`, `ColumnCount`, `GridPositionCount`,
+  `PlayablePositionCount`, and `NonPlayablePositionCount`.
+- `ShaBoardDefinition.PlayablePositions` exposes playable positions in
+  row-major order; `IsPlayable` returns false for invalid/default positions.
+- `ShaBoardConnectivity.Connections` exposes each undirected connection once,
+  with row-major endpoint order. `GetNeighbors` returns row-major neighbors;
+  `AreConnected` checks direct connectivity. `GetNeighbors` rejects
+  invalid/non-playable positions, while `AreConnected` returns false.
+- `ShaFormation.All` exposes the formation catalogue in specification order;
+  each formation's `Positions` are in canonical row-major order.
+  `ShaFormation.GetContaining` returns formations for a playable position.
+
+Collections are read-only wrappers over private arrays; callers cannot mutate
+the board mask, connections, neighbors, catalogue, or formation positions.
+Formation values are canonical and value-comparable. The test project
+references `INetz.Games.Sha`; no other project references or external
+dependencies were added.
+
+Validation completed for Step 03A:
+
+- Sha library Debug build succeeded with 0 warnings and 0 errors.
+- Sha topology tests: 59 passed, 0 failed, 0 skipped.
+- Full Debug solution build succeeded with 0 warnings and 0 errors.
+- Full solution tests: 62 passed, 0 failed, 0 skipped. The three non-Sha test
+  projects still contain empty template tests.
+
+## Step 03B game-state data models
+
+The Sha library now also represents game data without executing gameplay:
+
+- `ShaPlayerId` defines exactly `PlayerOne` and `PlayerTwo`; `Opponent` maps
+  between them and rejects unsupported enum values. Player IDs are independent
+  of accounts and presentation.
+- `ShaBoardState` is an immutable occupancy snapshot over playable positions.
+  Construction copies occupancy input, rejects non-playable or duplicate
+  occupancy, and exposes safe occupant, piece-count, occupied-position, and
+  empty-position queries through read-only collections.
+- `ShaPlayer` stores the unplaced and captured counts. On-board pieces are
+  derived, not duplicated. Each player satisfies
+  `unplaced + on board + captured = 12`; `ShaGameState` checks the derived
+  on-board count against occupancy.
+- `ShaGamePhase` represents placement, initial capture, normal movement,
+  pending capture, and completed. The model checks that a pending capture has
+  a current player and that the completed phase matches the outcome, but
+  implements no transitions.
+- `ShaInitialCaptureEntitlement` records placement formation status,
+  first-formation ownership, whether an entitlement was granted, whether it
+  came from fallback, and whether it was used. These recorded facts are
+  independent of current board formations; the model does not grant or consume
+  entitlements.
+- `ShaGameState` holds the immutable board and both player states, starting
+  and current players, phase, entitlement records, optional pending-capture
+  player, and outcome. It checks piece-count and representation consistency.
+  `CreateNew(startingPlayer)` requires an explicit supported player and
+  creates an empty placement-phase game. No first-game selection or
+  previous-winner policy is introduced.
+- `ShaGameOutcome` represents ongoing or completed status, winner, loser, and
+  one of the confirmed outcome reasons. It does not determine when a game ends.
+- `ShaPlacementAction`, `ShaMovementAction`, and `ShaCaptureAction` represent
+  requested input. They validate player IDs and grid-coordinate structure,
+  not playability, connectivity, occupancy, turn order, or capture eligibility.
+
+All model properties are read-only. Source collections are copied and exposed
+through read-only wrappers. Step 03B does not implement placement or movement
+execution, capture execution, formation completion, turn switching, automatic
+phase changes, or outcome evaluation.
+
+Step 03B validation:
+
+- Sha topology and data-model tests: 107 passed, 0 failed, 0 skipped.
+- Sha library Debug build succeeded with 0 warnings and 0 errors.
+- Full solution Debug build succeeded with 0 warnings and 0 errors; Android,
+  iOS, Mac Catalyst, and Windows MAUI targets built.
+- Full solution tests: 110 passed, 0 failed, 0 skipped. The three
+  non-Sha test projects each contain one empty template test.
+
+The unresolved rule questions remain as listed in
+[Sha Game Rules](06-Sha-Game-Rules.md); this data-model milestone does not
+resolve or implement them.
+
 ## Board dimensions and coordinates
 
 The board is a 7 by 7 grid. Columns are A through G, left to right; rows are
@@ -130,5 +223,6 @@ debugging or tutorial contexts. Colours, piece visuals, and movement
 indicators are not specified here and remain UI decisions.
 
 These are specification values and proposed automated-test expectations;
-they have not been validated by an implemented engine. See
-[Sha Test Scenarios](08-Sha-Test-Scenarios.md).
+they are implemented and validated by static topology tests, not by a game
+engine. See [Sha Test Scenarios](08-Sha-Test-Scenarios.md) for the implemented
+topology coverage and proposed gameplay scenarios.

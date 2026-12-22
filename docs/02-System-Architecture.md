@@ -13,20 +13,22 @@
 | `src/INetz.Games.Core` | Empty scaffold. |
 | `src/INetz.Games.Infrastructure` | Empty scaffold. |
 | `src/INetz.Games.Abstractions` | Empty scaffold for shared game abstractions. |
-| `src/INetz.Games.Sha` | Empty scaffold for the first game module. |
+| `src/INetz.Games.Sha` | Pure .NET 10 library containing immutable Sha topology, board occupancy snapshots, player/game-state models, capture-entitlement records, action requests, and outcome data; no gameplay execution or rule transitions. |
 | `tests/INetz.Games.Api.Tests` | xUnit project with one empty template test. |
 | `tests/INetz.Games.Application.Tests` | xUnit project with one empty template test. |
 | `tests/INetz.Games.Core.Tests` | xUnit project with one empty template test. |
-| `tests/INetz.Games.Sha.Tests` | xUnit project with one empty template test. |
+| `tests/INetz.Games.Sha.Tests` | xUnit project referencing the Sha library and testing topology and immutable data-model invariants. |
 
-No source project currently declares a project-to-project reference. The
-project names indicate intended boundaries, not completed layering or
-integration.
+The Sha test project references the Sha library; no other project-to-project
+references are introduced. The project names indicate intended boundaries,
+not completed layering or integration.
 
 ## Intended boundaries
 
 The intended modular design keeps game rules and state transitions in game
-engines that are independent of MAUI, persistence, and networking. Shared
+engines that are independent of MAUI, persistence, and networking. The Sha
+project currently contains data representations only; no gameplay transitions
+or rule execution are implemented. Shared
 game contracts or abstractions belong outside presentation and infrastructure
 details. The MAUI app presents the game and invokes the engine; the ASP.NET
 Core backend hosts server-side application capabilities and remains the

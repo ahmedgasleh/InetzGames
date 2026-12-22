@@ -2,10 +2,36 @@
 
 ## Status
 
-These are proposed automated test scenarios for a future Sha engine. They
-describe expected behavior from the current specification, but are **not
-implemented or executed tests**. Scenarios that depend on unresolved rules
-are explicitly marked pending and must not be given assumed outcomes.
+Board topology, player, occupancy, allocation, game-state, entitlement,
+action-representation, and outcome-model scenarios are implemented in
+`INetz.Games.Sha.Tests`; validation results are recorded in
+[Sha Board Definition](07-Sha-Board-Definition.md). Scenarios for executing
+moves, placement, captures, turn switching, phase transitions, and evaluating
+winning conditions remain proposed tests and are **not implemented or
+executed**. Cases depending on unresolved rules are explicitly marked pending
+and must not be given assumed outcomes. The Sha project currently passes 107
+tests; this count includes the 59 static topology tests and the Step 03B data
+model tests.
+
+## Step 03B data-model coverage (implemented)
+
+- Exactly two supported player identifiers, opponent lookup, and invalid ID
+  rejection.
+- Empty occupancy, valid occupancy queries, per-player counts, invalid and
+  duplicate positions, copied input, read-only results, and independent board
+  snapshots.
+- Twelve-piece allocation conservation, range checking, and board/model count
+  consistency.
+- New game state for either explicit starting player, empty board, initial
+  placement phase, current player, no capture entitlement, no pending capture,
+  ongoing outcome, and independent snapshots.
+- Capture entitlement facts for first formation, both players qualifying,
+  explicit granted and used/unused status, retained status independent of
+  current formations, and fallback without a formation.
+- The five phase values, pending-capture representation consistency, and
+  completed phase/outcome consistency.
+- Requested placement, movement, and capture action data with structural
+  validation only, plus ongoing/completed outcome values.
 
 ## Board topology and formations
 
@@ -31,7 +57,7 @@ are explicitly marked pending and must not be given assumed outcomes.
 | MOVE-03 | Attempt a diagonal move. | The move is rejected. |
 | MOVE-04 | Attempt to move to an occupied position. | The move is rejected. |
 | MOVE-05 | Attempt to move to a non-playable position, including D4. | The move is rejected. |
-| MOVE-06 | Verify direct movement uses only the listed topology. | No move is possible unless the origin and destination share a listed edge. |
+| MOVE-06 | Verify direct connectivity uses only the listed topology. | `AreConnected` is true only for the listed direct edges. This static connectivity check is implemented; move execution is not. |
 | MOVE-07 | Move with exactly three pieces when at least one legal move exists. | The move remains permitted. |
 
 ## Placement and initial capture sequence
