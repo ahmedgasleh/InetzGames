@@ -1,0 +1,14 @@
+namespace INetz.Games.Sha.Results;
+
+/// <summary>
+/// Stable machine-readable reasons why a Sha action was rejected.
+/// </summary>
+public enum ShaActionError
+{
+    IncorrectGamePhase = 1,
+    WrongPlayer = 2,
+    InvalidOrNonPlayablePosition = 3,
+    OccupiedPosition = 4,
+    NoPiecesRemainingToPlace = 5,
+    GameCompleted = 6
+}

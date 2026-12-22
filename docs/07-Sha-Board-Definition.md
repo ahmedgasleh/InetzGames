@@ -93,6 +93,61 @@ The unresolved rule questions remain as listed in
 [Sha Game Rules](06-Sha-Game-Rules.md); this data-model milestone does not
 resolve or implement them.
 
+## Step 03C placement and initial-capture entitlement
+
+The approved placement phase is implemented in the pure .NET Sha library.
+`ShaGameEngine.PlacePiece` applies a `ShaPlacementAction` to an immutable
+`ShaGameState` and returns a `ShaActionResult`. Success exposes the new
+snapshot; rejection exposes the original snapshot unchanged and a
+`ShaActionError` code. Error codes are machine-readable identifiers rather
+than user-facing messages and can be mapped to Somali and English resources.
+
+Placement validation is deterministic: completed game, wrong phase, wrong
+player, no pieces remaining, invalid or non-playable position, then occupied
+position. Valid actions add one piece, reduce that player's unplaced count,
+preserve piece conservation, and alternate the current player until placement
+is complete. `GetLegalPlacementPositions` returns empty playable coordinates
+in row-major order only while the current player can place.
+
+`ShaFormationEvaluator.GetCompletedFormations` is a pure query over a board
+snapshot. The engine evaluates only formations containing the newly placed
+coordinate, so unrelated existing formations do not newly qualify a player.
+Multiple formations completed in one placement still grant that player only
+one initial entitlement. The grant and the first player to form are recorded
+independently of later board occupancy.
+
+After the 24th legal placement, the engine transitions to `InitialCapture`.
+When one or both players formed, `CurrentPlayer` is the first player entitled
+to capture. If neither formed, the non-starting player receives the fallback
+entitlement and becomes current; with 24 alternating placements, this is the
+player who placed second. Both players have 12 pieces on the board, no pieces
+have been captured, and no further placement is available.
+
+`ShaActionError` currently distinguishes `IncorrectGamePhase`, `WrongPlayer`,
+`InvalidOrNonPlayablePosition`, `OccupiedPosition`,
+`NoPiecesRemainingToPlace`, and `GameCompleted`. `ShaActionResult.State` is
+always present, and `Error` is null only on success. A default
+`ShaPosition` cannot be placed in a `ShaPlacementAction` because the action
+constructor rejects invalid grid coordinates; non-playable valid coordinates
+such as D4 are rejected by the engine.
+
+This step does not execute initial captures, consume entitlements, transition
+to normal movement, implement normal movement or movement captures, or
+evaluate wins and draws. Formation destruction during placement is not
+possible through this engine because placement does not remove pieces; the
+entitlement model nevertheless remains independent of current formation
+occupancy.
+
+Step 03C validation:
+
+- Sha library Debug build succeeded with 0 warnings and 0 errors.
+- Sha topology, model, formation-evaluator, and placement tests: 149 passed,
+  0 failed, 0 skipped.
+- Full solution Debug build succeeded with 0 warnings and 0 errors, including
+  Android, iOS, Mac Catalyst, and Windows MAUI targets.
+- Full solution tests: 152 passed, 0 failed, 0 skipped. The three
+  non-Sha test projects each contain one empty template test.
+
 ## Board dimensions and coordinates
 
 The board is a 7 by 7 grid. Columns are A through G, left to right; rows are
@@ -222,7 +277,7 @@ the movement connections as lines. Board coordinates are optional outside
 debugging or tutorial contexts. Colours, piece visuals, and movement
 indicators are not specified here and remain UI decisions.
 
-These are specification values and proposed automated-test expectations;
-they are implemented and validated by static topology tests, not by a game
-engine. See [Sha Test Scenarios](08-Sha-Test-Scenarios.md) for the implemented
-topology coverage and proposed gameplay scenarios.
+The topology is implemented and validated by static topology tests. Placement
+and initial-capture entitlement behavior are implemented as described above;
+other gameplay scenarios remain proposed or unresolved. See
+[Sha Test Scenarios](08-Sha-Test-Scenarios.md) for coverage and status.

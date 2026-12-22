@@ -27,20 +27,29 @@ and request confirmation before encoding them.
    and outcome representations without implementing transitions. The Sha
    project passes 107 tests; full solution verification is recorded in
    [Sha Board Definition](07-Sha-Board-Definition.md).
-5. **Resolve remaining Sha requirements.** Seek expert/product-owner
+5. **Step 03C - Implement Sha placement and initial-capture entitlement
+   tracking (completed).** Execute legal placements on immutable snapshots,
+   evaluate formations completed by the newly placed piece, preserve earned
+   initial entitlements, and transition after the 24th placement to
+   `InitialCapture`. The Sha test project passes 149 tests. Captures are not
+   executed and normal movement does not begin in this milestone. The full
+   solution builds without warnings or errors and passes 152 tests; see
+   [Sha Board Definition](07-Sha-Board-Definition.md).
+6. **Resolve remaining Sha requirements.** Seek expert/product-owner
    verification for the listed open rules and any additional edge cases.
    Record decisions before using the unresolved cases as implementation
-   requirements.
-6. **Implement and test Sha gameplay.** Only after requirements are approved,
-   implement game state and rules in a UI-, persistence-, and
-   network-independent engine and add automated tests for agreed behavior.
-7. **Build the Sha mobile experience.** Present the confirmed game in MAUI,
+   requirements. The approved placement subset does not resolve other rules.
+7. **Continue implementing confirmed Sha gameplay.** Through separately
+   approved steps, extend the UI-, persistence-, and network-independent
+   engine and add automated tests for agreed behavior; do not infer answers
+   to unresolved rules.
+8. **Build the Sha mobile experience.** Present the confirmed game in MAUI,
    with Somali and English localization and no hardcoded user-facing strings.
    Reuse the same engine for local single-player play.
-8. **Add backend-authoritative multiplayer.** After a separately approved
+9. **Add backend-authoritative multiplayer.** After a separately approved
    scope, host multiplayer game state and rule enforcement on the backend
    using the same game engine. Do not trust client-reported game outcomes.
-9. **Plan later catalogue games.** Define and approve separate requirements
+10. **Plan later catalogue games.** Define and approve separate requirements
    and scopes for 4Deks and Domino before adding game modules or implementing
    their rules.
 

@@ -16,12 +16,13 @@ because `global.json` is absent. See [Baseline Verification](04-Baseline-Verific
 
 ## DEC-002 - Keep game engines independent
 
-**Status:** Accepted direction; not yet implemented  
+**Status:** Accepted direction; implemented for the Sha placement engine
 **Decision:** Game engines must remain independent of MAUI, persistence, and
 networking. Keep platform presentation, transport, and storage outside game
 rules.  
-**Context:** The Sha library contains topology and immutable game-state data
-models, but no gameplay transitions or rule execution. The Sha test project
+**Context:** The Sha library contains topology, immutable game-state data
+models, and placement-phase transitions. It has no dependency on MAUI,
+persistence, networking, or other platform services. The Sha test project
 references the Sha library; no other project references have been added.
 
 ## DEC-003 - Reuse the same engine for local and server play
@@ -35,15 +36,17 @@ implemented.
 
 ## DEC-004 - Confirm game rules before implementation
 
-**Status:** Initial specification documented; some requirements remain open
-**Decision:** Do not implement game rules based on assumptions. Document and
-resolve gameplay requirements before coding.  
-**Context:** The supplied initial Sha rules, board definition, and proposed
-test scenarios are recorded in [Sha Game Rules](06-Sha-Game-Rules.md),
+**Status:** Supplied specification documented; approved placement subset
+implemented; some requirements remain open
+**Decision:** Do not implement assumed rules. Implement only documented,
+explicitly approved behavior and keep unresolved requirements open.
+**Context:** The supplied initial Sha rules, board definition, and test
+scenarios are recorded in [Sha Game Rules](06-Sha-Game-Rules.md),
 [Sha Board Definition](07-Sha-Board-Definition.md), and
-[Sha Test Scenarios](08-Sha-Test-Scenarios.md). The documentation records
-their stated status and identifies open questions; it does not claim
-independent verification of traditional rules.
+[Sha Test Scenarios](08-Sha-Test-Scenarios.md). Placement was implemented
+only within the approved milestone; movement, capture execution, and
+unresolved rules remain unimplemented. This does not claim independent
+verification of traditional rules.
 
 ## DEC-005 - Require Somali and English localization
 
@@ -63,11 +66,11 @@ this baseline.
 
 ## DEC-007 - Test game behavior automatically
 
-**Status:** Accepted requirement; not yet satisfied  
+**Status:** Accepted requirement; satisfied for implemented Sha behavior
 **Decision:** Validate implemented game logic with automated unit tests.  
-**Context:** The Sha test project covers static topology and data-model
-invariants. The other three test projects still have one empty template test
-each; those passes are not behavior coverage.
+**Context:** The Sha test project covers static topology, data-model
+invariants, and placement behavior. The other three test projects still have
+one empty template test each; those passes are not behavior coverage.
 
 ## DEC-008 - Do not pin SDK without approval in this step
 

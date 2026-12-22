@@ -2,16 +2,16 @@
 
 ## Status
 
-Board topology, player, occupancy, allocation, game-state, entitlement,
-action-representation, and outcome-model scenarios are implemented in
+Board topology, player, occupancy, allocation, game-state,
+action-representation, outcome-model, placement, formation-evaluation, and
+initial-capture-entitlement scenarios are implemented in
 `INetz.Games.Sha.Tests`; validation results are recorded in
-[Sha Board Definition](07-Sha-Board-Definition.md). Scenarios for executing
-moves, placement, captures, turn switching, phase transitions, and evaluating
-winning conditions remain proposed tests and are **not implemented or
-executed**. Cases depending on unresolved rules are explicitly marked pending
-and must not be given assumed outcomes. The Sha project currently passes 107
-tests; this count includes the 59 static topology tests and the Step 03B data
-model tests.
+[Sha Board Definition](07-Sha-Board-Definition.md). Normal movement, capture
+execution, movement turn switching, post-capture transitions, and outcome
+evaluation remain proposed tests and are **not implemented or executed**.
+Cases depending on unresolved rules are explicitly marked pending and must
+not be given assumed outcomes. The Sha project passes 149 tests, including
+the 107 topology and data-model tests completed before Step 03C.
 
 ## Step 03B data-model coverage (implemented)
 
@@ -32,6 +32,25 @@ model tests.
   completed phase/outcome consistency.
 - Requested placement, movement, and capture action data with structural
   validation only, plus ongoing/completed outcome values.
+
+## Step 03C placement coverage (implemented)
+
+- Placement validation for phase, acting player, piece availability,
+  playability, and occupancy; rejected results retain the original state and
+  report stable error codes.
+- Immutable placement snapshots, piece conservation, alternating turns,
+  both starting-player choices, and legal-placement queries.
+- Formation evaluation for all 16 supplied formations, multiple formations
+  completed by one placement, mixed ownership, incomplete lines, and unrelated
+  existing formations.
+- First formation and independent player entitlements, one entitlement for
+  multiple lines, retained entitlement facts when a current board snapshot
+  lacks that formation, and no capture during placement.
+- Complete 24-placement sequences where PlayerOne or PlayerTwo forms first,
+  where only either identity qualifies, and where neither forms with fallback
+  to the non-starting (second-placing) player.
+- Final transition to `InitialCapture`, 12 pieces per player, zero captures,
+  correct first capture actor, and rejection of further placement.
 
 ## Board topology and formations
 
@@ -64,20 +83,20 @@ model tests.
 
 | ID | Scenario | Expected result |
 | --- | --- | --- |
-| PLACE-01 | Create a new game. | The board is empty and each player has 12 pieces available. |
-| PLACE-02 | Place pieces in sequence. | Players alternate turns, one piece per turn. |
-| PLACE-03 | Place on an occupied or non-playable position. | The placement is rejected and the state does not change. |
-| PLACE-04 | Attempt to place more than 12 pieces for one player. | The extra placement is rejected. |
-| PLACE-05 | Create one or more formations before all 24 pieces are placed. | Record whether each player qualified and who formed a formation first; do not resolve initial captures yet. |
-| PLACE-06 | Place the 24th piece. | Placement phase ends and initial-capture resolution becomes eligible. |
-| PLACE-07 | Both players formed at least one formation, at different times. | Each earns one initial capture; the player who formed first captures first. |
-| PLACE-08 | Both players qualify and the first qualifying formation is later broken during placement. | The earned initial capture remains; each qualifying player still receives one. |
-| PLACE-09 | Only one player formed a formation during placement. | That player gets one initial capture; the opponent then has the normal movement turn. |
-| PLACE-10 | A player forms multiple formations during placement. | They still earn at most one initial capture. |
-| PLACE-11 | Neither player formed a formation during placement. | The player who placed second receives the initial capture. |
-| PLACE-12 | Start the first-ever game. | **Pending:** first-game starting-player selection is unresolved. |
-| PLACE-13 | Start a subsequent game. | The previous game's winner places first. |
-| PLACE-14 | Finish initial captures and determine the first normal movement turn when both qualify. | **Pending clarification:** the exact next movement actor after the two initial captures must be agreed. |
+| PLACE-01 | Create a new game. | **Implemented:** the board is empty and each player has 12 pieces available. |
+| PLACE-02 | Place pieces in sequence. | **Implemented:** players alternate turns, one piece per turn. |
+| PLACE-03 | Place on an occupied or non-playable position. | **Implemented:** reject without changing the state. |
+| PLACE-04 | Attempt placement when the player has no pieces remaining. | **Implemented:** reject with a stable action error. |
+| PLACE-05 | Create one or more formations before all 24 pieces are placed. | **Implemented:** record qualifying players and the first qualifier; defer capture execution until placement ends. |
+| PLACE-06 | Place the 24th piece. | **Implemented:** transition to `InitialCapture`; no capture is executed. |
+| PLACE-07 | Both players formed at least one formation, at different times. | **Implemented:** each earns one entitlement; `CurrentPlayer` is the first qualifier. |
+| PLACE-08 | An earned entitlement exists while the current board snapshot no longer contains its formation. | **Implemented as an entitlement-state test:** earned status is not re-derived from board occupancy. Placement itself cannot destroy formations. |
+| PLACE-09 | Only one player formed a formation during placement. | **Implemented:** that player receives the sole entitlement and is the first capture actor. Subsequent capture and movement are not implemented. |
+| PLACE-10 | A placement completes multiple formations. | **Implemented:** the player earns only one initial entitlement. |
+| PLACE-11 | Neither player formed a formation during placement. | **Implemented:** grant fallback entitlement to the non-starting (second-placing) player. |
+| PLACE-12 | Start the first-ever game. | **Pending:** first-game starting-player selection is unresolved; tests supply either starting player explicitly. |
+| PLACE-13 | Start a subsequent game. | **Proposed:** previous-game winner selection is not part of this milestone. |
+| PLACE-14 | Finish initial captures and determine the first normal movement turn when both qualify. | **Pending clarification:** this milestone stops before capture execution or normal movement. |
 
 ## Formations, captures, and turn order
 
@@ -93,7 +112,7 @@ model tests.
 | CAPTURE-08 | Resolve a capture. | The captured position becomes empty and the capturing player does not receive another movement turn. |
 | CAPTURE-09 | Complete a capture during normal play. | Normal alternating turn order continues to the other player. |
 | CAPTURE-10 | Determine a capture when no eligible opposing piece remains. | **Pending clarification:** this edge case has no specified resolution. |
-| CAPTURE-11 | An earned placement capture's qualifying formation is broken before resolution. | The earned initial capture is retained. |
+| CAPTURE-11 | An earned placement entitlement exists after its formation is absent from the represented board. | The recorded entitlement remains; active piece removal and capture execution are not implemented. |
 
 ## Winning, blocked states, and unresolved outcomes
 

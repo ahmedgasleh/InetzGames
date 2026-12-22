@@ -18,13 +18,14 @@ Somali-speaking communities.
 ## Game catalogue
 
 - **Sha** - two-player board game; first implementation priority. Its rules
-  have not yet been confirmed or implemented.
+  are documented from the supplied specification, but have not been
+  independently verified with traditional-game experts.
 - **4Deks** - four-player card game using four standard 52-card decks;
   planned.
 - **Domino** - two-player game; planned.
 
-These are product plans, not claims that gameplay is implemented. The current
-mobile page and API are starter templates.
+The catalogue describes product scope; the Sha implementation status is
+summarized below. The current mobile page and API are starter templates.
 
 ## Solution structure
 
@@ -38,12 +39,14 @@ mobile page and API are starter templates.
 - `src/INetz.Games.Sha` - Sha game project boundary.
 - `tests/` - four xUnit test projects for API, Application, Core, and Sha.
 
-The Sha project contains immutable board topology and game-state data models,
-but no gameplay transitions or implemented game rules. The Sha test project
-references the Sha library; no other project references were introduced. See
-[System Architecture](docs/02-System-Architecture.md) for the implemented and
-intended boundaries and [Development Roadmap](docs/03-Development-Roadmap.md)
-for planned milestones.
+The Sha project contains immutable board topology and game-state models, plus
+the approved placement phase and initial-capture entitlement tracking. It
+stops before capture execution or normal movement. There is no game board UI,
+authentication, multiplayer, wallet, payment flow, or persistence layer. The
+Sha test project references the Sha library; no other project references were
+introduced. See [System Architecture](docs/02-System-Architecture.md) for the
+implemented and intended boundaries and
+[Development Roadmap](docs/03-Development-Roadmap.md) for planned milestones.
 
 ## Development
 
