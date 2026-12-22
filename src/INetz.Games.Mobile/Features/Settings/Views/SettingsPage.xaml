@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:INetz.Games.Mobile.Features.Settings.ViewModels"
+             x:Class="INetz.Games.Mobile.Features.Settings.Views.SettingsPage"
+             x:DataType="viewModels:SettingsViewModel"
+             Title="{Binding Title}">
+    <Grid Padding="24"
+          RowDefinitions="Auto,Auto"
+          RowSpacing="12">
+        <Label Text="{Binding LanguageLabel}"
+               FontAttributes="Bold"
+               SemanticProperties.HeadingLevel="Level1" />
+        <Picker Grid.Row="1"
+                Title="{Binding LanguagePrompt}"
+                ItemsSource="{Binding Languages}"
+                ItemDisplayBinding="{Binding DisplayName}"
+                SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                SemanticProperties.Description="{Binding LanguageDescription}" />
+    </Grid>
+</ContentPage>

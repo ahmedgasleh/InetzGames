@@ -52,6 +52,16 @@ behavior.
 - Support Somali (`so`) and English (`en`) throughout user-facing experiences.
   Localized features must use resources rather than hardcoded user-facing
   strings.
+- The mobile app's `ILocalizationService` resolves the saved language or
+  device UI language, applies the supported culture, and persists manual
+  language changes with MAUI Preferences. Shared home/settings strings are
+  in `Resources/Localization/AppResources*.resx`; the existing Sha resource
+  pair remains under `Resources/Strings`. Visible pages refresh localized
+  presentation without recreating the Sha game snapshot. Unsupported device
+  languages fall back to English; no OS language setting is changed.
+- Future game modules should keep game-specific copy in their own resource
+  sets and use the shared localization service/current UI culture rather than
+  adding language logic to game engines.
 - Keep wallet balances and payment verification server-authoritative if and
   when those capabilities are approved for implementation.
 - Validate game logic with automated unit tests.

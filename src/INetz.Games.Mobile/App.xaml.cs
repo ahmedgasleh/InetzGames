@@ -1,16 +1,17 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-
-namespace INetz.Games.Mobile;
+﻿namespace INetz.Games.Mobile;
 
 public partial class App : Application
 {
-	public App()
+	private readonly AppShell _appShell;
+
+	public App(AppShell appShell)
 	{
+		_appShell = appShell;
 		InitializeComponent();
 	}
 
 	protected override Window CreateWindow(IActivationState? activationState)
 	{
-		return new Window(new AppShell());
+		return new Window(_appShell);
 	}
 }

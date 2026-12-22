@@ -38,7 +38,12 @@ public static class ShaGameLabels
 
     public static string ActionError(ShaActionError error)
     {
-        var resourceName = error switch
+        return Get(ActionErrorResourceKey(error));
+    }
+
+    public static string ActionErrorResourceKey(ShaActionError error)
+    {
+        return error switch
         {
             ShaActionError.IncorrectGamePhase => "ActionErrorIncorrectGamePhase",
             ShaActionError.WrongPlayer => "ActionErrorWrongPlayer",
@@ -57,8 +62,6 @@ public static class ShaGameLabels
             ShaActionError.NoAvailableCaptureTarget => "ActionErrorNoAvailableCaptureTarget",
             _ => throw new ArgumentOutOfRangeException(nameof(error), error, "Unsupported Sha action error.")
         };
-
-        return Get(resourceName);
     }
 
     public static string Diagnostic(ShaGameDiagnostic diagnostic, ShaPlayerId currentPlayer)

@@ -2,11 +2,10 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:INetz.Games.Mobile.Games.Sha.Controls"
-             xmlns:labels="clr-namespace:INetz.Games.Mobile.Games.Sha.Views"
              xmlns:viewModels="clr-namespace:INetz.Games.Mobile.Games.Sha.ViewModels"
              x:Class="INetz.Games.Mobile.Games.Sha.Views.ShaGamePage"
              x:DataType="viewModels:ShaGameViewModel"
-             Title="{x:Static labels:ShaGameLabels.GameTitle}">
+             Title="Sha">
     <Grid Padding="10"
           RowDefinitions="Auto,Auto,*,Auto,Auto"
           RowSpacing="6">
@@ -158,6 +157,8 @@
                         Wrap="Wrap"
                         JustifyContent="Center"
                         AlignItems="Center">
+                <Button x:Name="SettingsButton"
+                        Clicked="OnSettingsClicked" />
                 <Button Text="{Binding PlayerOneLabel}"
                         Clicked="OnPlayerOneSelected" />
                 <Button Text="{Binding PlayerTwoLabel}"

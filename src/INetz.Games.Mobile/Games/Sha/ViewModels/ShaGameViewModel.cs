@@ -19,7 +19,7 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
     private ShaPlayerId? _selectedStartingPlayer;
     private ShaPosition? _selectedPosition;
     private bool _showMovementAssistance;
-    private string _actionFeedback = string.Empty;
+    private string? _actionFeedbackResourceKey;
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -74,9 +74,11 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
 
     public bool HasDiagnostic => CurrentDiagnostic.HasValue;
 
-    public bool HasActionFeedback => _actionFeedback.Length > 0;
+    public bool HasActionFeedback => _actionFeedbackResourceKey is not null;
 
-    public string ActionFeedback => _actionFeedback;
+    public string ActionFeedback => _actionFeedbackResourceKey is null
+        ? string.Empty
+        : ShaGameLabels.Get(_actionFeedbackResourceKey);
 
     public string PlayerOneLabel => ShaGameLabels.PlayerName(ShaPlayerId.PlayerOne);
 
@@ -263,26 +265,26 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(StartingPlayerText));
         OnPropertyChanged(nameof(CanStartGame));
         OnPropertyChanged(nameof(StartGameButtonText));
-        SetActionFeedback(string.Empty);
+        SetActionFeedback(null);
     }
 
     public bool StartNewGame(bool activeGameDiscardConfirmed)
     {
         if (HasActiveGame && !activeGameDiscardConfirmed)
         {
-            SetActionFeedback(ShaGameLabels.Get("RestartConfirmationMessage"));
+            SetActionFeedback("RestartConfirmationMessage");
             return false;
         }
 
         if (_selectedStartingPlayer is not ShaPlayerId startingPlayer)
         {
-            SetActionFeedback(ShaGameLabels.Get("ChooseStarterPrompt"));
+            SetActionFeedback("ChooseStarterPrompt");
             return false;
         }
 
         _gameState = ShaGameState.CreateNew(startingPlayer);
         _selectedPosition = null;
-        SetActionFeedback(string.Empty);
+        SetActionFeedback(null);
         NotifyGameStateChanged();
         return true;
     }
@@ -294,7 +296,7 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
             return;
         }
 
-        SetActionFeedback(string.Empty);
+        SetActionFeedback(null);
         var state = _gameState
             ?? throw new InvalidOperationException("An active board requires a game state.");
 
@@ -391,7 +393,7 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
 
         if (_selectedPosition is not ShaPosition source)
         {
-            SetActionFeedback(ShaGameLabels.Get("SelectYourPiece"));
+            SetActionFeedback("SelectYourPiece");
             return;
         }
 
@@ -406,13 +408,13 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
         {
             var error = result.Error
                 ?? throw new InvalidOperationException("A rejected Sha action must include an error code.");
-            SetActionFeedback(ShaGameLabels.ActionError(error));
+            SetActionFeedback(ShaGameLabels.ActionErrorResourceKey(error));
             return;
         }
 
         _gameState = result.State;
         _selectedPosition = null;
-        SetActionFeedback(string.Empty);
+        SetActionFeedback(null);
         NotifyGameStateChanged();
     }
 
@@ -429,14 +431,40 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(PhaseInstruction));
     }
 
-    private void SetActionFeedback(string message)
+    public void RefreshLocalizedText()
     {
-        if (_actionFeedback == message)
+        OnPropertyChanged(nameof(PlayerOneLabel));
+        OnPropertyChanged(nameof(PlayerTwoLabel));
+        OnPropertyChanged(nameof(PlayerOneSymbolDescription));
+        OnPropertyChanged(nameof(PlayerTwoSymbolDescription));
+        OnPropertyChanged(nameof(PlayerOneTurnStatus));
+        OnPropertyChanged(nameof(PlayerTwoTurnStatus));
+        OnPropertyChanged(nameof(PlayerOnePiecesOnBoardText));
+        OnPropertyChanged(nameof(PlayerTwoPiecesOnBoardText));
+        OnPropertyChanged(nameof(PlayerOnePiecesNotYetPlacedText));
+        OnPropertyChanged(nameof(PlayerTwoPiecesNotYetPlacedText));
+        OnPropertyChanged(nameof(PlayerOneCapturedPiecesText));
+        OnPropertyChanged(nameof(PlayerTwoCapturedPiecesText));
+        OnPropertyChanged(nameof(PlacementProgressText));
+        OnPropertyChanged(nameof(MovementAssistanceLabel));
+        OnPropertyChanged(nameof(StartingPlayerText));
+        OnPropertyChanged(nameof(StartGameButtonText));
+        OnPropertyChanged(nameof(CurrentPlayerText));
+        OnPropertyChanged(nameof(PhaseInstruction));
+        OnPropertyChanged(nameof(OutcomeMessage));
+        OnPropertyChanged(nameof(OutcomeReasonMessage));
+        OnPropertyChanged(nameof(DiagnosticMessage));
+        OnPropertyChanged(nameof(ActionFeedback));
+    }
+
+    private void SetActionFeedback(string? resourceKey)
+    {
+        if (_actionFeedbackResourceKey == resourceKey)
         {
             return;
         }
 
-        _actionFeedback = message;
+        _actionFeedbackResourceKey = resourceKey;
         OnPropertyChanged(nameof(ActionFeedback));
         OnPropertyChanged(nameof(HasActionFeedback));
     }

@@ -3,17 +3,36 @@ using INetz.Games.Sha.Board;
 using INetz.Games.Sha.Engine;
 using INetz.Games.Sha.Enums;
 using INetz.Games.Sha.Models;
+using INetz.Games.Mobile.Features.Settings.Views;
+using INetz.Games.Mobile.Services.Localization;
 
 namespace INetz.Games.Mobile.Games.Sha.Views;
 
 public partial class ShaBoardPreviewPage : ContentPage
 {
     private readonly ShaGameEngine _engine = new();
+    private readonly ILocalizationService _localizationService;
 
-    public ShaBoardPreviewPage()
+    public ShaBoardPreviewPage(ILocalizationService localizationService)
     {
+        _localizationService = localizationService;
         InitializeComponent();
         BoardView.BoardState = ShaBoardState.Empty;
+        UpdateLocalizedText();
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        _localizationService.LanguageChanged -= OnLanguageChanged;
+        _localizationService.LanguageChanged += OnLanguageChanged;
+        UpdateLocalizedText();
+    }
+
+    protected override void OnDisappearing()
+    {
+        _localizationService.LanguageChanged -= OnLanguageChanged;
+        base.OnDisappearing();
     }
 
     private void OnEmptyBoardClicked(object? sender, EventArgs e)
@@ -34,6 +53,29 @@ public partial class ShaBoardPreviewPage : ContentPage
     private void OnCoordinatesToggled(object? sender, ToggledEventArgs e)
     {
         BoardView.ShowCoordinates = e.Value;
+    }
+
+    private async void OnSettingsClicked(object? sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(SettingsPage));
+    }
+
+    private void OnLanguageChanged(object? sender, EventArgs e)
+    {
+        UpdateLocalizedText();
+    }
+
+    private void UpdateLocalizedText()
+    {
+        Title = ShaBoardPreviewLabels.Title;
+        EmptyBoardButton.Text = ShaBoardPreviewLabels.EmptyBoard;
+        SampleBoardButton.Text = ShaBoardPreviewLabels.SampleBoard;
+        FullBoardButton.Text = ShaBoardPreviewLabels.FullBoard;
+        CoordinatesLabel.Text = ShaBoardPreviewLabels.Coordinates;
+        SettingsButton.Text = _localizationService.GetString("SettingsNavigation");
+        SemanticProperties.SetHint(
+            SettingsButton,
+            _localizationService.GetString("OpenSettingsHint"));
     }
 
     private ShaGameState CreatePlacementSample(int placementCount)

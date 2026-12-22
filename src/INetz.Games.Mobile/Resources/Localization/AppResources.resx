@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="HomeTitle" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="WelcomeTitle" xml:space="preserve">
+    <value>Welcome to iNetz Games</value>
+  </data>
+  <data name="WelcomeDescription" xml:space="preserve">
+    <value>Play locally with Somali and English support.</value>
+  </data>
+  <data name="HomeImageDescription" xml:space="preserve">
+    <value>Decorative .NET mascot illustration</value>
+  </data>
+  <data name="CounterInitial" xml:space="preserve">
+    <value>Click me</value>
+  </data>
+  <data name="CounterClickedSingular" xml:space="preserve">
+    <value>Clicked {0} time</value>
+  </data>
+  <data name="CounterClickedPlural" xml:space="preserve">
+    <value>Clicked {0} times</value>
+  </data>
+  <data name="CounterSemanticHint" xml:space="preserve">
+    <value>Tap to increase the counter.</value>
+  </data>
+  <data name="SettingsNavigation" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="OpenSettingsHint" xml:space="preserve">
+    <value>Open application settings.</value>
+  </data>
+  <data name="LanguageSelectorLabel" xml:space="preserve">
+    <value>Application language</value>
+  </data>
+  <data name="LanguageSelectorPrompt" xml:space="preserve">
+    <value>Select a language</value>
+  </data>
+  <data name="LanguageSelectorDescription" xml:space="preserve">
+    <value>Select English or Soomaali as the application language.</value>
+  </data>
+  <data name="LanguageEnglish" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="LanguageSomali" xml:space="preserve">
+    <value>Soomaali</value>
+  </data>
+</root>

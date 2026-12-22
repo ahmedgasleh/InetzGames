@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="HomeTitle" xml:space="preserve">
+    <value>Hoy</value>
+  </data>
+  <data name="WelcomeTitle" xml:space="preserve">
+    <value>Ku soo dhawoow iNetz Games</value>
+  </data>
+  <data name="WelcomeDescription" xml:space="preserve">
+    <value>Halkan waxaad ku ciyaari kartaa adigoo adeegsanaya Soomaali ama Ingiriisi.</value>
+  </data>
+  <data name="HomeImageDescription" xml:space="preserve">
+    <value>Sawir qurxin ah oo matalaya .NET</value>
+  </data>
+  <data name="CounterInitial" xml:space="preserve">
+    <value>Riix halkan</value>
+  </data>
+  <data name="CounterClickedSingular" xml:space="preserve">
+    <value>{0} jeer ayaa la riixay</value>
+  </data>
+  <data name="CounterClickedPlural" xml:space="preserve">
+    <value>{0} jeer ayaa la riixay</value>
+  </data>
+  <data name="CounterSemanticHint" xml:space="preserve">
+    <value>Taabo si tiradu u korodho.</value>
+  </data>
+  <data name="SettingsNavigation" xml:space="preserve">
+    <value>Dejinta</value>
+  </data>
+  <data name="OpenSettingsHint" xml:space="preserve">
+    <value>Fur dejinta app-ka.</value>
+  </data>
+  <data name="LanguageSelectorLabel" xml:space="preserve">
+    <value>Luuqadda app-ka</value>
+  </data>
+  <data name="LanguageSelectorPrompt" xml:space="preserve">
+    <value>Dooro luuqad</value>
+  </data>
+  <data name="LanguageSelectorDescription" xml:space="preserve">
+    <value>Dooro Ingiriisi ama Soomaali si ay u noqoto luuqadda app-ka.</value>
+  </data>
+  <data name="LanguageEnglish" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="LanguageSomali" xml:space="preserve">
+    <value>Soomaali</value>
+  </data>
+</root>

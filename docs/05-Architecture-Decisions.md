@@ -55,13 +55,16 @@ verification of traditional rules.
 
 ## DEC-005 - Require Somali and English localization
 
-**Status:** Implemented for the Sha prototype; Somali text remains provisional
+**Status:** Implemented in the mobile app; Somali text remains provisional
 **Decision:** Support Somali (`so`) and English (`en`). Do not hardcode
 user-facing strings when implementing localized features.  
-**Context:** Sha preview and gameplay labels, action errors, and diagnostic
-messages use Somali and English resources. Somali wording awaits native
-speaker review; the starter page and complete product language selection are
-not localized.
+**Context:** The mobile app supports English (`en`) and Somali (`so`) through
+an application-wide language selector, local Preferences, device-language
+resolution, and English fallback. The home/settings UI uses shared
+`AppResources` files; Sha preview and gameplay use their existing feature
+resources. Somali wording awaits native-speaker review. Other product
+surfaces, including the backend, are not part of this MAUI localization
+milestone.
 
 ## DEC-006 - Keep financial authority on the server
 

@@ -86,22 +86,32 @@ and request confirmation before encoding them.
    around the responsive board. Automated builds and tests pass, but
    interactive runtime behavior has not been verified. See
    [Sha Mobile Board Preview](10-Sha-Mobile-Board.md).
-13. **Resolve remaining Sha requirements.** Seek expert/product-owner
+13. **Step 04D - Add application-wide English/Somali selection (implemented;
+   runtime verification pending).** Resolve a saved language or supported
+   device language, fall back to English, persist the manual selection, and
+   refresh localized pages without replacing the active Sha state. The app
+   screens and Sha feature use resources; Somali remains provisional. Builds,
+   tests, and resource consistency checks are documented in
+   [Sha Mobile Board Preview](10-Sha-Mobile-Board.md) and
+   [Somali Translation Review](11-Somali-Translation-Review.md). Runtime
+   language-switch verification remains blocked until a MAUI startup project
+   is configured.
+14. **Resolve remaining Sha requirements.** Seek expert/product-owner
    verification for the listed open rules and any additional edge cases.
    Record decisions before using the unresolved cases as implementation
    requirements. The approved placement, movement, and capture subsets do
    not resolve other rules.
-14. **Continue implementing confirmed Sha gameplay.** Through separately
+15. **Continue implementing confirmed Sha gameplay.** Through separately
    approved steps, extend the UI-, persistence-, and network-independent
    engine and add automated tests for agreed behavior; do not infer answers
    to unresolved rules.
-15. **Build the Sha mobile experience.** Present the confirmed game in MAUI,
+16. **Build the Sha mobile experience.** Present the confirmed game in MAUI,
    with Somali and English localization and no hardcoded user-facing strings.
    Reuse the same engine for local single-player play.
-16. **Add backend-authoritative multiplayer.** After a separately approved
+17. **Add backend-authoritative multiplayer.** After a separately approved
    scope, host multiplayer game state and rule enforcement on the backend
    using the same game engine. Do not trust client-reported game outcomes.
-17. **Plan later catalogue games.** Define and approve separate requirements
+18. **Plan later catalogue games.** Define and approve separate requirements
    and scopes for 4Deks and Domino before adding game modules or implementing
    their rules.
 

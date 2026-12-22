@@ -2,37 +2,41 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:INetz.Games.Mobile.Games.Sha.Controls"
-             xmlns:local="clr-namespace:INetz.Games.Mobile.Games.Sha.Views"
              x:Class="INetz.Games.Mobile.Games.Sha.Views.ShaBoardPreviewPage"
-             Title="{x:Static local:ShaBoardPreviewLabels.Title}">
+             Title="Sha">
     <Grid Padding="16"
-          RowDefinitions="*,Auto"
+          RowDefinitions="*,Auto,Auto"
           RowSpacing="10">
         <controls:ShaBoardView x:Name="BoardView"
                                Grid.Row="0"
                                HorizontalOptions="Fill"
                                VerticalOptions="Fill" />
 
-        <VerticalStackLayout Grid.Row="1"
-                             Spacing="8">
-            <HorizontalStackLayout HorizontalOptions="Center"
-                                   Spacing="8">
-                <Button Text="{x:Static local:ShaBoardPreviewLabels.EmptyBoard}"
-                        Clicked="OnEmptyBoardClicked" />
-                <Button Text="{x:Static local:ShaBoardPreviewLabels.SampleBoard}"
-                        Clicked="OnSampleBoardClicked" />
-                <Button Text="{x:Static local:ShaBoardPreviewLabels.FullBoard}"
-                        Clicked="OnFullBoardClicked" />
-            </HorizontalStackLayout>
+        <FlexLayout Grid.Row="1"
+                    Direction="Row"
+                    Wrap="Wrap"
+                    JustifyContent="Center"
+                    AlignItems="Center">
+            <Button x:Name="EmptyBoardButton"
+                    Clicked="OnEmptyBoardClicked" />
+            <Button x:Name="SampleBoardButton"
+                    Clicked="OnSampleBoardClicked" />
+            <Button x:Name="FullBoardButton"
+                    Clicked="OnFullBoardClicked" />
+        </FlexLayout>
 
-            <HorizontalStackLayout HorizontalOptions="Center"
-                                   Spacing="8">
-                <Label Text="{x:Static local:ShaBoardPreviewLabels.Coordinates}"
-                       VerticalOptions="Center" />
-                <Switch x:Name="CoordinatesSwitch"
-                        Toggled="OnCoordinatesToggled"
-                        VerticalOptions="Center" />
-            </HorizontalStackLayout>
-        </VerticalStackLayout>
+        <FlexLayout Grid.Row="2"
+                    Direction="Row"
+                    Wrap="Wrap"
+                    JustifyContent="Center"
+                    AlignItems="Center">
+            <Label x:Name="CoordinatesLabel"
+                   VerticalOptions="Center" />
+            <Switch x:Name="CoordinatesSwitch"
+                    Toggled="OnCoordinatesToggled"
+                    VerticalOptions="Center" />
+            <Button x:Name="SettingsButton"
+                    Clicked="OnSettingsClicked" />
+        </FlexLayout>
     </Grid>
 </ContentPage>

@@ -7,7 +7,7 @@
     Title="iNetz Games">
 
     <ShellContent
-        Title="Home"
+        x:Name="HomeContent"
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
 

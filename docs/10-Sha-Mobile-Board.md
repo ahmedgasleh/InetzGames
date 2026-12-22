@@ -5,9 +5,10 @@
 Step 04A added a reusable responsive MAUI board renderer and a developer
 preview route; its screenshot has been reviewed and accepted. Steps 04B and
 04C add a separate local two-player gameplay page and localized player status
-presentation. They use the approved engine actions and do not implement or
-resolve gameplay rules in the presentation layer. Open requirements remain as
-documented in [Sha Game Rules](06-Sha-Game-Rules.md).
+presentation. Step 04D adds application-wide English/Somali selection and
+runtime resource refresh. Gameplay uses the approved engine actions and does
+not implement or resolve rules in the presentation layer. Open requirements
+remain as documented in [Sha Game Rules](06-Sha-Game-Rules.md).
 
 ## Components and public API
 
@@ -32,6 +33,9 @@ The renderer is under `src/INetz.Games.Mobile/Games/Sha`:
   state. It submits engine actions, retains the snapshot on rejection, and
   replaces it only after successful results. It also exposes localized phase,
   current-player, outcome, action-error, and diagnostic text.
+- `ILocalizationService` applies `en` or `so`, resolves saved/device language
+  preferences, provides shared application strings, and raises a language
+  change event for visible pages.
 
 The row/column convention comes from `ShaPosition`: row and column indexes
 are zero-based, row 0 is the top, and column 0 is the left. Human-readable
@@ -46,6 +50,39 @@ mobile project has one new project reference, to `INetz.Games.Sha`; no
 packages, target frameworks, engine dependencies, or architecture layers were
 added.
 
+## Application language selection
+
+The shared localization service lives under
+`src/INetz.Games.Mobile/Services/Localization`. It uses .NET `CultureInfo`
+and the app's two resource sets, without an external localization package.
+`Resources/Localization/AppResources.resx` is the English fallback and
+`AppResources.so.resx` contains Somali home/settings strings. The existing Sha
+resources remain under `Resources/Strings`; all game-engine identifiers and
+types remain language-independent.
+
+On startup, a valid saved preference is applied first. If none is available,
+the device's preferred UI culture is inspected; `en-*` and `so-*` cultures map
+to the supported base language, while unsupported or malformed preferences
+fall back to the device language and then English. A malformed stored value is
+removed. This does not change the operating-system language. Choosing a
+language in Settings saves `en` or `so` with MAUI Preferences, so it works
+offline and is restored on later launches.
+
+Settings is reachable from Home, the board preview, and gameplay. It uses
+normal Shell navigation for return navigation. Visible screens refresh their
+localized labels when the culture changes; a page returning from Settings
+refreshes on appearance. `ShaGameViewModel` re-notifies localized properties,
+and feedback retains a resource key rather than the old translated string.
+Language changes therefore do not replace the game page or its ViewModel and
+preserve the immutable Sha state, board occupancy, current player, phase,
+selected piece, pending capture, outcome, and diagnostics.
+
+Shared application strings belong in `AppResources`; game-specific strings
+should remain in their feature resource sets. Future game modules should
+reuse the service/current UI culture rather than placing translations or
+language decisions in an engine. The provisional Somali resources and review
+status are listed in [Somali Translation Review](11-Somali-Translation-Review.md).
+
 ## Navigable preview
 
 The existing counter page is preserved and links to registered Shell routes
@@ -56,6 +93,7 @@ provides:
 - A partial occupied sample with 12 placements.
 - A full board with all 24 placements.
 - An optional coordinate-label switch.
+- A Settings route for changing the app language.
 
 Occupied samples are produced by submitting legal placements to
 `ShaGameEngine` in deterministic playable-position order. No game state is
@@ -85,9 +123,9 @@ Completed games show the engine-reported winner and localized confirmed
 outcome reason while retaining the final board and counts. Engine diagnostics
 show the unresolved situation without assigning a winner, drawing the game,
 skipping a turn, or altering state. Existing localized action-error feedback
-remains non-modal. English resources are authoritative for this prototype;
-Somali player/status strings are provisional and require native-speaker
-review.
+remains non-modal. English resources provide the fallback/source text, while
+Somali player/status strings remain provisional and require native-speaker
+review; see [Somali Translation Review](11-Somali-Translation-Review.md).
 
 The local players must explicitly select which seat starts before pressing
 Start. The game then begins empty in placement phase with 12 unplaced pieces
@@ -159,29 +197,53 @@ Somali gameplay copy is provisional and requires native-speaker review.
 8. Resize the window and repeat coordinate-sensitive taps near board edges
    and corners. Verify panels, wrapped text, controls, board proportions,
    palette, and piece markings remain usable.
+9. From Home, open Settings and switch between English and Soomaali. Verify
+   page titles, Shell navigation, home labels, preview controls, player
+   indicators, instructions, errors, outcomes, and diagnostics update.
+10. Start a Sha game, place pieces, and select a piece. Open Settings from the
+    gameplay page, change the language, then return. Verify the board,
+    current player, phase, counters, selected piece, and any pending capture
+    remain unchanged while the copy refreshes.
+11. Close and reopen the app and confirm the manually selected language is
+    restored. Check both languages on mobile-sized layouts for clipping or
+    overlap.
 
 The same flow should be repeated on mobile-sized Android and iOS displays
 when device targets are available.
 
 ## Verification
 
-Validation results:
+Validation results for Step 04D:
 
-- Mobile Debug build for Step 04C: succeeded for Android, iOS, Mac Catalyst,
-  and Windows; zero warnings and zero errors.
-- Sha tests: 226 passed, zero failed, zero skipped.
+- Mobile Debug build: succeeded for Android, iOS, Mac Catalyst, and Windows;
+  zero warnings and zero errors.
 - Full solution Debug build: succeeded; zero warnings and zero errors.
-- Full solution tests: 229 passed, zero failed, zero skipped.
+- Full solution tests: 229 passed, zero failed, zero skipped, including all
+  226 Sha tests.
 - NuGet vulnerability audit: no vulnerable packages reported across all
   twelve projects.
+- Resource audit: all 15 shared application and 59 Sha keys have Somali
+  counterparts; no missing, extra, or empty values and no formatting
+  placeholder mismatches.
 - `git diff --check`: passed.
 
-Step 04A's screenshot was reviewed and accepted. Steps 04B and 04C have not
-received runtime interaction testing. The Step 04C launch attempt again
+The existing solution has no mobile UI test project. The Sha engine tests
+remain language-independent; language resolution, page refresh, preference
+restoration, and state-preservation interaction are not automated UI tests.
+
+Step 04A's screenshot was reviewed and accepted. Steps 04B, 04C, and 04D have
+not received runtime interaction testing. The Step 04D MAUI launch attempt
 reported that no startup project was configured and required selecting
-`INetz.Games.Mobile`; the application was not launched. Layout, touch mapping,
-and gameplay presentation have not been manually verified.
-Successful compilation and engine tests do not establish correct UI
-interaction. There is no MAUI UI test project in the existing solution, so
-the player-panel, counter, phase-prompt, and outcome presentation checks remain
-on the manual checklist rather than being reported as automated UI tests.
+`INetz.Games.Mobile`; the application was not launched. Language switching,
+saved-preference restoration, gameplay-state preservation, responsive layout,
+and touch interaction have not been manually verified. Successful
+compilation and engine tests do not establish correct UI behavior.
+
+To unblock Windows verification, set `src/INetz.Games.Mobile` as the startup
+project in Visual Studio, select the Local Machine/Windows target, and start
+debugging. In VS Code, select `INetz.Games.Mobile` using the .NET MAUI
+extension's startup-project status bar or command-palette command, select the
+Windows target, and launch the app. Then execute the manual checklist above.
+There is no MAUI UI test project in the existing solution, so language
+switching and gameplay-presentation checks are documented manual tests, not
+automated UI tests.

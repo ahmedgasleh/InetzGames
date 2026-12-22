@@ -27,6 +27,8 @@ Somali-speaking communities.
 The catalogue describes product scope; the Sha implementation status is
 summarized below. The mobile app retains its starter counter page and includes
 both a read-only board preview and a local two-player Sha gameplay prototype.
+Its Settings page lets users choose Somali or English; the selection is
+persisted locally and can be changed without restarting an active Sha game.
 
 ## Solution structure
 
@@ -49,8 +51,9 @@ pieces. The mobile project references the Sha library to render its board
 topology and immutable occupancy, and its gameplay page submits local player
 actions to the same engine. It does not resolve open rules such as draws or
 blocked movement with more than three pieces. There is no online multiplayer,
-authentication, wallet, payment flow, or persistence layer. The Sha test
-project also references the Sha library. See
+authentication, wallet, payment flow, or game-state persistence layer. The Sha
+test project also references the Sha library. The mobile app stores only the
+language preference locally; it does not persist Sha game state. See
 [System Architecture](docs/02-System-Architecture.md) for the implemented
 and intended boundaries and [Development Roadmap](docs/03-Development-Roadmap.md)
 for planned milestones.
@@ -84,3 +87,4 @@ Repository-wide development constraints are in [AGENTS.md](AGENTS.md).
 - [Sha Test Scenarios](docs/08-Sha-Test-Scenarios.md)
 - [Sha Engine Integration Guide](docs/09-Sha-Engine-Integration.md)
 - [Sha Mobile Board Preview](docs/10-Sha-Mobile-Board.md)
+- [Somali Translation Review](docs/11-Somali-Translation-Review.md)

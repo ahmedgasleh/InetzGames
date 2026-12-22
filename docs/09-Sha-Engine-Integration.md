@@ -184,6 +184,22 @@ same responsive `ShaBoardGeometry` used by drawing. It reports a playable
 square outline, independent of the assistance toggle. See the mobile board
 guide for manual interaction checks and current runtime results.
 
+## Step 04D localization and state preservation
+
+The mobile app's `ILocalizationService` changes `CurrentUICulture` and
+`CurrentCulture` for English (`en`) and Somali (`so`). The selected language
+is persisted using MAUI Preferences. Sha game strings remain in the existing
+Sha resource pair and are still resolved by `ShaGameLabels`; the engine
+continues to expose language-independent enums and state only.
+
+The gameplay page links to Settings with normal Shell navigation. It
+refreshes its localized ViewModel properties when it becomes visible again
+or when the selected language changes while it is visible. Feedback stores a
+resource key rather than translated text, allowing an existing error to be
+rendered in the newly selected language. Neither the page nor its
+`ShaGameViewModel` is recreated to apply a language change, so the immutable
+game snapshot, selection, and pending capture state are retained.
+
 ## Step 03G integration and simulation results
 
 The Sha integration tests run complete placement-to-movement workflows from
