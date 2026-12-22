@@ -1,0 +1,6 @@
+@INetz.Games.Api_HostAddress = http://localhost:5272
+
+GET {{INetz.Games.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
