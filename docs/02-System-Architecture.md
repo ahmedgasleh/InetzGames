@@ -6,7 +6,7 @@
 
 | Project | Current role/status |
 | --- | --- |
-| `src/INetz.Games.Mobile` | .NET MAUI single-project app; retains the template counter page and includes a presentation-only Sha board preview. Targets Android, iOS, Mac Catalyst, and Windows (conditional on OS). |
+| `src/INetz.Games.Mobile` | .NET MAUI single-project app; retains the counter page, read-only Sha board preview, and local two-player gameplay prototype using the Sha engine. Targets Android, iOS, Mac Catalyst, and Windows (conditional on OS). |
 | `src/INetz.Games.Api` | ASP.NET Core Web API; currently a template Weather Forecast endpoint and OpenAPI setup. |
 | `src/INetz.Games.Application` | Empty scaffold. |
 | `src/INetz.Games.Contracts` | Empty scaffold. |
@@ -20,9 +20,10 @@
 | `tests/INetz.Games.Sha.Tests` | xUnit project referencing the Sha library and testing topology, immutable data models, placement, movement, capture, outcomes, full action workflows, invariants, and seeded simulations. |
 
 The Sha test project and mobile application reference the Sha library. The
-mobile reference is used only to render the approved board topology and
-immutable occupancy in a development preview. The project names indicate
-intended boundaries, not completed layering or integration.
+mobile project uses it for the board renderer and for local placement,
+movement, capture, legal-action queries, outcomes, and diagnostics. The
+project names indicate intended boundaries, not completed layering or
+integration.
 
 ## Intended boundaries
 
@@ -33,10 +34,12 @@ initial and normal capture execution, legal-action queries, and
 pending-capture resolution. It evaluates the two confirmed losing conditions:
 fewer than three pieces, and exactly three pieces with no legal move. Shared
 game contracts or abstractions belong outside presentation and infrastructure
-details. The MAUI app presents the game and invokes the engine; the ASP.NET Core
+details. The MAUI gameplay page forwards board input to a presentation
+ViewModel, which owns the current immutable snapshot and invokes the engine.
+The board view reports playable positions and renders state, selection, and
+optional legal destinations; it contains no gameplay rules. The ASP.NET Core
 backend hosts server-side application capabilities and remains the authority
-for multiplayer state. The current Sha board view is presentation-only and
-does not initiate gameplay actions.
+for any future multiplayer state.
 
 Mobile single-player and server-authoritative multiplayer should reuse the
 same game engine. A game engine should not depend on the mobile UI, storage

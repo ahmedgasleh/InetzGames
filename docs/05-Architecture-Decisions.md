@@ -55,13 +55,13 @@ verification of traditional rules.
 
 ## DEC-005 - Require Somali and English localization
 
-**Status:** Accepted requirement; preview labels localized in Somali and English
+**Status:** Implemented for the Sha prototype; Somali text remains provisional
 **Decision:** Support Somali (`so`) and English (`en`). Do not hardcode
 user-facing strings when implementing localized features.  
-**Context:** The current MAUI starter page still contains template text and
-does not constitute a localized product experience. The Sha board preview
-uses Somali and English resources; this does not localize the existing
-starter page or represent a complete product localization.
+**Context:** Sha preview and gameplay labels, action errors, and diagnostic
+messages use Somali and English resources. Somali wording awaits native
+speaker review; the starter page and complete product language selection are
+not localized.
 
 ## DEC-006 - Keep financial authority on the server
 

@@ -30,4 +30,121 @@
   <data name="Coordinates" xml:space="preserve">
     <value>Isku-duwayaasha</value>
   </data>
+  <data name="GameNavigation" xml:space="preserve">
+    <value>Ciyaar Sha</value>
+  </data>
+  <data name="GameTitle" xml:space="preserve">
+    <value>Sha</value>
+  </data>
+  <data name="PlayerOne" xml:space="preserve">
+    <value>Ciyaaryahan 1</value>
+  </data>
+  <data name="PlayerTwo" xml:space="preserve">
+    <value>Ciyaaryahan 2</value>
+  </data>
+  <data name="ChooseStarterPrompt" xml:space="preserve">
+    <value>Dooro ciyaaryahanka bilaabaya, dabadeed ciyaarta bilow.</value>
+  </data>
+  <data name="StartingPlayerText" xml:space="preserve">
+    <value>Ciyaaryahanka bilaabaya: {0}</value>
+  </data>
+  <data name="StartGame" xml:space="preserve">
+    <value>Bilow ciyaarta</value>
+  </data>
+  <data name="NewGame" xml:space="preserve">
+    <value>Ciyaar cusub</value>
+  </data>
+  <data name="CurrentPlayerText" xml:space="preserve">
+    <value>Waa wareegga: {0}</value>
+  </data>
+  <data name="PieceCounts" xml:space="preserve">
+    <value>{0}: {1} loox saaran, {2} aan la dhigin   {3}: {4} loox saaran, {5} aan la dhigin</value>
+  </data>
+  <data name="PlacementInstruction" xml:space="preserve">
+    <value>{0}: dhig hal xabbo.</value>
+  </data>
+  <data name="InitialCaptureInstruction" xml:space="preserve">
+    <value>{0}: dooro xabbad ka soo horjeedda si aad u qabato.</value>
+  </data>
+  <data name="MovementInstruction" xml:space="preserve">
+    <value>{0}: dooro xabbad kuu gaar ah, dabadeed meel loo raro.</value>
+  </data>
+  <data name="PendingCaptureInstruction" xml:space="preserve">
+    <value>{0}: dooro xabbad ka soo horjeedda si aad u qabato.</value>
+  </data>
+  <data name="CompletedInstruction" xml:space="preserve">
+    <value>Ciyaartu way dhammaatay.</value>
+  </data>
+  <data name="WinnerAnnouncement" xml:space="preserve">
+    <value>{0} ayaa guuleystay.</value>
+  </data>
+  <data name="SelectYourPiece" xml:space="preserve">
+    <value>Marka hore dooro xabbad kuu gaar ah.</value>
+  </data>
+  <data name="MovementAssistance" xml:space="preserve">
+    <value>Muuji meelaha loo guuri karo</value>
+  </data>
+  <data name="RestartConfirmationTitle" xml:space="preserve">
+    <value>Ma bilaabaysaa ciyaar cusub?</value>
+  </data>
+  <data name="RestartConfirmationMessage" xml:space="preserve">
+    <value>Ciyaarta hadda socota ma dhammaan. Dib u bilaabiddu way tirtiraysaa.</value>
+  </data>
+  <data name="RestartConfirmationAccept" xml:space="preserve">
+    <value>Bilow ciyaar cusub</value>
+  </data>
+  <data name="RestartConfirmationCancel" xml:space="preserve">
+    <value>Sii wad ciyaarta</value>
+  </data>
+  <data name="DiagnosticBlockedMovement" xml:space="preserve">
+    <value>{0} ma laha dhaqaaq sharci ah iyadoo ay u harsan yihiin in ka badan saddex xabbo. Xeerku ma cadda; natiijo lama go'aamin.</value>
+  </data>
+  <data name="DiagnosticPendingCaptureTargets" xml:space="preserve">
+    <value>Qabasho ayaa sugaysa, balse ma jiro xabbo ka soo horjeedda oo la heli karo. Xaaladdu ma cadda.</value>
+  </data>
+  <data name="ActionErrorIncorrectGamePhase" xml:space="preserve">
+    <value>Falkan laguma samayn karo marxaladdan.</value>
+  </data>
+  <data name="ActionErrorWrongPlayer" xml:space="preserve">
+    <value>Wareegga ciyaaryahankaas ma aha.</value>
+  </data>
+  <data name="ActionErrorInvalidPosition" xml:space="preserve">
+    <value>Dooro meel lagu ciyaari karo.</value>
+  </data>
+  <data name="ActionErrorOccupiedPosition" xml:space="preserve">
+    <value>Meeshaasi waa buuxdaa.</value>
+  </data>
+  <data name="ActionErrorNoPiecesRemaining" xml:space="preserve">
+    <value>Ciyaaryahankaasi ma haysto xabbo uu dhigto.</value>
+  </data>
+  <data name="ActionErrorGameCompleted" xml:space="preserve">
+    <value>Ciyaartani way dhammaatay.</value>
+  </data>
+  <data name="ActionErrorCapturePending" xml:space="preserve">
+    <value>Dhammaystir qabashada sugaysa ka hor dhaqaaq kale.</value>
+  </data>
+  <data name="ActionErrorEmptySource" xml:space="preserve">
+    <value>Meesha laga bilaabayo xabbo kuma jiro.</value>
+  </data>
+  <data name="ActionErrorSourceNotOwned" xml:space="preserve">
+    <value>Waxaad dhaqaajin kartaa oo keliya xabbad kuu gaar ah.</value>
+  </data>
+  <data name="ActionErrorSamePosition" xml:space="preserve">
+    <value>Dooro meel ka duwan.</value>
+  </data>
+  <data name="ActionErrorNotDirectlyConnected" xml:space="preserve">
+    <value>Meeshaasi si toos ah uguma xirna halka laga guurayo.</value>
+  </data>
+  <data name="ActionErrorNoCaptureEntitlement" xml:space="preserve">
+    <value>Ciyaaryahankaasi xaq uma laha qabasho hadda.</value>
+  </data>
+  <data name="ActionErrorEmptyCapturePosition" xml:space="preserve">
+    <value>Dooro xabbad ka soo horjeedda si aad u qabato.</value>
+  </data>
+  <data name="ActionErrorCaptureTargetNotOpponent" xml:space="preserve">
+    <value>Waxaad qaban kartaa oo keliya xabbad ka soo horjeedda.</value>
+  </data>
+  <data name="ActionErrorNoAvailableCaptureTarget" xml:space="preserve">
+    <value>Ma jiro xabbad ka soo horjeedda oo la qaban karo.</value>
+  </data>
 </root>

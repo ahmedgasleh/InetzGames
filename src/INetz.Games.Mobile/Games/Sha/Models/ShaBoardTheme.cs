@@ -16,6 +16,10 @@ public sealed class ShaBoardTheme
 
     public Color BoardBorder { get; } = Color.FromArgb("#5B4635");
 
+    public Color SelectionOutline { get; } = Color.FromArgb("#F5C45E");
+
+    public Color LegalDestination { get; } = Color.FromArgb("#E8B94F");
+
     public Color CoordinateText { get; } = Color.FromArgb("#44392E");
 
     public Color PlayerOnePiece { get; } = Color.FromArgb("#FFF3D9");

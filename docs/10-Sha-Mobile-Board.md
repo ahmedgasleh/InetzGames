@@ -1,13 +1,12 @@
-# Sha Mobile Board Preview
+# Sha Mobile Board and Gameplay
 
 ## Status and scope
 
-Step 04A adds a reusable, responsive MAUI board renderer and a developer
-preview route. The view renders only the approved 7 by 7 board squares and
-occupancy supplied as an immutable `ShaBoardState`. It does not implement
-placement, movement, capture, selection, turn management, game start, or any
-other gameplay interaction. The game rules and open requirements remain as
-documented in [Sha Game Rules](06-Sha-Game-Rules.md).
+Step 04A added a reusable responsive MAUI board renderer and a developer
+preview route; its screenshot has been reviewed and accepted. Step 04B adds a
+separate local two-player gameplay page. It uses the approved engine actions
+and does not implement or resolve gameplay rules in the presentation layer.
+Open requirements remain as documented in [Sha Game Rules](06-Sha-Game-Rules.md).
 
 ## Components and public API
 
@@ -28,6 +27,10 @@ The renderer is under `src/INetz.Games.Mobile/Games/Sha`:
 - `ShaBoardTheme.Default` centralizes the proposed canvas, square, boundary,
   coordinate, piece, and accent colors. This palette is provisional; final
   colors and piece designs remain UI decisions.
+- `ShaGameViewModel` owns the current immutable game snapshot and presentation
+  state. It submits engine actions, retains the snapshot on rejection, and
+  replaces it only after successful results. It also exposes localized phase,
+  current-player, outcome, action-error, and diagnostic text.
 
 The row/column convention comes from `ShaPosition`: row and column indexes
 are zero-based, row 0 is the top, and column 0 is the left. Human-readable
@@ -44,8 +47,9 @@ added.
 
 ## Navigable preview
 
-The existing counter page is preserved and links to the registered Shell
-route `ShaBoardPreviewPage`. The preview provides:
+The existing counter page is preserved and links to registered Shell routes
+`ShaBoardPreviewPage` and `ShaGamePage`. The preview remains read-only and
+provides:
 
 - An empty board.
 - A partial occupied sample with 12 placements.
@@ -56,6 +60,38 @@ Occupied samples are produced by submitting legal placements to
 `ShaGameEngine` in deterministic playable-position order. No game state is
 manufactured, and preview controls do not submit actions after a board is
 displayed. Preview labels are supplied by English and Somali resource files.
+
+## Local gameplay page
+
+The gameplay route is separate from the preview. It presents current player,
+phase instruction, piece counts, outcome or unresolved diagnostic, the
+responsive board, and optional movement assistance.
+
+The local players must explicitly select which seat starts before pressing
+Start. The game then begins empty in placement phase with 12 unplaced pieces
+per player. Starting again during an unfinished game prompts for confirmation;
+there is no automatic starter choice.
+
+The board emits one playable `ShaPosition` for a completed touch or mouse
+interaction. It uses `ShaBoardGeometry.TryCreateBoard` both to draw and to hit
+test, ignores non-playable squares and points outside the board, and discards
+drag gestures beyond its tap threshold. It contains no engine rules:
+
+- Placement taps submit `ShaPlacementAction`.
+- Initial and pending captures submit `ShaCaptureAction`.
+- During normal movement, tapping an own piece selects it; tapping it again
+  clears selection; another own piece changes selection; a destination
+  submits `ShaMovementAction`.
+- Rejected actions preserve the displayed state. A rejected move retains its
+  selected source so another destination can be tried.
+- Successful actions replace the immutable snapshot returned by the engine
+  and clear stale selection.
+- Optional destination markers are queried from the engine and are disabled
+  by default. The selected square outline is always independent of that
+  setting.
+- Completed games and engine-diagnosed unresolved states are read-only. The
+  app displays the confirmed winner or the diagnostic; it does not infer a
+  draw, skip a turn, or fabricate an outcome.
 
 ## Visual and accessibility boundaries
 
@@ -69,7 +105,31 @@ formal contrast measurements and user testing have not been performed.
 `GraphicsView` provides a single drawable surface rather than individually
 accessible squares. Per-position screen-reader descriptions, keyboard or
 switch navigation, and interactive touch semantics are not implemented.
-These must be designed and validated during the gameplay UI milestone.
+These remain to be designed and validated in a later accessibility milestone.
+Somali gameplay copy is provisional and requires native-speaker review.
+
+## Manual verification procedure
+
+1. Select `INetz.Games.Mobile` as the startup project and launch the Windows
+   target.
+2. From Home, open Sha; choose each starter in separate runs and verify the
+   empty placement board begins with that player's turn.
+3. Place all 24 pieces in alternating turns. Verify occupied and light
+   squares do not accept placements, then complete each applicable initial
+   capture before movement begins.
+4. Select an own piece and a legal destination; repeat with an illegal
+   destination and verify the board and turn remain unchanged. Test changing
+   and clearing selection with assistance both off and on.
+5. Complete a formation, capture an opposing piece, and verify turn/phase
+   changes follow the engine. Verify a piece in an opposing formation remains
+   a legal capture target.
+6. Attempt a new game during active play and cancel, then confirm restart.
+   Verify completed games do not accept input.
+7. Resize the window and repeat coordinate-sensitive taps near board edges
+   and corners. Verify the original board palette and square proportions.
+
+The same flow should be repeated on mobile-sized Android and iOS displays
+when device targets are available.
 
 ## Verification
 
@@ -84,10 +144,9 @@ Validation results:
   twelve projects.
 - `git diff --check`: passed.
 
-Windows runtime and visual validation were attempted but could not start:
-the MAUI debug integration reported that no startup project is set and
-requires the user to select one through the .NET MAUI extension status bar or
-command palette. No runtime or visual result is claimed. After selecting
-`INetz.Games.Mobile` as the startup project, launch again on the local Windows
-target and check the empty, partial, and full boards, coordinate toggle,
-centered square geometry, and counter-to-preview navigation.
+Step 04A's screenshot was reviewed and accepted. Step 04B's runtime interaction
+testing remains pending: the MAUI debug integration reported that no startup
+project was configured and required selecting `INetz.Games.Mobile`. The
+application was not launched, so touch mapping and gameplay behavior have not
+been manually verified. Successful compilation and engine tests do not
+establish correct UI interaction.

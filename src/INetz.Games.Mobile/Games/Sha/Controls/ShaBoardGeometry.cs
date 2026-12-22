@@ -5,6 +5,8 @@ namespace INetz.Games.Mobile.Games.Sha.Controls;
 
 public readonly struct ShaBoardGeometry
 {
+    private const float BoardScale = 0.82f;
+
     private ShaBoardGeometry(RectF bounds, float cellSize)
     {
         Bounds = bounds;
@@ -52,6 +54,33 @@ public readonly struct ShaBoardGeometry
             side);
         geometry = new ShaBoardGeometry(bounds, cellSize);
         return true;
+    }
+
+    public static bool TryCreateBoard(RectF viewport, out ShaBoardGeometry geometry)
+    {
+        geometry = default;
+        if (!float.IsFinite(viewport.X)
+            || !float.IsFinite(viewport.Y)
+            || !float.IsFinite(viewport.Width)
+            || !float.IsFinite(viewport.Height)
+            || viewport.Width <= 0
+            || viewport.Height <= 0)
+        {
+            return false;
+        }
+
+        var boardSide = MathF.Min(viewport.Width, viewport.Height) * BoardScale;
+        if (!float.IsFinite(boardSide) || boardSide <= 0)
+        {
+            return false;
+        }
+
+        var boardViewport = new RectF(
+            viewport.X + (viewport.Width - boardSide) / 2,
+            viewport.Y + (viewport.Height - boardSide) / 2,
+            boardSide,
+            boardSide);
+        return TryCreate(boardViewport, out geometry);
     }
 
     public RectF GetCellBounds(ShaPosition position)

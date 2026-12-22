@@ -9,11 +9,12 @@ its snapshot only after success. The ViewModel should present the returned
 state; it must not reproduce board connectivity, formation, turn, capture, or
 winning rules.
 
-The current mobile usage is limited to the presentation-only board preview
-documented in [Sha Mobile Board Preview](10-Sha-Mobile-Board.md). It displays
-empty and legally constructed occupied board snapshots but does not execute
-gameplay from the UI. No MAUI, platform, persistence, or networking dependency
-is introduced by the engine or its tests.
+The mobile app includes a read-only board preview and a local gameplay page
+documented in [Sha Mobile Board Preview](10-Sha-Mobile-Board.md). Its
+presentation ViewModel owns the current immutable snapshot, queries legal
+actions, submits user actions, and only replaces state on success. No MAUI,
+platform, persistence, or networking dependency is introduced by the engine
+or its tests.
 
 ## Create a game
 
@@ -161,6 +162,27 @@ requirements.
 These APIs are sufficient for a future ViewModel to operate confirmed game
 actions without duplicating gameplay rules. This integration step found no
 missing engine capability requiring an API redesign.
+
+## Step 04B mobile gameplay integration
+
+The gameplay page is a separately registered Shell route and is reachable
+from the preserved home counter page. Both local human players share the
+device. A player must select Player One or Player Two as the starter before
+starting; there is no implicit first-game selection.
+
+`ShaGameViewModel` owns the `ShaGameState`, its immutable board snapshot,
+current player and phase presentation, selection, optional movement-assistance
+state, and user-facing action feedback. It delegates placements, movements,
+captures, legal destination queries, outcomes, and diagnostics to the
+existing Sha library. A rejected action leaves the existing snapshot intact;
+successful actions replace it with `ShaActionResult.State`.
+
+The board control maps a completed touch or mouse interaction through the
+same responsive `ShaBoardGeometry` used by drawing. It reports a playable
+`ShaPosition`, not a game action. During movement, the ViewModel uses
+`GetLegalMovementDestinations` for optional markers. Selection has its own
+square outline, independent of the assistance toggle. See the mobile board
+guide for manual interaction checks and current runtime results.
 
 ## Step 03G integration and simulation results
 

@@ -67,28 +67,34 @@ and request confirmation before encoding them.
    [Sha Engine Integration](09-Sha-Engine-Integration.md). The Sha test
    project passes 226 tests and the full solution passes 229.
 10. **Step 04A - Implement the Sha mobile board renderer and preview
-   (implemented; runtime visual check blocked).** Add a reusable responsive
+   (completed; screenshot reviewed and accepted).** Add a reusable responsive
    MAUI renderer that reads the Sha engine's immutable board state and
    topology, plus a navigable preview for empty, legal sample, and fully
-   placed boards. This remains a presentation-only feature: it does not
-   implement gameplay interaction or resolve any open rules. See
+   placed boards. See [Sha Mobile Board Preview](10-Sha-Mobile-Board.md).
+11. **Step 04B - Implement interactive local Sha gameplay (implemented;
+   runtime verification pending).** Add a separate gameplay page and
+   presentation ViewModel that submit placements, captures, and moves to the
+   existing engine. Preserve the read-only preview, explicitly select the
+   starter, and keep unresolved rules unresolved. Automated validation
+   passed, but the Windows app was not launched for interaction testing
+   because no startup project was configured. See
    [Sha Mobile Board Preview](10-Sha-Mobile-Board.md).
-11. **Resolve remaining Sha requirements.** Seek expert/product-owner
+12. **Resolve remaining Sha requirements.** Seek expert/product-owner
    verification for the listed open rules and any additional edge cases.
    Record decisions before using the unresolved cases as implementation
    requirements. The approved placement, movement, and capture subsets do
    not resolve other rules.
-12. **Continue implementing confirmed Sha gameplay.** Through separately
+13. **Continue implementing confirmed Sha gameplay.** Through separately
    approved steps, extend the UI-, persistence-, and network-independent
    engine and add automated tests for agreed behavior; do not infer answers
    to unresolved rules.
-13. **Build the Sha mobile experience.** Present the confirmed game in MAUI,
+14. **Build the Sha mobile experience.** Present the confirmed game in MAUI,
    with Somali and English localization and no hardcoded user-facing strings.
    Reuse the same engine for local single-player play.
-14. **Add backend-authoritative multiplayer.** After a separately approved
+15. **Add backend-authoritative multiplayer.** After a separately approved
    scope, host multiplayer game state and rule enforcement on the backend
    using the same game engine. Do not trust client-reported game outcomes.
-15. **Plan later catalogue games.** Define and approve separate requirements
+16. **Plan later catalogue games.** Define and approve separate requirements
    and scopes for 4Deks and Domino before adding game modules or implementing
    their rules.
 

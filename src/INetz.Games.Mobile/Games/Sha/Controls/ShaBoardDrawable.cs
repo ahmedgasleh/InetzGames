@@ -9,6 +9,11 @@ public sealed class ShaBoardDrawable : IDrawable
 {
     public ShaBoardState? BoardState { get; set; }
 
+    public ShaPosition? SelectedPosition { get; set; }
+
+    public IReadOnlyList<ShaPosition> LegalDestinationPositions { get; set; } =
+        Array.Empty<ShaPosition>();
+
     public bool ShowCoordinates { get; set; }
 
     public ShaBoardTheme Theme { get; set; } = ShaBoardTheme.Default;
@@ -30,24 +35,14 @@ public sealed class ShaBoardDrawable : IDrawable
         canvas.FillColor = Theme.CanvasBackground;
         canvas.FillRectangle(dirtyRect);
 
-        var viewportSide = MathF.Min(dirtyRect.Width, dirtyRect.Height);
-        var boardSide = viewportSide * 0.82f;
-        if (!float.IsFinite(boardSide) || boardSide <= 0)
-        {
-            return;
-        }
-
-        var boardViewport = new RectF(
-            dirtyRect.X + (dirtyRect.Width - boardSide) / 2,
-            dirtyRect.Y + (dirtyRect.Height - boardSide) / 2,
-            boardSide,
-            boardSide);
-        if (!ShaBoardGeometry.TryCreate(boardViewport, out var geometry))
+        if (!ShaBoardGeometry.TryCreateBoard(dirtyRect, out var geometry))
         {
             return;
         }
 
         DrawSquares(canvas, geometry);
+        DrawLegalDestinationMarkers(canvas, geometry);
+        DrawSelectedPosition(canvas, geometry);
         DrawBoardBorder(canvas, geometry);
         if (ShowCoordinates)
         {
@@ -87,6 +82,48 @@ public sealed class ShaBoardDrawable : IDrawable
         canvas.StrokeColor = Theme.BoardBorder;
         canvas.StrokeSize = MathF.Max(1.25f, geometry.CellSize * 0.035f);
         canvas.DrawRectangle(geometry.Bounds);
+    }
+
+    private void DrawLegalDestinationMarkers(ICanvas canvas, ShaBoardGeometry geometry)
+    {
+        foreach (var position in LegalDestinationPositions)
+        {
+            if (!ShaBoardDefinition.IsPlayable(position)
+                || BoardState?.GetOccupant(position) is not null)
+            {
+                continue;
+            }
+
+            var bounds = geometry.GetCellBounds(position);
+            var centerX = bounds.X + bounds.Width / 2;
+            var centerY = bounds.Y + bounds.Height / 2;
+            var radius = geometry.CellSize * 0.12f;
+
+            canvas.FillColor = Theme.LegalDestination;
+            canvas.FillCircle(centerX, centerY, radius);
+            canvas.StrokeColor = Theme.BoardBorder;
+            canvas.StrokeSize = MathF.Max(0.75f, geometry.CellSize * 0.012f);
+            canvas.DrawCircle(centerX, centerY, radius);
+        }
+    }
+
+    private void DrawSelectedPosition(ICanvas canvas, ShaBoardGeometry geometry)
+    {
+        if (SelectedPosition is not ShaPosition position
+            || !ShaBoardDefinition.IsPlayable(position))
+        {
+            return;
+        }
+
+        var bounds = geometry.GetCellBounds(position);
+        var inset = geometry.CellSize * 0.075f;
+        canvas.StrokeColor = Theme.SelectionOutline;
+        canvas.StrokeSize = MathF.Max(2f, geometry.CellSize * 0.055f);
+        canvas.DrawRectangle(new RectF(
+            bounds.X + inset,
+            bounds.Y + inset,
+            bounds.Width - inset * 2,
+            bounds.Height - inset * 2));
     }
 
     private void DrawCoordinates(ICanvas canvas, ShaBoardGeometry geometry)

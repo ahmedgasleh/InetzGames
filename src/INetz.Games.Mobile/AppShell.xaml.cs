@@ -8,5 +8,6 @@ public partial class AppShell : Shell
 	{
 		InitializeComponent();
 		Routing.RegisterRoute(nameof(ShaBoardPreviewPage), typeof(ShaBoardPreviewPage));
+		Routing.RegisterRoute(nameof(ShaGamePage), typeof(ShaGamePage));
 	}
 }

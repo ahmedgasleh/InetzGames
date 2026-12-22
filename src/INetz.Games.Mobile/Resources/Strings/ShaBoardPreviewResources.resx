@@ -30,4 +30,121 @@
   <data name="Coordinates" xml:space="preserve">
     <value>Coordinates</value>
   </data>
+  <data name="GameNavigation" xml:space="preserve">
+    <value>Play Sha</value>
+  </data>
+  <data name="GameTitle" xml:space="preserve">
+    <value>Sha</value>
+  </data>
+  <data name="PlayerOne" xml:space="preserve">
+    <value>Player 1</value>
+  </data>
+  <data name="PlayerTwo" xml:space="preserve">
+    <value>Player 2</value>
+  </data>
+  <data name="ChooseStarterPrompt" xml:space="preserve">
+    <value>Select which player starts, then start the game.</value>
+  </data>
+  <data name="StartingPlayerText" xml:space="preserve">
+    <value>Starting player: {0}</value>
+  </data>
+  <data name="StartGame" xml:space="preserve">
+    <value>Start game</value>
+  </data>
+  <data name="NewGame" xml:space="preserve">
+    <value>New game</value>
+  </data>
+  <data name="CurrentPlayerText" xml:space="preserve">
+    <value>Current player: {0}</value>
+  </data>
+  <data name="PieceCounts" xml:space="preserve">
+    <value>{0}: {1} on board, {2} unplaced   {3}: {4} on board, {5} unplaced</value>
+  </data>
+  <data name="PlacementInstruction" xml:space="preserve">
+    <value>{0}: place a piece.</value>
+  </data>
+  <data name="InitialCaptureInstruction" xml:space="preserve">
+    <value>{0}: select an opposing piece to capture.</value>
+  </data>
+  <data name="MovementInstruction" xml:space="preserve">
+    <value>{0}: select one of your pieces, then a destination.</value>
+  </data>
+  <data name="PendingCaptureInstruction" xml:space="preserve">
+    <value>{0}: select an opposing piece to capture.</value>
+  </data>
+  <data name="CompletedInstruction" xml:space="preserve">
+    <value>Game complete.</value>
+  </data>
+  <data name="WinnerAnnouncement" xml:space="preserve">
+    <value>{0} wins.</value>
+  </data>
+  <data name="SelectYourPiece" xml:space="preserve">
+    <value>Select one of your own pieces first.</value>
+  </data>
+  <data name="MovementAssistance" xml:space="preserve">
+    <value>Show legal destinations</value>
+  </data>
+  <data name="RestartConfirmationTitle" xml:space="preserve">
+    <value>Start a new game?</value>
+  </data>
+  <data name="RestartConfirmationMessage" xml:space="preserve">
+    <value>The current game is not finished. Starting over will discard it.</value>
+  </data>
+  <data name="RestartConfirmationAccept" xml:space="preserve">
+    <value>Start new game</value>
+  </data>
+  <data name="RestartConfirmationCancel" xml:space="preserve">
+    <value>Keep playing</value>
+  </data>
+  <data name="DiagnosticBlockedMovement" xml:space="preserve">
+    <value>{0} has no legal move with more than three pieces. This rule is unresolved; no result is inferred.</value>
+  </data>
+  <data name="DiagnosticPendingCaptureTargets" xml:space="preserve">
+    <value>A capture is pending, but no opposing piece is available. The situation is unresolved.</value>
+  </data>
+  <data name="ActionErrorIncorrectGamePhase" xml:space="preserve">
+    <value>That action is not available in this phase.</value>
+  </data>
+  <data name="ActionErrorWrongPlayer" xml:space="preserve">
+    <value>It is not that player's turn.</value>
+  </data>
+  <data name="ActionErrorInvalidPosition" xml:space="preserve">
+    <value>Choose a playable square.</value>
+  </data>
+  <data name="ActionErrorOccupiedPosition" xml:space="preserve">
+    <value>That square is occupied.</value>
+  </data>
+  <data name="ActionErrorNoPiecesRemaining" xml:space="preserve">
+    <value>That player has no pieces left to place.</value>
+  </data>
+  <data name="ActionErrorGameCompleted" xml:space="preserve">
+    <value>This game is complete.</value>
+  </data>
+  <data name="ActionErrorCapturePending" xml:space="preserve">
+    <value>Complete the pending capture before moving.</value>
+  </data>
+  <data name="ActionErrorEmptySource" xml:space="preserve">
+    <value>There is no piece at the selected source.</value>
+  </data>
+  <data name="ActionErrorSourceNotOwned" xml:space="preserve">
+    <value>You can only move your own piece.</value>
+  </data>
+  <data name="ActionErrorSamePosition" xml:space="preserve">
+    <value>Choose a different destination.</value>
+  </data>
+  <data name="ActionErrorNotDirectlyConnected" xml:space="preserve">
+    <value>That destination is not directly connected.</value>
+  </data>
+  <data name="ActionErrorNoCaptureEntitlement" xml:space="preserve">
+    <value>That player is not entitled to capture now.</value>
+  </data>
+  <data name="ActionErrorEmptyCapturePosition" xml:space="preserve">
+    <value>Choose an opposing piece to capture.</value>
+  </data>
+  <data name="ActionErrorCaptureTargetNotOpponent" xml:space="preserve">
+    <value>You can only capture an opposing piece.</value>
+  </data>
+  <data name="ActionErrorNoAvailableCaptureTarget" xml:space="preserve">
+    <value>No opposing piece is available to capture.</value>
+  </data>
 </root>

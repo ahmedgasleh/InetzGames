@@ -36,6 +36,11 @@
                 Text="{x:Static sha:ShaBoardPreviewLabels.Navigation}"
                 Clicked="OnShaBoardPreviewClicked"
                 HorizontalOptions="Fill" />
+
+            <Button
+                Text="{x:Static sha:ShaGameLabels.GameNavigation}"
+                Clicked="OnShaGameClicked"
+                HorizontalOptions="Fill" />
         </VerticalStackLayout>
     </ScrollView>
 
