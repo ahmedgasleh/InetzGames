@@ -1,14 +1,70 @@
 # iNetz Games
 
-The .NET 10 solution is `INetz.Games.sln`. Its root namespace is `INetz.Games`
-and its primary domain is `games.inetz.ca`.
+iNetz Games is a .NET 10 solution for a Somali- and English-language game
+platform, initially intended for East African communities, especially
+Somali-speaking communities.
 
-The .NET MAUI app displays **iNetz Games** and uses application ID
-`ca.inetz.games`. Both Somali (`so`) and English (`en`) are required languages.
+| Property | Value |
+| --- | --- |
+| Solution | `INetz.Games.sln` |
+| Root namespace | `INetz.Games` |
+| Domain | `games.inetz.ca` |
+| Mobile | .NET MAUI |
+| Backend | ASP.NET Core |
+| Development OS | Windows 11 |
+| Development tools | Visual Studio and Visual Studio Code |
+| Languages | Somali (`so`) and English (`en`) |
 
-## Game modules
+## Game catalogue
 
-Use one project and matching namespace per independent game. Sha uses
-`INetz.Games.Sha`. Future modules use `INetz.Games.FourDeks` for **4Deks**
-and `INetz.Games.Domino` for Domino. Shared game abstractions live in
-`INetz.Games.Abstractions`.
+- **Sha** - two-player board game; first implementation priority. Its rules
+  have not yet been confirmed or implemented.
+- **4Deks** - four-player card game using four standard 52-card decks;
+  planned.
+- **Domino** - two-player game; planned.
+
+These are product plans, not claims that gameplay is implemented. The current
+mobile page and API are starter templates.
+
+## Solution structure
+
+- `src/INetz.Games.Mobile` - .NET MAUI application (`ca.inetz.games`).
+- `src/INetz.Games.Api` - ASP.NET Core API.
+- `src/INetz.Games.Application` - application-level project boundary.
+- `src/INetz.Games.Contracts` - contract project boundary.
+- `src/INetz.Games.Core` - core project boundary.
+- `src/INetz.Games.Infrastructure` - infrastructure project boundary.
+- `src/INetz.Games.Abstractions` - shared game abstraction project boundary.
+- `src/INetz.Games.Sha` - Sha game project boundary.
+- `tests/` - four xUnit test projects for API, Application, Core, and Sha.
+
+The projects are currently scaffolds: project boundaries exist, but there are
+no project-to-project references or implemented game engines yet. See
+[System Architecture](docs/02-System-Architecture.md) for the intended
+boundaries and [Development Roadmap](docs/03-Development-Roadmap.md) for
+planned milestones.
+
+## Development
+
+Install the .NET 10 SDK and the .NET MAUI workload in Visual Studio on Windows
+11. Visual Studio Code with the C# tooling is also supported. From the
+repository root:
+
+```powershell
+dotnet sln INetz.Games.sln list
+dotnet build INetz.Games.sln --configuration Debug
+dotnet test INetz.Games.sln --configuration Debug
+dotnet list INetz.Games.sln package --vulnerable --include-transitive
+```
+
+The baseline and the SDK-selection caveat (there is no `global.json`) are
+documented in [Baseline Verification](docs/04-Baseline-Verification.md).
+Repository-wide development constraints are in [AGENTS.md](AGENTS.md).
+
+## Documentation
+
+- [Project Overview](docs/01-Project-Overview.md)
+- [System Architecture](docs/02-System-Architecture.md)
+- [Development Roadmap](docs/03-Development-Roadmap.md)
+- [Baseline Verification](docs/04-Baseline-Verification.md)
+- [Architecture Decisions](docs/05-Architecture-Decisions.md)

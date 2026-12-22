@@ -1,0 +1,61 @@
+# System Architecture
+
+## Existing solution layout
+
+`INetz.Games.sln` currently contains twelve projects:
+
+| Project | Current role/status |
+| --- | --- |
+| `src/INetz.Games.Mobile` | .NET MAUI single-project app; currently a template counter page. Targets Android, iOS, Mac Catalyst, and Windows (conditional on OS). |
+| `src/INetz.Games.Api` | ASP.NET Core Web API; currently a template Weather Forecast endpoint and OpenAPI setup. |
+| `src/INetz.Games.Application` | Empty scaffold. |
+| `src/INetz.Games.Contracts` | Empty scaffold. |
+| `src/INetz.Games.Core` | Empty scaffold. |
+| `src/INetz.Games.Infrastructure` | Empty scaffold. |
+| `src/INetz.Games.Abstractions` | Empty scaffold for shared game abstractions. |
+| `src/INetz.Games.Sha` | Empty scaffold for the first game module. |
+| `tests/INetz.Games.Api.Tests` | xUnit project with one empty template test. |
+| `tests/INetz.Games.Application.Tests` | xUnit project with one empty template test. |
+| `tests/INetz.Games.Core.Tests` | xUnit project with one empty template test. |
+| `tests/INetz.Games.Sha.Tests` | xUnit project with one empty template test. |
+
+No source project currently declares a project-to-project reference. The
+project names indicate intended boundaries, not completed layering or
+integration.
+
+## Intended boundaries
+
+The intended modular design keeps game rules and state transitions in game
+engines that are independent of MAUI, persistence, and networking. Shared
+game contracts or abstractions belong outside presentation and infrastructure
+details. The MAUI app presents the game and invokes the engine; the ASP.NET
+Core backend hosts server-side application capabilities and remains the
+authority for multiplayer state.
+
+Mobile single-player and server-authoritative multiplayer should reuse the
+same game engine. A game engine should not depend on the mobile UI, storage
+technology, transport, or API host. These are development constraints for
+future work; they are not yet represented by project references or runtime
+behavior.
+
+## Cross-cutting requirements
+
+- Support Somali (`so`) and English (`en`) throughout user-facing experiences.
+  Localized features must use resources rather than hardcoded user-facing
+  strings.
+- Keep wallet balances and payment verification server-authoritative if and
+  when those capabilities are approved for implementation.
+- Validate game logic with automated unit tests.
+- Do not settle or encode unconfirmed Sha rules.
+
+## Dependencies currently present
+
+- API: `Microsoft.AspNetCore.OpenApi` 10.0.12.
+- MAUI: `Microsoft.Maui.Controls` at the SDK-provided `$(MauiVersion)` and
+  `Microsoft.Extensions.Logging.Debug` 10.0.0.
+- Each test project: xUnit 2.9.3, xUnit runner 3.1.4,
+  `Microsoft.NET.Test.Sdk` 17.14.1, and Coverlet collector 6.0.4.
+
+The API OpenAPI package version in the working tree is 10.0.12 (up from 10.0.7
+in the committed version); see the current working-tree status in
+[Baseline Verification](04-Baseline-Verification.md).
