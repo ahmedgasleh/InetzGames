@@ -42,6 +42,36 @@
   <data name="PlayerTwo" xml:space="preserve">
     <value>Ciyaaryahan 2</value>
   </data>
+  <data name="PlayerOneSymbolDescription" xml:space="preserve">
+    <value>Calaamadda xabbadda fool-maroodiga ah ee giraanta leh</value>
+  </data>
+  <data name="PlayerTwoSymbolDescription" xml:space="preserve">
+    <value>Calaamadda xabbadda midabka terracotta ah ee dhibicda leh</value>
+  </data>
+  <data name="GameNotStarted" xml:space="preserve">
+    <value>Ciyaartu weli ma bilaaban</value>
+  </data>
+  <data name="CurrentTurn" xml:space="preserve">
+    <value>Ciyaaryahanka hadda</value>
+  </data>
+  <data name="WaitingTurn" xml:space="preserve">
+    <value>Wuu sugayaa</value>
+  </data>
+  <data name="GameCompleteStatus" xml:space="preserve">
+    <value>Ciyaartu way dhammaatay</value>
+  </data>
+  <data name="PiecesOnBoard" xml:space="preserve">
+    <value>Loox saaran: {0}</value>
+  </data>
+  <data name="PiecesNotYetPlaced" xml:space="preserve">
+    <value>Aan la dhigin: {0}</value>
+  </data>
+  <data name="PiecesCaptured" xml:space="preserve">
+    <value>La qabtay: {0}</value>
+  </data>
+  <data name="PlacementProgress" xml:space="preserve">
+    <value>Dhigista: {0} ka mid ah {1} xabbo ayaa la dhigay</value>
+  </data>
   <data name="ChooseStarterPrompt" xml:space="preserve">
     <value>Dooro ciyaaryahanka bilaabaya, dabadeed ciyaarta bilow.</value>
   </data>
@@ -69,6 +99,12 @@
   <data name="MovementInstruction" xml:space="preserve">
     <value>{0}: dooro xabbad kuu gaar ah, dabadeed meel loo raro.</value>
   </data>
+  <data name="MovementDestinationInstruction" xml:space="preserve">
+    <value>{0}: dooro meel bannaan oo sharci ah oo loo guuro.</value>
+  </data>
+  <data name="FormationCaptureInstruction" xml:space="preserve">
+    <value>{0}: saddex-xabbo ayaa la sameeyay. Dooro xabbad ka soo horjeedda si aad u qabato.</value>
+  </data>
   <data name="PendingCaptureInstruction" xml:space="preserve">
     <value>{0}: dooro xabbad ka soo horjeedda si aad u qabato.</value>
   </data>
@@ -77,6 +113,12 @@
   </data>
   <data name="WinnerAnnouncement" xml:space="preserve">
     <value>{0} ayaa guuleystay.</value>
+  </data>
+  <data name="OutcomeFewerThanThreePieces" xml:space="preserve">
+    <value>Ka soo horjeedku wuxuu lahaa wax ka yar saddex xabbo.</value>
+  </data>
+  <data name="OutcomeThreePiecesBlocked" xml:space="preserve">
+    <value>Ka soo horjeedku wuxuu lahaa saddex xabbo oo ma dhaqaaqi karin.</value>
   </data>
   <data name="SelectYourPiece" xml:space="preserve">
     <value>Marka hore dooro xabbad kuu gaar ah.</value>

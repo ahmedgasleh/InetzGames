@@ -7,32 +7,88 @@
              x:Class="INetz.Games.Mobile.Games.Sha.Views.ShaGamePage"
              x:DataType="viewModels:ShaGameViewModel"
              Title="{x:Static labels:ShaGameLabels.GameTitle}">
-    <Grid Padding="12"
-          RowDefinitions="Auto,*,Auto"
-          RowSpacing="8">
-        <VerticalStackLayout Grid.Row="0"
+    <Grid Padding="10"
+          RowDefinitions="Auto,Auto,*,Auto,Auto"
+          RowSpacing="6">
+        <Border Grid.Row="0"
+                IsVisible="{Binding HasGame}"
+                Padding="8"
+                Stroke="#8A7458"
+                StrokeThickness="1">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="8" />
+            </Border.StrokeShape>
+            <Border.Triggers>
+                <DataTrigger TargetType="Border"
+                             Binding="{Binding PlayerOneIsActive}"
+                             Value="True">
+                    <Setter Property="StrokeThickness" Value="3" />
+                </DataTrigger>
+            </Border.Triggers>
+            <Grid ColumnDefinitions="Auto,*"
+                  RowDefinitions="Auto,Auto,Auto"
+                  ColumnSpacing="8"
+                  RowSpacing="2">
+                <Label Grid.RowSpan="3"
+                       Text="{Binding PlayerOnePieceSymbol}"
+                       TextColor="{Binding PlayerOnePieceColor}"
+                       FontSize="30"
+                       VerticalOptions="Center"
+                       SemanticProperties.Description="{Binding PlayerOneSymbolDescription}" />
+                <Grid Grid.Column="1"
+                      ColumnDefinitions="*,Auto">
+                    <Label Text="{Binding PlayerOneLabel}"
+                           FontAttributes="Bold"
+                           SemanticProperties.HeadingLevel="Level2" />
+                    <Label Grid.Column="1"
+                           Text="{Binding PlayerOneTurnStatus}"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="End" />
+                </Grid>
+                <Label Grid.Row="1"
+                       Grid.Column="1"
+                       Text="{Binding PlayerOnePiecesOnBoardText}" />
+                <FlexLayout Grid.Row="2"
+                            Grid.Column="1"
+                            Direction="Row"
+                            Wrap="Wrap"
+                            JustifyContent="SpaceBetween">
+                    <Label Text="{Binding PlayerOnePiecesNotYetPlacedText}"
+                           IsVisible="{Binding IsPlacementPhase}" />
+                    <Label Text="{Binding PlayerOneCapturedPiecesText}"
+                           IsVisible="{Binding PlayerOneHasCapturedPieces}" />
+                </FlexLayout>
+            </Grid>
+        </Border>
+
+        <VerticalStackLayout Grid.Row="1"
                              Spacing="3">
-            <Label Text="{Binding CurrentPlayerText}"
-                   IsVisible="{Binding HasGame}"
-                   FontAttributes="Bold" />
             <Label Text="{Binding PhaseInstruction}"
                    FontSize="16"
-                   FontAttributes="Bold" />
-            <Label Text="{Binding PieceCountSummary}"
-                   IsVisible="{Binding HasGame}"
-                   FontSize="12" />
+                   FontAttributes="Bold"
+                   LineBreakMode="WordWrap" />
+            <Label Text="{Binding PlacementProgressText}"
+                   IsVisible="{Binding IsPlacementPhase}"
+                   LineBreakMode="WordWrap" />
             <Label Text="{Binding DiagnosticMessage}"
                    IsVisible="{Binding HasDiagnostic}"
-                   TextColor="DarkRed" />
+                   TextColor="DarkRed"
+                   LineBreakMode="WordWrap" />
             <Label Text="{Binding OutcomeMessage}"
                    IsVisible="{Binding IsGameCompleted}"
-                   FontAttributes="Bold" />
+                   FontAttributes="Bold"
+                   LineBreakMode="WordWrap"
+                   SemanticProperties.HeadingLevel="Level2" />
+            <Label Text="{Binding OutcomeReasonMessage}"
+                   IsVisible="{Binding IsGameCompleted}"
+                   LineBreakMode="WordWrap" />
             <Label Text="{Binding ActionFeedback}"
-                   IsVisible="{Binding HasActionFeedback}" />
+                   IsVisible="{Binding HasActionFeedback}"
+                   LineBreakMode="WordWrap" />
         </VerticalStackLayout>
 
         <controls:ShaBoardView x:Name="BoardView"
-                               Grid.Row="1"
+                               Grid.Row="2"
                                BoardState="{Binding BoardState}"
                                SelectedPosition="{Binding SelectedPosition}"
                                LegalDestinationPositions="{Binding LegalMovementDestinations}"
@@ -41,11 +97,63 @@
                                HorizontalOptions="Fill"
                                VerticalOptions="Fill" />
 
-        <VerticalStackLayout Grid.Row="2"
-                             Spacing="6">
+        <Border Grid.Row="3"
+                IsVisible="{Binding HasGame}"
+                Padding="8"
+                Stroke="#8A7458"
+                StrokeThickness="1">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="8" />
+            </Border.StrokeShape>
+            <Border.Triggers>
+                <DataTrigger TargetType="Border"
+                             Binding="{Binding PlayerTwoIsActive}"
+                             Value="True">
+                    <Setter Property="StrokeThickness" Value="3" />
+                </DataTrigger>
+            </Border.Triggers>
+            <Grid ColumnDefinitions="Auto,*"
+                  RowDefinitions="Auto,Auto,Auto"
+                  ColumnSpacing="8"
+                  RowSpacing="2">
+                <Label Grid.RowSpan="3"
+                       Text="{Binding PlayerTwoPieceSymbol}"
+                       TextColor="{Binding PlayerTwoPieceColor}"
+                       FontSize="30"
+                       VerticalOptions="Center"
+                       SemanticProperties.Description="{Binding PlayerTwoSymbolDescription}" />
+                <Grid Grid.Column="1"
+                      ColumnDefinitions="*,Auto">
+                    <Label Text="{Binding PlayerTwoLabel}"
+                           FontAttributes="Bold"
+                           SemanticProperties.HeadingLevel="Level2" />
+                    <Label Grid.Column="1"
+                           Text="{Binding PlayerTwoTurnStatus}"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="End" />
+                </Grid>
+                <Label Grid.Row="1"
+                       Grid.Column="1"
+                       Text="{Binding PlayerTwoPiecesOnBoardText}" />
+                <FlexLayout Grid.Row="2"
+                            Grid.Column="1"
+                            Direction="Row"
+                            Wrap="Wrap"
+                            JustifyContent="SpaceBetween">
+                    <Label Text="{Binding PlayerTwoPiecesNotYetPlacedText}"
+                           IsVisible="{Binding IsPlacementPhase}" />
+                    <Label Text="{Binding PlayerTwoCapturedPiecesText}"
+                           IsVisible="{Binding PlayerTwoHasCapturedPieces}" />
+                </FlexLayout>
+            </Grid>
+        </Border>
+
+        <VerticalStackLayout Grid.Row="4"
+                             Spacing="4">
             <Label Text="{Binding StartingPlayerText}"
                    HorizontalTextAlignment="Center"
-                   FontSize="12" />
+                   FontSize="12"
+                   LineBreakMode="WordWrap" />
             <FlexLayout Direction="Row"
                         Wrap="Wrap"
                         JustifyContent="Center"

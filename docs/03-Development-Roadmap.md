@@ -79,22 +79,29 @@ and request confirmation before encoding them.
    passed, but the Windows app was not launched for interaction testing
    because no startup project was configured. See
    [Sha Mobile Board Preview](10-Sha-Mobile-Board.md).
-12. **Resolve remaining Sha requirements.** Seek expert/product-owner
+12. **Step 04C - Add Sha player indicators and status UI (implemented;
+   runtime verification pending).** Display engine-derived player counters,
+   active-turn indicators, placement progress, phase-specific instructions,
+   outcome reasons, and unresolved diagnostics in localized player panels
+   around the responsive board. Automated builds and tests pass, but
+   interactive runtime behavior has not been verified. See
+   [Sha Mobile Board Preview](10-Sha-Mobile-Board.md).
+13. **Resolve remaining Sha requirements.** Seek expert/product-owner
    verification for the listed open rules and any additional edge cases.
    Record decisions before using the unresolved cases as implementation
    requirements. The approved placement, movement, and capture subsets do
    not resolve other rules.
-13. **Continue implementing confirmed Sha gameplay.** Through separately
+14. **Continue implementing confirmed Sha gameplay.** Through separately
    approved steps, extend the UI-, persistence-, and network-independent
    engine and add automated tests for agreed behavior; do not infer answers
    to unresolved rules.
-14. **Build the Sha mobile experience.** Present the confirmed game in MAUI,
+15. **Build the Sha mobile experience.** Present the confirmed game in MAUI,
    with Somali and English localization and no hardcoded user-facing strings.
    Reuse the same engine for local single-player play.
-15. **Add backend-authoritative multiplayer.** After a separately approved
+16. **Add backend-authoritative multiplayer.** After a separately approved
    scope, host multiplayer game state and rule enforcement on the backend
    using the same game engine. Do not trust client-reported game outcomes.
-16. **Plan later catalogue games.** Define and approve separate requirements
+17. **Plan later catalogue games.** Define and approve separate requirements
    and scopes for 4Deks and Domino before adding game modules or implementing
    their rules.
 

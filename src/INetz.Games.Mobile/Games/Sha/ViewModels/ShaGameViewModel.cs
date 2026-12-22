@@ -7,6 +7,8 @@ using INetz.Games.Sha.Engine;
 using INetz.Games.Sha.Enums;
 using INetz.Games.Sha.Models;
 using INetz.Games.Sha.Results;
+using INetz.Games.Mobile.Games.Sha.Models;
+using Microsoft.Maui.Graphics;
 
 namespace INetz.Games.Mobile.Games.Sha.ViewModels;
 
@@ -61,6 +63,8 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
 
     public bool IsGameCompleted => _gameState?.Outcome.IsCompleted == true;
 
+    public bool IsPlacementPhase => _gameState?.Phase == ShaGamePhase.Placement;
+
     public bool CanInteractWithBoard =>
         _gameState is not null
         && !_gameState.Outcome.IsCompleted
@@ -77,6 +81,64 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
     public string PlayerOneLabel => ShaGameLabels.PlayerName(ShaPlayerId.PlayerOne);
 
     public string PlayerTwoLabel => ShaGameLabels.PlayerName(ShaPlayerId.PlayerTwo);
+
+    public string PlayerOnePieceSymbol => "◎";
+
+    public string PlayerTwoPieceSymbol => "⊙";
+
+    public Color PlayerOnePieceColor => ShaBoardTheme.Default.PlayerOnePiece;
+
+    public Color PlayerTwoPieceColor => ShaBoardTheme.Default.PlayerTwoPiece;
+
+    public string PlayerOneSymbolDescription => ShaGameLabels.Get("PlayerOneSymbolDescription");
+
+    public string PlayerTwoSymbolDescription => ShaGameLabels.Get("PlayerTwoSymbolDescription");
+
+    public bool PlayerOneIsActive =>
+        _gameState is not null
+        && !_gameState.Outcome.IsCompleted
+        && _gameState.CurrentPlayer == ShaPlayerId.PlayerOne;
+
+    public bool PlayerTwoIsActive =>
+        _gameState is not null
+        && !_gameState.Outcome.IsCompleted
+        && _gameState.CurrentPlayer == ShaPlayerId.PlayerTwo;
+
+    public string PlayerOneTurnStatus => GetPlayerTurnStatus(ShaPlayerId.PlayerOne);
+
+    public string PlayerTwoTurnStatus => GetPlayerTurnStatus(ShaPlayerId.PlayerTwo);
+
+    public string PlayerOnePiecesOnBoardText => GetPiecesOnBoardText(ShaPlayerId.PlayerOne);
+
+    public string PlayerTwoPiecesOnBoardText => GetPiecesOnBoardText(ShaPlayerId.PlayerTwo);
+
+    public string PlayerOnePiecesNotYetPlacedText =>
+        GetPiecesNotYetPlacedText(ShaPlayerId.PlayerOne);
+
+    public string PlayerTwoPiecesNotYetPlacedText =>
+        GetPiecesNotYetPlacedText(ShaPlayerId.PlayerTwo);
+
+    public string PlayerOneCapturedPiecesText => GetCapturedPiecesText(ShaPlayerId.PlayerOne);
+
+    public string PlayerTwoCapturedPiecesText => GetCapturedPiecesText(ShaPlayerId.PlayerTwo);
+
+    public bool PlayerOneHasCapturedPieces =>
+        _gameState is not null
+        && !IsPlacementPhase
+        && _gameState.PlayerOne.CapturedPieceCount > 0;
+
+    public bool PlayerTwoHasCapturedPieces =>
+        _gameState is not null
+        && !IsPlacementPhase
+        && _gameState.PlayerTwo.CapturedPieceCount > 0;
+
+    public string PlacementProgressText =>
+        _gameState is null
+            ? string.Empty
+            : ShaGameLabels.Format(
+                "PlacementProgress",
+                _gameState.PlacementProgress,
+                ShaBoardDefinition.PlayablePositionCount);
 
     public string MovementAssistanceLabel => ShaGameLabels.Get("MovementAssistance");
 
@@ -112,9 +174,13 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
                 ShaGamePhase.InitialCapture =>
                     ShaGameLabels.Format("InitialCaptureInstruction", playerName),
                 ShaGamePhase.NormalMovement =>
-                    ShaGameLabels.Format("MovementInstruction", playerName),
+                    ShaGameLabels.Format(
+                        _selectedPosition.HasValue
+                            ? "MovementDestinationInstruction"
+                            : "MovementInstruction",
+                        playerName),
                 ShaGamePhase.PendingCapture =>
-                    ShaGameLabels.Format("PendingCaptureInstruction", playerName),
+                    ShaGameLabels.Format("FormationCaptureInstruction", playerName),
                 ShaGamePhase.Completed =>
                     ShaGameLabels.Get("CompletedInstruction"),
                 _ => throw new ArgumentOutOfRangeException(
@@ -122,26 +188,6 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
                     _gameState.Phase,
                     "Unsupported Sha game phase.")
             };
-        }
-    }
-
-    public string PieceCountSummary
-    {
-        get
-        {
-            if (_gameState is null)
-            {
-                return string.Empty;
-            }
-
-            return ShaGameLabels.Format(
-                "PieceCounts",
-                PlayerOneLabel,
-                _gameState.PlayerOne.PiecesOnBoard,
-                _gameState.PlayerOne.PiecesNotYetPlaced,
-                PlayerTwoLabel,
-                _gameState.PlayerTwo.PiecesOnBoard,
-                _gameState.PlayerTwo.PiecesNotYetPlaced);
         }
     }
 
@@ -159,6 +205,31 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
             return ShaGameLabels.Format(
                 "WinnerAnnouncement",
                 ShaGameLabels.PlayerName(winner));
+        }
+    }
+
+    public string OutcomeReasonMessage
+    {
+        get
+        {
+            if (_gameState is null || !_gameState.Outcome.IsCompleted)
+            {
+                return string.Empty;
+            }
+
+            var loser = _gameState.Outcome.Loser
+                ?? throw new InvalidOperationException("A completed Sha game must have a loser.");
+            var resourceName = _gameState.Outcome.Reason switch
+            {
+                ShaGameOutcomeReason.FewerThanThreePieces =>
+                    "OutcomeFewerThanThreePieces",
+                ShaGameOutcomeReason.ThreePiecesAndNoLegalMove =>
+                    "OutcomeThreePiecesBlocked",
+                _ => throw new InvalidOperationException(
+                    "A completed Sha game must have a supported outcome reason.")
+            };
+
+            return ShaGameLabels.Format(resourceName, ShaGameLabels.PlayerName(loser));
         }
     }
 
@@ -260,6 +331,50 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
     private ShaGameDiagnostic? CurrentDiagnostic =>
         _gameState is null ? null : ShaGameOutcomeEvaluator.GetDiagnostic(_gameState);
 
+    private string GetPlayerTurnStatus(ShaPlayerId playerId)
+    {
+        if (_gameState is null)
+        {
+            return ShaGameLabels.Get("GameNotStarted");
+        }
+
+        if (_gameState.Outcome.IsCompleted)
+        {
+            return ShaGameLabels.Get("GameCompleteStatus");
+        }
+
+        return _gameState.CurrentPlayer == playerId
+            ? ShaGameLabels.Get("CurrentTurn")
+            : ShaGameLabels.Get("WaitingTurn");
+    }
+
+    private string GetPiecesOnBoardText(ShaPlayerId playerId)
+    {
+        return _gameState is null
+            ? string.Empty
+            : ShaGameLabels.Format(
+                "PiecesOnBoard",
+                _gameState.GetPlayer(playerId).PiecesOnBoard);
+    }
+
+    private string GetPiecesNotYetPlacedText(ShaPlayerId playerId)
+    {
+        return _gameState is null
+            ? string.Empty
+            : ShaGameLabels.Format(
+                "PiecesNotYetPlaced",
+                _gameState.GetPlayer(playerId).PiecesNotYetPlaced);
+    }
+
+    private string GetCapturedPiecesText(ShaPlayerId playerId)
+    {
+        return _gameState is null
+            ? string.Empty
+            : ShaGameLabels.Format(
+                "PiecesCaptured",
+                _gameState.GetPlayer(playerId).CapturedPieceCount);
+    }
+
     private void HandleMovementSelection(ShaGameState state, ShaPosition position)
     {
         if (_selectedPosition is ShaPosition selected && selected == position)
@@ -311,6 +426,7 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
         _selectedPosition = position;
         OnPropertyChanged(nameof(SelectedPosition));
         OnPropertyChanged(nameof(LegalMovementDestinations));
+        OnPropertyChanged(nameof(PhaseInstruction));
     }
 
     private void SetActionFeedback(string message)
@@ -332,12 +448,26 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(HasGame));
         OnPropertyChanged(nameof(HasActiveGame));
         OnPropertyChanged(nameof(IsGameCompleted));
+        OnPropertyChanged(nameof(IsPlacementPhase));
         OnPropertyChanged(nameof(CanInteractWithBoard));
         OnPropertyChanged(nameof(IsBoardInputTransparent));
+        OnPropertyChanged(nameof(PlayerOneIsActive));
+        OnPropertyChanged(nameof(PlayerTwoIsActive));
+        OnPropertyChanged(nameof(PlayerOneTurnStatus));
+        OnPropertyChanged(nameof(PlayerTwoTurnStatus));
         OnPropertyChanged(nameof(CurrentPlayerText));
         OnPropertyChanged(nameof(PhaseInstruction));
-        OnPropertyChanged(nameof(PieceCountSummary));
+        OnPropertyChanged(nameof(PlayerOnePiecesOnBoardText));
+        OnPropertyChanged(nameof(PlayerTwoPiecesOnBoardText));
+        OnPropertyChanged(nameof(PlayerOnePiecesNotYetPlacedText));
+        OnPropertyChanged(nameof(PlayerTwoPiecesNotYetPlacedText));
+        OnPropertyChanged(nameof(PlayerOneCapturedPiecesText));
+        OnPropertyChanged(nameof(PlayerTwoCapturedPiecesText));
+        OnPropertyChanged(nameof(PlayerOneHasCapturedPieces));
+        OnPropertyChanged(nameof(PlayerTwoHasCapturedPieces));
+        OnPropertyChanged(nameof(PlacementProgressText));
         OnPropertyChanged(nameof(OutcomeMessage));
+        OnPropertyChanged(nameof(OutcomeReasonMessage));
         OnPropertyChanged(nameof(HasDiagnostic));
         OnPropertyChanged(nameof(DiagnosticMessage));
         OnPropertyChanged(nameof(StartGameButtonText));

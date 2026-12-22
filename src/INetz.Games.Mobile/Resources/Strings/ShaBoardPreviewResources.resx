@@ -42,6 +42,36 @@
   <data name="PlayerTwo" xml:space="preserve">
     <value>Player 2</value>
   </data>
+  <data name="PlayerOneSymbolDescription" xml:space="preserve">
+    <value>Ivory ring-marked piece</value>
+  </data>
+  <data name="PlayerTwoSymbolDescription" xml:space="preserve">
+    <value>Terracotta dot-marked piece</value>
+  </data>
+  <data name="GameNotStarted" xml:space="preserve">
+    <value>Game not started</value>
+  </data>
+  <data name="CurrentTurn" xml:space="preserve">
+    <value>Current player</value>
+  </data>
+  <data name="WaitingTurn" xml:space="preserve">
+    <value>Waiting for turn</value>
+  </data>
+  <data name="GameCompleteStatus" xml:space="preserve">
+    <value>Game complete</value>
+  </data>
+  <data name="PiecesOnBoard" xml:space="preserve">
+    <value>On board: {0}</value>
+  </data>
+  <data name="PiecesNotYetPlaced" xml:space="preserve">
+    <value>Unplaced: {0}</value>
+  </data>
+  <data name="PiecesCaptured" xml:space="preserve">
+    <value>Captured: {0}</value>
+  </data>
+  <data name="PlacementProgress" xml:space="preserve">
+    <value>Placement: {0} of {1} pieces placed</value>
+  </data>
   <data name="ChooseStarterPrompt" xml:space="preserve">
     <value>Select which player starts, then start the game.</value>
   </data>
@@ -69,6 +99,12 @@
   <data name="MovementInstruction" xml:space="preserve">
     <value>{0}: select one of your pieces, then a destination.</value>
   </data>
+  <data name="MovementDestinationInstruction" xml:space="preserve">
+    <value>{0}: select a legal empty destination.</value>
+  </data>
+  <data name="FormationCaptureInstruction" xml:space="preserve">
+    <value>{0}: a three-piece formation was completed. Select an opposing piece to capture.</value>
+  </data>
   <data name="PendingCaptureInstruction" xml:space="preserve">
     <value>{0}: select an opposing piece to capture.</value>
   </data>
@@ -77,6 +113,12 @@
   </data>
   <data name="WinnerAnnouncement" xml:space="preserve">
     <value>{0} wins.</value>
+  </data>
+  <data name="OutcomeFewerThanThreePieces" xml:space="preserve">
+    <value>The opponent had fewer than three pieces.</value>
+  </data>
+  <data name="OutcomeThreePiecesBlocked" xml:space="preserve">
+    <value>The opponent had exactly three pieces and could not move.</value>
   </data>
   <data name="SelectYourPiece" xml:space="preserve">
     <value>Select one of your own pieces first.</value>

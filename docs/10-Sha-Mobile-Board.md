@@ -3,10 +3,11 @@
 ## Status and scope
 
 Step 04A added a reusable responsive MAUI board renderer and a developer
-preview route; its screenshot has been reviewed and accepted. Step 04B adds a
-separate local two-player gameplay page. It uses the approved engine actions
-and does not implement or resolve gameplay rules in the presentation layer.
-Open requirements remain as documented in [Sha Game Rules](06-Sha-Game-Rules.md).
+preview route; its screenshot has been reviewed and accepted. Steps 04B and
+04C add a separate local two-player gameplay page and localized player status
+presentation. They use the approved engine actions and do not implement or
+resolve gameplay rules in the presentation layer. Open requirements remain as
+documented in [Sha Game Rules](06-Sha-Game-Rules.md).
 
 ## Components and public API
 
@@ -63,14 +64,40 @@ displayed. Preview labels are supplied by English and Somali resource files.
 
 ## Local gameplay page
 
-The gameplay route is separate from the preview. It presents current player,
-phase instruction, piece counts, outcome or unresolved diagnostic, the
-responsive board, and optional movement assistance.
+The gameplay route is separate from the preview. The player-one and player-two
+status panels appear above and below the responsive board, respectively.
+Each shows a distinct token symbol and localized player name, on-board piece
+count, and explicit current-turn or waiting status. The active panel is also
+emphasized with a thicker border, so turn state is not conveyed by colour
+alone. During placement, the panels show each player's unplaced count and the
+page shows total placement progress. Outside placement, a player's captured
+count is shown when nonzero.
+
+All counts and active-player state are read from the current immutable
+`ShaGameState` and its `ShaPlayer` values; the presentation layer stores no
+parallel counters. The page shows an instruction for the current phase. In
+normal movement it prompts for a piece, then a legal empty destination after
+selection. A pending formation capture explicitly reports that a formation
+was completed and asks for an opposing piece. Initial captures retain their
+separate engine-provided phase instruction.
+
+Completed games show the engine-reported winner and localized confirmed
+outcome reason while retaining the final board and counts. Engine diagnostics
+show the unresolved situation without assigning a winner, drawing the game,
+skipping a turn, or altering state. Existing localized action-error feedback
+remains non-modal. English resources are authoritative for this prototype;
+Somali player/status strings are provisional and require native-speaker
+review.
 
 The local players must explicitly select which seat starts before pressing
 Start. The game then begins empty in placement phase with 12 unplaced pieces
 per player. Starting again during an unfinished game prompts for confirmation;
 there is no automatic starter choice.
+
+The board remains in the flexible center row between the compact player
+panels, phase/status text, and controls. Its existing geometry preserves a
+square board while the surrounding layout can wrap controls and text. Long
+localized labels wrap rather than being clipped.
 
 The board emits one playable `ShaPosition` for a completed touch or mouse
 interaction. It uses `ShaBoardGeometry.TryCreateBoard` both to draw and to hit
@@ -113,20 +140,25 @@ Somali gameplay copy is provisional and requires native-speaker review.
 1. Select `INetz.Games.Mobile` as the startup project and launch the Windows
    target.
 2. From Home, open Sha; choose each starter in separate runs and verify the
-   empty placement board begins with that player's turn.
-3. Place all 24 pieces in alternating turns. Verify occupied and light
-   squares do not accept placements, then complete each applicable initial
-   capture before movement begins.
+   active-player indicator follows the engine.
+3. Place pieces in alternating turns. Verify both on-board and unplaced
+   counts, progress out of 24, and phase instructions update after each
+   accepted placement. Complete applicable initial captures and check the
+   entitled player's status.
 4. Select an own piece and a legal destination; repeat with an illegal
-   destination and verify the board and turn remain unchanged. Test changing
-   and clearing selection with assistance both off and on.
-5. Complete a formation, capture an opposing piece, and verify turn/phase
-   changes follow the engine. Verify a piece in an opposing formation remains
-   a legal capture target.
-6. Attempt a new game during active play and cancel, then confirm restart.
+   destination and verify the board, counters, and turn remain unchanged.
+   Verify the prompt changes after selecting a piece and test assistance both
+   off and on.
+5. Complete a formation and verify the capture instruction, active player,
+   feedback, captured-piece count, and subsequent turn follow the engine.
+6. Reach a confirmed outcome and verify the winner, reason, final board, and
+   counts. Inspect unresolved diagnostic states and verify they remain
+   read-only without a fabricated result.
+7. Attempt a new game during active play and cancel, then confirm restart.
    Verify completed games do not accept input.
-7. Resize the window and repeat coordinate-sensitive taps near board edges
-   and corners. Verify the original board palette and square proportions.
+8. Resize the window and repeat coordinate-sensitive taps near board edges
+   and corners. Verify panels, wrapped text, controls, board proportions,
+   palette, and piece markings remain usable.
 
 The same flow should be repeated on mobile-sized Android and iOS displays
 when device targets are available.
@@ -135,8 +167,8 @@ when device targets are available.
 
 Validation results:
 
-- Mobile Debug build: succeeded for Android, iOS, Mac Catalyst, and Windows;
-  zero warnings and zero errors.
+- Mobile Debug build for Step 04C: succeeded for Android, iOS, Mac Catalyst,
+  and Windows; zero warnings and zero errors.
 - Sha tests: 226 passed, zero failed, zero skipped.
 - Full solution Debug build: succeeded; zero warnings and zero errors.
 - Full solution tests: 229 passed, zero failed, zero skipped.
@@ -144,9 +176,12 @@ Validation results:
   twelve projects.
 - `git diff --check`: passed.
 
-Step 04A's screenshot was reviewed and accepted. Step 04B's runtime interaction
-testing remains pending: the MAUI debug integration reported that no startup
-project was configured and required selecting `INetz.Games.Mobile`. The
-application was not launched, so touch mapping and gameplay behavior have not
-been manually verified. Successful compilation and engine tests do not
-establish correct UI interaction.
+Step 04A's screenshot was reviewed and accepted. Steps 04B and 04C have not
+received runtime interaction testing. The Step 04C launch attempt again
+reported that no startup project was configured and required selecting
+`INetz.Games.Mobile`; the application was not launched. Layout, touch mapping,
+and gameplay presentation have not been manually verified.
+Successful compilation and engine tests do not establish correct UI
+interaction. There is no MAUI UI test project in the existing solution, so
+the player-panel, counter, phase-prompt, and outcome presentation checks remain
+on the manual checklist rather than being reported as automated UI tests.
