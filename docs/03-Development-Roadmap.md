@@ -7,23 +7,30 @@ and request confirmation before encoding them.
 
 ## Milestones
 
-1. **Step 01D - Documentation and development baseline (this step).**
-   Describe the existing solution, constraints, architecture intent, baseline
-   checks, and unresolved requirements. No gameplay or architectural layers
-   are added.
-2. **Confirm Sha requirements.** Gather and document the authoritative rules,
-   terminology, turn/state model, edge cases, and acceptance examples with the
-   product owner. Sha rules remain unresolved until confirmed.
-3. **Implement and test the Sha engine.** Only after requirements are approved,
+1. **Step 01D - Documentation and development baseline (completed).**
+   The existing solution, constraints, architecture intent, and verified
+   baseline are documented. No gameplay or architectural layers were added.
+2. **Step 02F - Initial Sha rules and board specification (documentation
+   completed).** The supplied rules, board topology, formations, and proposed
+   test scenarios are recorded in [Sha Game Rules](06-Sha-Game-Rules.md),
+   [Sha Board Definition](07-Sha-Board-Definition.md), and
+   [Sha Test Scenarios](08-Sha-Test-Scenarios.md). Open rule questions remain;
+   this specification is not a claim of independent traditional-rule
+   verification.
+3. **Resolve remaining Sha requirements.** Seek expert/product-owner
+   verification for the listed open rules and any additional edge cases.
+   Record decisions before using the unresolved cases as implementation
+   requirements.
+4. **Implement and test the Sha engine.** Only after requirements are approved,
    implement game rules in a UI-, persistence-, and network-independent engine
    and add automated tests for the agreed behavior.
-4. **Build the Sha mobile experience.** Present the confirmed game in MAUI,
+5. **Build the Sha mobile experience.** Present the confirmed game in MAUI,
    with Somali and English localization and no hardcoded user-facing strings.
    Reuse the same engine for local single-player play.
-5. **Add backend-authoritative multiplayer.** After a separately approved
+6. **Add backend-authoritative multiplayer.** After a separately approved
    scope, host multiplayer game state and rule enforcement on the backend
    using the same game engine. Do not trust client-reported game outcomes.
-6. **Plan later catalogue games.** Define and approve separate requirements
+7. **Plan later catalogue games.** Define and approve separate requirements
    and scopes for 4Deks and Domino before adding game modules or implementing
    their rules.
 

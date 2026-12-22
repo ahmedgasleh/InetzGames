@@ -34,11 +34,15 @@ implemented.
 
 ## DEC-004 - Confirm game rules before implementation
 
-**Status:** Open requirement for Sha  
+**Status:** Initial specification documented; some requirements remain open
 **Decision:** Do not implement game rules based on assumptions. Document and
 resolve gameplay requirements before coding.  
-**Context:** Sha is the first planned game, but its rules are not confirmed in
-this baseline. No rule details are established here.
+**Context:** The supplied initial Sha rules, board definition, and proposed
+test scenarios are recorded in [Sha Game Rules](06-Sha-Game-Rules.md),
+[Sha Board Definition](07-Sha-Board-Definition.md), and
+[Sha Test Scenarios](08-Sha-Test-Scenarios.md). The documentation records
+their stated status and identifies open questions; it does not claim
+independent verification of traditional rules.
 
 ## DEC-005 - Require Somali and English localization
 
