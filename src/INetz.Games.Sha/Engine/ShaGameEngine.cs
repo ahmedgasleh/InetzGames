@@ -8,7 +8,7 @@ using INetz.Games.Sha.Rules;
 namespace INetz.Games.Sha.Engine;
 
 /// <summary>
-/// Executes the confirmed Sha placement and movement phases.
+/// Executes confirmed Sha actions and exposes phase-aware legal actions.
 /// </summary>
 public sealed class ShaGameEngine
 {
@@ -112,7 +112,58 @@ public sealed class ShaGameEngine
             pendingCapturePlayer: hasNewFormation ? action.ActingPlayer : null,
             outcome: state.Outcome);
 
-        return ShaActionResult.Success(nextState);
+        return ShaActionResult.Success(ApplyEvaluatedOutcome(nextState));
+    }
+
+    /// <summary>
+    /// Attempts to capture one opposing piece during an initial or pending
+    /// capture phase.
+    /// </summary>
+    public ShaActionResult CapturePiece(ShaGameState state, ShaCaptureAction action)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        ArgumentNullException.ThrowIfNull(action);
+
+        var validationError = ValidateCapture(state, action);
+        if (validationError.HasValue)
+        {
+            return ShaActionResult.Rejected(state, validationError.Value);
+        }
+
+        var capturedPlayer = state.Board.GetOccupant(action.Position)!.Value;
+        var board = CreateBoardAfterCapture(state.Board, action.Position);
+        var playerOne = capturedPlayer == ShaPlayerId.PlayerOne
+            ? CreatePlayerAfterCapture(state.PlayerOne)
+            : state.PlayerOne;
+        var playerTwo = capturedPlayer == ShaPlayerId.PlayerTwo
+            ? CreatePlayerAfterCapture(state.PlayerTwo)
+            : state.PlayerTwo;
+        var entitlements = state.InitialCaptureEntitlements.ToArray();
+        var nextPhase = ShaGamePhase.NormalMovement;
+        var nextPlayer = action.ActingPlayer.Opponent();
+
+        if (state.Phase == ShaGamePhase.InitialCapture)
+        {
+            entitlements = ConsumeInitialCaptureEntitlement(entitlements, action.ActingPlayer);
+            var nextPlayerEntitlement = entitlements.Single(
+                entitlement => entitlement.PlayerId == nextPlayer);
+            if (nextPlayerEntitlement.WasGranted && !nextPlayerEntitlement.WasUsed)
+            {
+                nextPhase = ShaGamePhase.InitialCapture;
+            }
+        }
+
+        var nextState = new ShaGameState(
+            board,
+            playerOne,
+            playerTwo,
+            state.StartingPlayer,
+            nextPlayer,
+            nextPhase,
+            entitlements,
+            outcome: state.Outcome);
+
+        return ShaActionResult.Success(ApplyEvaluatedOutcome(nextState));
     }
 
     /// <summary>
@@ -181,6 +232,23 @@ public sealed class ShaGameEngine
             .ToArray();
 
         return Array.AsReadOnly(destinations);
+    }
+
+    /// <summary>
+    /// Gets all legal opposing capture positions for the current player in
+    /// deterministic row-major order.
+    /// </summary>
+    public IReadOnlyList<ShaPosition> GetLegalCapturePositions(ShaGameState state)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+
+        var positions = state.Board.GetOccupiedPositions(state.CurrentPlayer.Opponent())
+            .Where(position => ValidateCapture(
+                state,
+                new ShaCaptureAction(state.CurrentPlayer, position)) is null)
+            .ToArray();
+
+        return Array.AsReadOnly(positions);
     }
 
     private static ShaActionError? ValidatePlacement(ShaGameState state, ShaPlacementAction action)
@@ -280,6 +348,62 @@ public sealed class ShaGameEngine
         return null;
     }
 
+    private static ShaActionError? ValidateCapture(ShaGameState state, ShaCaptureAction action)
+    {
+        if (state.Outcome.IsCompleted)
+        {
+            return ShaActionError.GameCompleted;
+        }
+
+        if (state.Phase is not ShaGamePhase.InitialCapture
+            and not ShaGamePhase.PendingCapture)
+        {
+            return ShaActionError.IncorrectGamePhase;
+        }
+
+        if (action.ActingPlayer != state.CurrentPlayer)
+        {
+            return ShaActionError.WrongPlayer;
+        }
+
+        if (state.Phase == ShaGamePhase.InitialCapture)
+        {
+            var entitlement = state.InitialCaptureEntitlements.Single(
+                item => item.PlayerId == action.ActingPlayer);
+            if (!entitlement.WasGranted || entitlement.WasUsed)
+            {
+                return ShaActionError.NoCaptureEntitlement;
+            }
+        }
+        else if (state.PendingCapturePlayer != action.ActingPlayer)
+        {
+            return ShaActionError.NoCaptureEntitlement;
+        }
+
+        if (!ShaBoardDefinition.IsPlayable(action.Position))
+        {
+            return ShaActionError.InvalidOrNonPlayablePosition;
+        }
+
+        if (state.Board.GetOccupiedPositions(action.ActingPlayer.Opponent()).Count == 0)
+        {
+            return ShaActionError.NoAvailableCaptureTarget;
+        }
+
+        var targetOccupant = state.Board.GetOccupant(action.Position);
+        if (!targetOccupant.HasValue)
+        {
+            return ShaActionError.EmptyCapturePosition;
+        }
+
+        if (targetOccupant.Value == action.ActingPlayer)
+        {
+            return ShaActionError.CaptureTargetNotOpponent;
+        }
+
+        return null;
+    }
+
     private static bool IsMovementAvailable(ShaGameState state)
     {
         return !state.Outcome.IsCompleted
@@ -324,12 +448,78 @@ public sealed class ShaGameEngine
         return new ShaBoardState(occupants);
     }
 
+    private static ShaBoardState CreateBoardAfterCapture(ShaBoardState board, ShaPosition position)
+    {
+        var occupants = new List<KeyValuePair<ShaPosition, ShaPlayerId>>(
+            ShaBoardDefinition.PlayablePositionCount - 1);
+
+        foreach (var playerId in new[] { ShaPlayerId.PlayerOne, ShaPlayerId.PlayerTwo })
+        {
+            occupants.AddRange(board.GetOccupiedPositions(playerId)
+                .Where(occupiedPosition => occupiedPosition != position)
+                .Select(occupiedPosition => new KeyValuePair<ShaPosition, ShaPlayerId>(
+                    occupiedPosition,
+                    playerId)));
+        }
+
+        return new ShaBoardState(occupants);
+    }
+
+    private static ShaGameState ApplyEvaluatedOutcome(ShaGameState state)
+    {
+        if (state.Outcome.IsCompleted)
+        {
+            return state;
+        }
+
+        var outcome = ShaGameOutcomeEvaluator.Evaluate(state);
+        if (!outcome.IsCompleted)
+        {
+            return state;
+        }
+
+        return new ShaGameState(
+            state.Board,
+            state.PlayerOne,
+            state.PlayerTwo,
+            state.StartingPlayer,
+            state.CurrentPlayer,
+            ShaGamePhase.Completed,
+            state.InitialCaptureEntitlements,
+            outcome: outcome);
+    }
+
     private static ShaPlayer CreatePlayerAfterPlacement(ShaPlayer player)
     {
         return new ShaPlayer(
             player.PlayerId,
             player.PiecesNotYetPlaced - 1,
             player.CapturedPieceCount);
+    }
+
+    private static ShaPlayer CreatePlayerAfterCapture(ShaPlayer player)
+    {
+        return new ShaPlayer(
+            player.PlayerId,
+            player.PiecesNotYetPlaced,
+            player.CapturedPieceCount + 1);
+    }
+
+    private static ShaInitialCaptureEntitlement[] ConsumeInitialCaptureEntitlement(
+        IEnumerable<ShaInitialCaptureEntitlement> entitlements,
+        ShaPlayerId playerId)
+    {
+        return entitlements
+            .Select(entitlement => entitlement.PlayerId == playerId
+                ? new ShaInitialCaptureEntitlement(
+                    entitlement.PlayerId,
+                    entitlement.FormedDuringPlacement,
+                    entitlement.FormedFirstDuringPlacement,
+                    entitlement.WasGranted,
+                    entitlement.GrantedByFallback,
+                    wasUsed: true)
+                : entitlement)
+            .ToArray();
     }
 
     private static ShaInitialCaptureEntitlement[] UpdateFormationEntitlement(

@@ -37,7 +37,13 @@ public class ShaMovementTests
         string source,
         string destination)
     {
-        var state = CreateState([("A1", ShaPlayerId.PlayerOne)]);
+        var state = CreateState(
+        [
+            ("A1", ShaPlayerId.PlayerOne),
+            ("C3", ShaPlayerId.PlayerTwo),
+            ("C5", ShaPlayerId.PlayerTwo),
+            ("E5", ShaPlayerId.PlayerTwo)
+        ]);
 
         var result = _engine.MovePiece(
             state,
@@ -282,7 +288,10 @@ public class ShaMovementTests
         [
             ("C5", ShaPlayerId.PlayerOne),
             ("D5", ShaPlayerId.PlayerOne),
-            ("E5", ShaPlayerId.PlayerOne)
+            ("E5", ShaPlayerId.PlayerOne),
+            ("A1", ShaPlayerId.PlayerTwo),
+            ("D1", ShaPlayerId.PlayerTwo),
+            ("G1", ShaPlayerId.PlayerTwo)
         ]);
 
         var result = _engine.MovePiece(
@@ -318,7 +327,10 @@ public class ShaMovementTests
         [
             ("A1", ShaPlayerId.PlayerOne),
             ("D1", ShaPlayerId.PlayerOne),
-            ("F2", ShaPlayerId.PlayerOne)
+            ("F2", ShaPlayerId.PlayerOne),
+            ("C3", ShaPlayerId.PlayerTwo),
+            ("C5", ShaPlayerId.PlayerTwo),
+            ("E5", ShaPlayerId.PlayerTwo)
         ]);
 
         var result = _engine.MovePiece(

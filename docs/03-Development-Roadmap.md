@@ -39,25 +39,49 @@ and request confirmation before encoding them.
    (completed).** Execute only direct connected moves, detect newly completed
    or restored formations, transition to pending capture when eligible, and
    expose phase-aware legal movement queries. The Sha test project passes
-   187 tests; captures and automatic outcomes remain unimplemented. See
+   187 tests at that milestone; capture execution and automatic outcomes were
+   not part of that step. See
    [Sha Board Definition](07-Sha-Board-Definition.md) for full validation and
    the simultaneous-formation topology analysis.
-7. **Resolve remaining Sha requirements.** Seek expert/product-owner
+7. **Step 03E - Implement Sha capture execution and turn management
+   (completed).** Resolve initial captures in the approved order, consume
+   earned entitlements, execute normal pending captures, and expose legal
+   capture positions. The Sha test project passes 209 tests. Automatic
+   outcome evaluation and unresolved no-target handling remain out of scope.
+   See [Sha Board Definition](07-Sha-Board-Definition.md)
+   and [Sha Test Scenarios](08-Sha-Test-Scenarios.md).
+8. **Step 03F - Implement confirmed losing conditions and turn-boundary
+   evaluation (completed).** Complete games when a player has fewer than three
+   pieces or exactly three pieces and no legal move. Diagnose, without
+   inventing a turn skip or result, the unresolved blocked-more-than-three
+   and pending-capture-without-target cases. The Sha test project passes 221
+   tests; full solution verification is recorded in
+   [Sha Board Definition](07-Sha-Board-Definition.md).
+9. **Step 03G - Complete Sha engine integration and verification
+   (completed).** Verify full placement-to-movement workflows, state
+   invariants, legal-action consistency, confirmed terminal conditions, and
+   eight reproducible seeded simulations. The simulations reproduced a
+   blocked player with more than three pieces; this remains unresolved and
+   has not been assigned a turn skip or outcome. The engine integration guide
+   and detailed results are in
+   [Sha Engine Integration](09-Sha-Engine-Integration.md). The Sha test
+   project passes 226 tests and the full solution passes 229.
+10. **Resolve remaining Sha requirements.** Seek expert/product-owner
    verification for the listed open rules and any additional edge cases.
    Record decisions before using the unresolved cases as implementation
-   requirements. The approved placement and movement subsets do not resolve
-   other rules.
-8. **Continue implementing confirmed Sha gameplay.** Through separately
+   requirements. The approved placement, movement, and capture subsets do
+   not resolve other rules.
+11. **Continue implementing confirmed Sha gameplay.** Through separately
    approved steps, extend the UI-, persistence-, and network-independent
    engine and add automated tests for agreed behavior; do not infer answers
    to unresolved rules.
-9. **Build the Sha mobile experience.** Present the confirmed game in MAUI,
+12. **Build the Sha mobile experience.** Present the confirmed game in MAUI,
    with Somali and English localization and no hardcoded user-facing strings.
    Reuse the same engine for local single-player play.
-10. **Add backend-authoritative multiplayer.** After a separately approved
+13. **Add backend-authoritative multiplayer.** After a separately approved
    scope, host multiplayer game state and rule enforcement on the backend
    using the same game engine. Do not trust client-reported game outcomes.
-11. **Plan later catalogue games.** Define and approve separate requirements
+14. **Plan later catalogue games.** Define and approve separate requirements
    and scopes for 4Deks and Domino before adding game modules or implementing
    their rules.
 

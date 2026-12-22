@@ -1,0 +1,261 @@
+# Sha Engine Integration Guide
+
+## Status and boundaries
+
+`INetz.Games.Sha` is a pure .NET 10 game library. A MAUI ViewModel can own the
+current immutable `ShaGameState`, query the engine for available actions,
+submit a user-selected action, and replace its snapshot only after success.
+The ViewModel should present the returned state; it must not reproduce board
+connectivity, formation, turn, capture, or winning rules.
+
+The mobile application does not yet reference or consume the Sha library.
+This guide documents its current public API for a separately approved MAUI
+integration step. No MAUI, UI, platform, persistence, or networking dependency
+is introduced by the engine or its tests.
+
+## Create a game
+
+The caller supplies the starting player explicitly. First-game starter
+selection and previous-game winner policy are not implemented by the engine.
+
+```csharp
+var engine = new ShaGameEngine();
+var state = ShaGameState.CreateNew(ShaPlayerId.PlayerOne);
+```
+
+The new state has an empty `ShaBoardState`, both players have 12 unplaced
+pieces, `CurrentPlayer` is the supplied starter, and `Phase` is
+`ShaGamePhase.Placement`.
+
+## Read the current snapshot
+
+Use the state and board APIs directly:
+
+```csharp
+var currentPlayer = state.CurrentPlayer;
+var phase = state.Phase;
+var pendingCapturePlayer = state.PendingCapturePlayer;
+var outcome = state.Outcome;
+
+var occupant = state.Board.GetOccupant(ShaPosition.Parse("D1"));
+var playerOnePositions = state.Board.GetOccupiedPositions(ShaPlayerId.PlayerOne);
+var emptyPositions = state.Board.GetEmptyPositions();
+var playerOne = state.GetPlayer(ShaPlayerId.PlayerOne);
+var piecesOnBoard = playerOne.PiecesOnBoard;
+var piecesNotYetPlaced = playerOne.PiecesNotYetPlaced;
+var capturedPieces = playerOne.CapturedPieceCount;
+```
+
+`ShaPosition.Parse` accepts coordinates A1-G7; a valid grid coordinate can
+still be non-playable, so UI selection should be based on engine queries.
+Board query results and state collections are read-only.
+
+## Query and execute actions
+
+Use the query for the current phase to populate interactive choices:
+
+```csharp
+var placementPositions = engine.GetLegalPlacementPositions(state);
+var movementActions = engine.GetLegalMovementActions(state);
+var destinations = engine.GetLegalMovementDestinations(
+    state,
+    ShaPosition.Parse("A1"));
+var capturePositions = engine.GetLegalCapturePositions(state);
+```
+
+Queries return read-only collections and return no actions when the phase or
+game state does not allow that action. Movement actions contain their acting
+player, source, and destination. `GetLegalMovementDestinations` returns only
+the current player's legal destinations for the selected source.
+
+Submit the selected action to the corresponding engine method:
+
+```csharp
+var result = engine.PlacePiece(
+    state,
+    new ShaPlacementAction(state.CurrentPlayer, selectedPosition));
+
+if (result.IsSuccess)
+{
+    state = result.State;
+}
+else
+{
+    var error = result.Error;
+}
+```
+
+Use the matching APIs for the other action types:
+
+```csharp
+var movementResult = engine.MovePiece(
+    state,
+    new ShaMovementAction(state.CurrentPlayer, from, to));
+
+var captureResult = engine.CapturePiece(
+    state,
+    new ShaCaptureAction(state.CurrentPlayer, capturePosition));
+```
+
+On success, replace the ViewModel's state with `result.State` and notify
+bindings. On rejection, keep the current state; `result.State` is the original
+snapshot and `result.Error` is a machine-readable `ShaActionError`. Map error
+codes to localized Somali and English resources in the presentation layer.
+Do not display enum names as user-facing messages.
+
+## Phase-aware presentation
+
+- **Placement:** show `GetLegalPlacementPositions`; submit
+  `PlacePiece`.
+- **Initial capture:** show `GetLegalCapturePositions`; the current player
+  has an unused initial-capture entitlement.
+- **Normal movement:** show `GetLegalMovementActions` or per-piece
+  `GetLegalMovementDestinations`; submit `MovePiece`.
+- **Pending capture:** show `GetLegalCapturePositions` and
+  `PendingCapturePlayer`; submit `CapturePiece` before allowing another move.
+- **Completed:** read `Outcome`, `Winner`, `Loser`, and `Reason`. All legal
+  action queries return no actions and further actions are rejected.
+
+`ShaGameOutcomeEvaluator.GetDiagnostic(state)` returns a
+`ShaGameDiagnostic?` for unresolved blocked movement with more than three
+pieces or a pending capture without an opposing target. These conditions do
+not produce an inferred result or turn skip. Present or log the diagnostic
+through an approved product experience; do not convert it to a win, draw, or
+automatic action.
+
+## Player identity and localization
+
+`ShaPlayerId.PlayerOne` and `PlayerTwo` identify seats in the game engine.
+They are not account IDs, names, colours, or a permanent mapping to a user.
+Keep the association between each engine identity and the applicable
+participant in the presentation/application layer. Read `CurrentPlayer` and
+`PendingCapturePlayer` from the state rather than deriving turn ownership
+from placement order or UI state.
+
+Use localized resources for player labels, phases, action errors, outcomes,
+and diagnostics. The engine returns identifiers and game data, not localized
+text. Somali (`so`) and English (`en`) remain product localization
+requirements.
+
+## Public engine API reference
+
+| Capability | API |
+| --- | --- |
+| Create a new game with an explicit starter | `ShaGameState.CreateNew(startingPlayer)` |
+| Place a piece | `ShaGameEngine.PlacePiece(state, action)` |
+| Move a piece | `ShaGameEngine.MovePiece(state, action)` |
+| Capture an opposing piece | `ShaGameEngine.CapturePiece(state, action)` |
+| Query legal placement positions | `GetLegalPlacementPositions(state)` |
+| Query legal movement actions | `GetLegalMovementActions(state)` |
+| Query one piece's legal destinations | `GetLegalMovementDestinations(state, source)` |
+| Query legal capture positions | `GetLegalCapturePositions(state)` |
+| Read board occupancy | `ShaGameState.Board` and `ShaBoardState` query methods |
+| Read player and phase | `CurrentPlayer`, `Phase`, `PendingCapturePlayer` |
+| Read piece allocation | `GetPlayer(playerId)` and `ShaPlayer` counts |
+| Read initial capture history | `InitialCaptureEntitlements` |
+| Read outcome | `Outcome` and `ShaGameOutcome` |
+| Read unresolved-state diagnostic | `ShaGameOutcomeEvaluator.GetDiagnostic(state)` |
+
+These APIs are sufficient for a future ViewModel to operate confirmed game
+actions without duplicating gameplay rules. This integration step found no
+missing engine capability requiring an API redesign.
+
+## Step 03G integration and simulation results
+
+The Sha integration tests run complete placement-to-movement workflows from
+empty states for both-qualify (each player first), only-PlayerOne-qualifies,
+only-PlayerTwo-qualifies, and neither-qualifies with either starting player.
+They verify initial capture order, the first normal mover, preserved capture
+entitlement when its formation is removed, movement, pending captures, and
+immutable snapshots.
+
+Eight test-only simulations used seeds `17, 31, 43, 59, 71, 97, 131, 197`,
+alternating the explicit starting player, with a 2,000-action cap per game.
+Every action was selected from a public legal-action query. State invariants
+were checked after each accepted action. Results:
+
+| Seed | Starter | Actions | Stop reason | Repeated normal positions | Max movement actions without capture |
+| ---: | --- | ---: | --- | ---: | ---: |
+| 17 | PlayerOne | 222 | Insufficient pieces | 2 | 102 |
+| 31 | PlayerTwo | 26 | Unresolved blocked movement (>3 pieces) | 0 | 0 |
+| 43 | PlayerOne | 784 | Insufficient pieces | 13 | 487 |
+| 59 | PlayerTwo | 160 | Three-piece blockade | 5 | 86 |
+| 71 | PlayerOne | 142 | Insufficient pieces | 4 | 21 |
+| 97 | PlayerTwo | 237 | Insufficient pieces | 1 | 76 |
+| 131 | PlayerOne | 264 | Insufficient pieces | 5 | 122 |
+| 197 | PlayerTwo | 397 | Insufficient pieces | 13 | 146 |
+
+All eight simulations stopped on a reported outcome or diagnostic; none hit
+the action cap or produced an unexpected action failure or invariant
+violation. One replay of seed 17 produced the identical action sequence and
+final state. The action cap exists only in tests and is not a production draw
+rule.
+
+### Reproduced unresolved blocked state
+
+Seed 31 shows that a blocked player with more than three pieces can occur
+through legal play. After all 24 placements, both qualifying players made
+their initial captures; PlayerTwo then had no legal movement despite having
+11 pieces. The engine correctly leaves the game ongoing and reports
+`BlockedMovementRuleUnresolved`. This is a traditional-rule question for
+expert/product-owner review; this milestone does not add a turn skip or
+outcome.
+
+The reproducible action sequence is:
+
+```text
+PlayerTwo place D7
+PlayerOne place A7
+PlayerTwo place A4
+PlayerOne place B2
+PlayerTwo place F2
+PlayerOne place C5
+PlayerTwo place B6
+PlayerOne place G7
+PlayerTwo place E5
+PlayerOne place F4
+PlayerTwo place D1
+PlayerOne place E4
+PlayerTwo place F6
+PlayerOne place B4
+PlayerTwo place C4
+PlayerOne place C3
+PlayerTwo place D6
+PlayerOne place G1
+PlayerTwo place E3
+PlayerOne place D2
+PlayerTwo place D5
+PlayerOne place D3
+PlayerTwo place A1
+PlayerOne place G4
+PlayerTwo capture G4
+PlayerOne capture C4
+```
+
+At the unresolved state, PlayerOne occupies `G1, B2, D2, C3, D3, B4, E4,
+F4, C5, A7, G7`; PlayerTwo occupies `A1, D1, F2, E3, A4, D5, E5, B6, D6,
+F6, D7`. `G4` and `C4` are empty. Current player is PlayerTwo.
+
+The same eight simulations observed repeated normal-movement positions in
+seven runs (43 repeat visits total) and as many as 487 movement actions
+between captures (seed 43). These are findings, not draw or repetition rules.
+No pending capture without an opposing target was observed. The existing
+reachability reasoning remains: initial captures begin with 12 pieces each,
+and a normal capture that reduces a player below three completes the game.
+The simulation sample does not settle any traditional draw or deadlock rule.
+
+A separate focused integration test starts from an independently constructed
+invariant-valid mid-game snapshot and reaches a three-piece blockade through
+a legal movement and capture. It is not described as a full game from an
+empty board. Seed 59 independently reached that confirmed result in a full
+simulation from an empty board.
+
+Step 03G validation:
+
+- Sha test project: 226 passed, zero failed, zero skipped.
+- Full solution Debug build: succeeded with zero warnings and zero errors;
+  Android, iOS, Mac Catalyst, and Windows MAUI targets built.
+- Full solution tests: 229 passed, zero failed, zero skipped. This includes
+  226 Sha tests and one empty template test in each of the other three test
+  projects.
+- `git diff --check`: passed.

@@ -40,11 +40,13 @@ summarized below. The current mobile page and API are starter templates.
 - `tests/` - four xUnit test projects for API, Application, Core, and Sha.
 
 The Sha project contains immutable board topology and game-state models,
-placement, movement, formation detection, and pending-capture transitions. It
-stops before capture execution and automatic outcome evaluation. There is no
-game board UI, authentication, multiplayer, wallet, payment flow, or
-persistence layer. The Sha test project references the Sha library; no other
-project references were introduced. See
+placement, movement, formation detection, initial and normal capture
+execution, turn transitions, confirmed losing-condition evaluation, and
+diagnostics for unresolved blocked/no-target states. It does not resolve
+unconfirmed rules such as draws or blocked movement with more than three
+pieces. There is no game board UI, authentication, multiplayer, wallet,
+payment flow, or persistence layer. The Sha test project references the Sha
+library; no other project references were introduced. See
 [System Architecture](docs/02-System-Architecture.md) for the implemented
 and intended boundaries and [Development Roadmap](docs/03-Development-Roadmap.md)
 for planned milestones.
@@ -76,3 +78,4 @@ Repository-wide development constraints are in [AGENTS.md](AGENTS.md).
 - [Sha Game Rules](docs/06-Sha-Game-Rules.md)
 - [Sha Board Definition](docs/07-Sha-Board-Definition.md)
 - [Sha Test Scenarios](docs/08-Sha-Test-Scenarios.md)
+- [Sha Engine Integration Guide](docs/09-Sha-Engine-Integration.md)

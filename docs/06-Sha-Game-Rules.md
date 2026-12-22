@@ -10,6 +10,8 @@ The rules in **Supplied rules for this specification** are treated as the
 confirmed inputs for this documentation step. They have not been independently
 verified with traditional-game experts or real players. Items in
 **Unresolved rules** remain open and must not be filled in by assumption.
+The initial-capture transition order specified below is accepted for
+prototype development, subject to expert and real-player validation.
 Additional scenarios and tests are described in [Sha Test Scenarios](08-Sha-Test-Scenarios.md).
 
 ## Supplied rules for this specification
@@ -43,9 +45,16 @@ Initial captures are resolved only after placement is complete:
    formations they created during placement.
 5. Once earned, an initial capture is not revoked if the qualifying formation
    is later broken.
-6. After the initial captures, normal alternating movement begins with the
-   appropriate next player. The precise next movement actor after the
-   two-capture case should be confirmed before implementation.
+6. If both players qualify, the first player to form captures first, the
+   other qualifying player captures second, and the first player to form
+   takes the first normal movement turn. If only one player qualifies, their
+   opponent takes the first movement turn. If neither qualifies, the player
+   who placed second takes the initial capture and the player who placed
+   first takes the first movement turn.
+
+These capture-order transitions are approved for the prototype. They are
+implemented in Step 03E and remain subject to expert and real-player
+validation.
 
 An initial capture removes one opposing piece. The captured position becomes
 empty. The capture does not itself award an additional movement turn.
@@ -87,6 +96,22 @@ distinct formations earns one capture or more requires clarification; see
 - Normal movement restrictions still apply when a player has exactly three
   pieces.
 
+These confirmed losing conditions are evaluated when normal movement begins
+for a player and after a movement or capture hands the turn to the opponent.
+A loss completes the game; subsequent actions are rejected. A capture that
+reduces a player below three pieces ends the game immediately after that
+capture. A capture from four to three does not itself end the game: the
+three-piece player's legal movement is checked at their turn boundary.
+
+The specification still does not determine the result for a blocked player
+with more than three pieces. The engine leaves the game ongoing and the turn
+with that player, exposing a diagnostic rather than skipping a turn or
+declaring an outcome. Likewise, a pending capture with no opposing target
+remains unresolved and is diagnosed; no target or turn transition is
+invented. Under ordinary legal progression, the latter state is unreachable:
+initial captures start with all 12 pieces per player, and normal captures
+that reduce the target below three complete the game immediately.
+
 ### Strategic example: recurring formations
 
 The following is a supplied strategic example, not a guaranteed win condition:
@@ -117,8 +142,6 @@ The following must be resolved rather than inferred:
 - How is prolonged gameplay without captures handled?
 - How is the starting player selected for the first game?
 - What additional edge cases are found in real-player testing?
-- After both players earn an initial capture, which player takes the first
-  normal movement turn?
 - Does a single move that completes multiple distinct formations grant one
   capture or a capture for each newly completed formation?
 - What happens if an otherwise earned capture has no eligible opposing piece

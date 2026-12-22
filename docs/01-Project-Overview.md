@@ -15,7 +15,7 @@ Code. The required product languages are Somali (`so`) and English (`en`).
 
 | Game | Planned format | Status |
 | --- | --- | --- |
-| Sha | Two-player board game | First implementation priority; supplied rules are documented but not independently verified. Static topology, placement, movement, and pending-capture transitions are implemented; capture execution and outcome evaluation are not. |
+| Sha | Two-player board game | First implementation priority; supplied rules are documented but not independently verified. Static topology, placement, movement, initial and normal capture execution, turn transitions, and confirmed losing-condition evaluation are implemented. |
 | 4Deks | Four-player card game using four standard decks of 52 cards | Planned; no game module or gameplay is implemented. |
 | Domino | Two-player game | Planned; no game module or gameplay is implemented. |
 
@@ -30,11 +30,13 @@ The repository contains eight source projects and four test projects. The
 mobile app and API are starter templates. The Sha library defines static board
 geometry and immutable game-state data models, and implements placement,
 movement validation and execution, formation detection, initial-capture
-entitlement tracking, and pending-capture transitions. Capture execution,
-later turn transitions, and outcome evaluation are not implemented. There is
-no game board UI, authentication, multiplayer, wallet, payment flow, or
-persistence layer. The other three test projects still contain one empty
-template test each.
+entitlement tracking and consumption, capture validation and execution, legal
+capture queries, and capture-turn transitions. It evaluates the two confirmed
+losing conditions and exposes diagnostics for unresolved blocked/no-target
+states. Draws and blocked movement with more than three pieces remain
+unresolved. There is no game board UI, authentication, multiplayer, wallet,
+payment flow, or persistence layer. The other three test projects still
+contain one empty template test each.
 
 Refer to [System Architecture](02-System-Architecture.md),
 [Development Roadmap](03-Development-Roadmap.md), and

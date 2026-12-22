@@ -6,12 +6,16 @@ Board topology, player, occupancy, allocation, game-state,
 action-representation, outcome-model, placement, movement, formation
 evaluation, and initial-capture-entitlement scenarios are implemented in
 `INetz.Games.Sha.Tests`; validation results are recorded in
-[Sha Board Definition](07-Sha-Board-Definition.md). Capture execution,
-post-capture transitions, and outcome evaluation remain proposed tests and
-are **not implemented or executed**.
+[Sha Board Definition](07-Sha-Board-Definition.md). Initial and normal
+capture execution, post-capture transitions, and the two confirmed losing
+conditions are implemented. Step 03G adds full initial-capture workflows,
+state invariants, legal-action consistency, terminal integration, and seeded
+simulations. The Sha project passes 226 tests; see
+[Sha Engine Integration](09-Sha-Engine-Integration.md) for simulation results
+and the reproduced unresolved blocked state.
 Cases depending on unresolved rules are explicitly marked pending and must
-not be given assumed outcomes. The Sha project passes 187 tests, including
-the 107 topology and data-model tests completed before Step 03C.
+not be given assumed outcomes. The test count is cumulative across completed
+milestones, not a count of the topology and data-model subset alone.
 
 ## Step 03B data-model coverage (implemented)
 
@@ -68,11 +72,98 @@ the 107 topology and data-model tests completed before Step 03C.
 - Pending capture retains the acting player's turn and prevents another
   movement; a move without a new formation passes the turn.
 - The D5-D6-D5 recurring-formation strategy, modeled with separate
-  invariant-valid snapshots around the unimplemented capture execution.
+  invariant-valid movement snapshots at this milestone; full capture
+  execution and legal intervening turns are covered in Step 03E below.
 - Deterministic read-only legal-action and legal-destination queries,
   including blocked states and all unavailable phases.
 - Exhaustive analysis of all 64 directed connections against the 16
   formations; no move can complete two formations simultaneously.
+
+## Step 03E capture coverage (implemented)
+
+- Initial capture validation for phase, acting player, granted and unused
+  entitlement, playable target, opponent ownership, empty targets, and
+  completed games; rejected results preserve the original snapshot.
+- Normal capture validation while capture is pending; capture outside that
+  phase, wrong-player capture, own-piece capture, and unavailable targets are
+  rejected with stable errors.
+- Removal of exactly one opposing piece, captured-count increment for the
+  removed piece's owner, unchanged capturing-player count, and conservation
+  of all 12 pieces for both players.
+- Initial entitlement consumption while preserving first-formation,
+  placement-formation, and fallback history.
+- Both players qualifying in either first-formation order; one qualifying
+  player of either identity; and fallback capture for either placement
+  starter, with the approved first normal movement player.
+- Earned entitlement remains available after the other player captures a
+  piece that destroys its formation.
+- Normal pending capture clears the pending player, switches turns, and
+  returns to normal movement; the capturing player cannot immediately act
+  again.
+- Deterministic read-only capture-position queries for initial and normal
+  capture, including pieces within an existing formation; no targets outside
+  eligible capture phases.
+- Complete legal placement and initial-capture sequence followed by the
+  recurring D5-D6-D5 formation, a legal opponent turn, and another capture.
+- Opponent disruption by completing C3-D3-E3 and capturing D6; no automatic
+  victory is inferred.
+- A capture below three pieces completes the game for the capturer; capture
+  from four to three continues only if the resulting player has a legal move.
+- Pending-capture movement does not evaluate the opponent's mobility before
+  the capture is resolved.
+- A capture that leaves exactly three pieces with no legal move completes the
+  game at the turn boundary.
+- A pending capture with no opposing target has a diagnostic and remains
+  unresolved without skipping the turn. This state is unreachable through
+  ordinary legal progression under the implemented outcomes.
+
+## Step 03F confirmed outcome coverage (implemented)
+
+- A player with fewer than three pieces loses after capture.
+- A player with exactly three pieces and no legal movement loses at the
+  normal-movement turn boundary, whether the blocked player is PlayerOne or
+  PlayerTwo.
+- Exactly three pieces with at least one legal move does not cause a loss;
+  ordinary movement restrictions, including no jumping, remain in effect.
+- Mobility is not evaluated during placement, initial capture, or pending
+  capture. It is checked after capture resolution or a non-capturing move
+  hands the turn to the opponent.
+- Completed outcomes remain stable, retain the final board and piece
+  allocation, expose no legal actions, and reject further actions.
+- More than three blocked pieces remain ongoing and are reported by the
+  `BlockedMovementRuleUnresolved` diagnostic; no skip or result is inferred.
+- A pending capture without opposing targets remains unresolved and is
+  reported by `PendingCaptureTargetsUnavailable`.
+
+## Step 03G integration and simulation coverage (implemented)
+
+- Empty-game workflows complete all 24 alternating placements and cover both
+  players qualifying in either first-formation order, only either player
+  qualifying, and neither qualifying with either starter.
+- Each workflow resolves all initial captures in order, verifies the first
+  normal mover, executes legal normal movement, and resolves a movement
+  capture when the move forms a new formation.
+- Destruction of a qualifying player's placement formation does not revoke
+  their earned initial capture.
+- State invariants and immutable prior snapshots are checked throughout the
+  complete action workflows and each simulation action.
+- Every advertised placement, movement, movement destination, and capture
+  tested in the workflows is accepted when executed against its source state.
+- A focused valid mid-game action sequence reaches the confirmed
+  three-piece-blockade outcome. It is not counted as a complete game from an
+  empty board.
+- Eight seeded simulations begin from empty games and use only queried legal
+  actions, with a 2,000-action test-only cap. Six ended through fewer than
+  three pieces, one through three-piece blockade, and one reproduced
+  unresolved blocked movement with more than three pieces. None failed the
+  invariant checks or hit the cap.
+- Repeated positions were observed in seven runs (43 repeat visits total);
+  the longest observed sequence without capture was 487 movement actions.
+- No simulation reached a pending capture without an available target.
+  Seed 31's blocked state, action sequence, and board snapshot are recorded
+  in [Sha Engine Integration](09-Sha-Engine-Integration.md).
+- Step 03G validation: 226 Sha tests and 229 full-solution tests passed;
+  the Debug solution build succeeded with zero warnings and errors.
 
 ## Board topology and formations
 
@@ -99,7 +190,7 @@ the 107 topology and data-model tests completed before Step 03C.
 | MOVE-04 | Attempt to move to an occupied position. | **Implemented:** the move is rejected. |
 | MOVE-05 | Attempt to move to a non-playable position, including D4. | **Implemented:** the move is rejected. |
 | MOVE-06 | Verify direct connectivity uses only the listed topology. | **Implemented:** `AreConnected` and movement execution allow only listed direct edges. |
-| MOVE-07 | Move with exactly three pieces when at least one legal move exists. | **Implemented:** movement remains permitted and no outcome is evaluated. |
+| MOVE-07 | Move with exactly three pieces when at least one legal move exists. | **Implemented:** movement remains permitted and no loss is declared. |
 
 ## Placement and initial capture sequence
 
@@ -113,39 +204,40 @@ the 107 topology and data-model tests completed before Step 03C.
 | PLACE-06 | Place the 24th piece. | **Implemented:** transition to `InitialCapture`; no capture is executed. |
 | PLACE-07 | Both players formed at least one formation, at different times. | **Implemented:** each earns one entitlement; `CurrentPlayer` is the first qualifier. |
 | PLACE-08 | An earned entitlement exists while the current board snapshot no longer contains its formation. | **Implemented as an entitlement-state test:** earned status is not re-derived from board occupancy. Placement itself cannot destroy formations. |
-| PLACE-09 | Only one player formed a formation during placement. | **Implemented:** that player receives the sole entitlement and is the first capture actor. Subsequent capture and movement are not implemented. |
+| PLACE-09 | Only one player formed a formation during placement. | **Implemented:** that player receives the sole entitlement and is the first capture actor; the capture and resulting movement turn are implemented in Step 03E. |
 | PLACE-10 | A placement completes multiple formations. | **Implemented:** the player earns only one initial entitlement. |
 | PLACE-11 | Neither player formed a formation during placement. | **Implemented:** grant fallback entitlement to the non-starting (second-placing) player. |
 | PLACE-12 | Start the first-ever game. | **Pending:** first-game starting-player selection is unresolved; tests supply either starting player explicitly. |
 | PLACE-13 | Start a subsequent game. | **Proposed:** previous-game winner selection is not part of this milestone. |
-| PLACE-14 | Finish initial captures and determine the first normal movement turn when both qualify. | **Pending clarification:** this milestone stops before capture execution or normal movement. |
+| PLACE-14 | Finish initial captures and determine the first normal movement turn when both qualify. | **Implemented for prototype:** the first player to form captures first, the other captures second, and the first player to form moves first; subject to expert and real-player validation. |
 
 ## Formations, captures, and turn order
 
 | ID | Scenario | Expected result |
 | --- | --- | --- |
-| CAPTURE-01 | A movement creates a valid formation not previously complete. | **Implemented:** pending capture is recorded for the moving player; removal is not implemented. |
+| CAPTURE-01 | A movement creates a valid formation not previously complete. | **Implemented:** pending capture is recorded for the moving player and resolved through the capture action. |
 | CAPTURE-02 | A previously valid formation was broken, then is restored. | **Implemented:** restoration creates another pending capture on its movement turn. |
 | CAPTURE-03 | A formation remains unchanged through a move. | **Implemented:** it does not independently create a pending capture. |
 | CAPTURE-04 | Move creates multiple distinct formations simultaneously. | **Not reachable on the approved topology:** exhaustive analysis covers all 64 directed moves; the traditional rule remains unresolved if topology or movement rules change. |
-| CAPTURE-05 | Use the D5-D6-D5 recurring-formation example with the required pieces. | **Implemented as movement-state tests:** each newly completed/restored formation creates pending capture; this is not treated as an automatic win. |
-| CAPTURE-06 | Capture an opposing piece outside any formation. | The capture is permitted. |
-| CAPTURE-07 | Capture an opposing piece that belongs to a formation. | The capture is permitted; no formation immunity applies. |
-| CAPTURE-08 | Resolve a capture. | The captured position becomes empty and the capturing player does not receive another movement turn. |
-| CAPTURE-09 | Complete a capture during normal play. | Normal alternating turn order continues to the other player. |
-| CAPTURE-10 | Determine a capture when no eligible opposing piece remains. | **Pending clarification:** this edge case has no specified resolution. |
-| CAPTURE-11 | An earned placement entitlement exists after its formation is absent from the represented board. | The recorded entitlement remains; active piece removal and capture execution are not implemented. |
+| CAPTURE-05 | Use the D5-D6-D5 recurring-formation example with the required pieces. | **Implemented:** each newly completed/restored formation creates a capture; legal opponent turns and strategic disruption are exercised without an automatic win. |
+| CAPTURE-06 | Capture an opposing piece outside any formation. | **Implemented:** one opposing piece is removed and its owner's captured count increases. |
+| CAPTURE-07 | Capture an opposing piece that belongs to a formation. | **Implemented:** the capture is permitted; no formation immunity applies. |
+| CAPTURE-08 | Resolve a capture. | **Implemented:** the captured position becomes empty and the capturing player does not receive another movement turn. |
+| CAPTURE-09 | Complete a capture during normal play. | **Implemented:** normal alternating turn order continues to the other player. |
+| CAPTURE-10 | Determine a capture when no eligible opposing piece remains. | **Unresolved:** no legal positions are returned and `PendingCaptureTargetsUnavailable` is reported; an attempted capture is rejected without turn skipping or an inferred outcome. |
+| CAPTURE-11 | An earned placement entitlement exists after its formation is absent from the represented board. | **Implemented:** entitlement history is retained after a capture destroys a formation. |
 
 ## Winning, blocked states, and unresolved outcomes
 
 | ID | Scenario | Expected result |
 | --- | --- | --- |
-| WIN-01 | A player is reduced to two pieces. | That player loses. |
-| WIN-02 | A player has exactly three pieces and no legal move. | That player loses. |
-| WIN-03 | A player has exactly three pieces and at least one legal move. | Play may continue with normal movement restrictions. |
-| WIN-04 | A player has more than three pieces but no legal move. | **Pending:** outcome/turn handling is unresolved. |
+| WIN-01 | A player is reduced to fewer than three pieces by a capture. | **Implemented:** that player loses immediately after capture. |
+| WIN-02 | A player has exactly three pieces and no legal move at their normal-movement turn boundary. | **Implemented:** that player loses. |
+| WIN-03 | A player has exactly three pieces and at least one legal move. | **Implemented:** play may continue with normal movement restrictions. |
+| WIN-04 | A player has more than three pieces but no legal move. | **Unresolved:** game remains ongoing with no turn skip; a diagnostic identifies the case. |
 | DRAW-01 | A position repeats. | **Pending:** repetition and draw conditions are unresolved. |
 | DRAW-02 | Gameplay continues for a prolonged period without captures. | **Pending:** no duration or draw rule is specified. |
+| CAPTURE-12 | A pending capture has no opposing target. | **Unresolved:** a diagnostic is exposed; phase and turn remain unchanged. The state is unreachable through ordinary legal progression under the confirmed losing conditions. |
 | EDGE-01 | Exercise an unusual state or sequence discovered with real players. | Record the case and obtain a rule decision before asserting implementation behavior. |
 
 ## Computer-player strategy status

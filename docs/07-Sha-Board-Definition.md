@@ -215,6 +215,77 @@ The full solution Debug build succeeded with zero warnings or errors, and the
 solution test run passed 190 tests with zero failures or skips (187 Sha tests
 and one empty template test in each of the other three test projects).
 
+## Step 03E capture execution and turn management
+
+`ShaGameEngine.CapturePiece` executes one capture in `InitialCapture` or
+`PendingCapture`. Capture validation checks game completion, phase, current
+player, initial entitlement or pending-capture ownership, target playability,
+target availability, and opponent ownership. Rejected actions return the
+unchanged state with a stable `ShaActionError`.
+
+The capture-specific errors are `NoCaptureEntitlement`,
+`EmptyCapturePosition`, `CaptureTargetNotOpponent`, and
+`NoAvailableCaptureTarget`. Existing errors continue to report completed
+games, wrong players, incorrect phases, and invalid or non-playable
+coordinates. A target that belongs to an existing opponent formation is
+legal; no protection, adjacency, distance, or alternate-target rule is
+imposed.
+
+On success, the selected opposing piece is removed from a new immutable board
+snapshot and the captured-piece count of that piece's owner increases by one.
+The capturing player's counts do not change. Both players continue to satisfy
+`unplaced + on board + captured = 12`, and the original snapshot is
+unchanged. No automatic outcome is evaluated, even if a player falls below
+three pieces.
+
+For initial captures, the actor's `ShaInitialCaptureEntitlement` is replaced
+with a consumed record while retaining placement formation, first-formation,
+and fallback history. If the opponent has an unused initial entitlement,
+they become current and `InitialCapture` continues. Otherwise, the game
+enters `NormalMovement` with the opponent current. The approved sequences are:
+
+- Both qualify: first-to-form captures, the other captures, and the first
+  player to form gets the first normal movement turn.
+- Only one qualifies: that player captures; the opponent gets the first
+  normal movement turn.
+- Neither qualifies: the non-starting (second-placing) player uses the
+  fallback capture; the starting player gets the first movement turn.
+
+These transition orders are approved for prototype development, subject to
+expert and real-player validation. No additional capture is granted from a
+formation remaining on the board, and a consumed initial entitlement cannot
+be reused.
+
+For a normal pending capture, the pending capture is cleared, exactly one
+opposing piece is removed, and the opponent becomes current in
+`NormalMovement`. The capturing player receives no extra movement or capture
+turn. A later newly completed or restored formation may establish another
+pending capture after that player's next normal movement.
+
+`ShaGameEngine.GetLegalCapturePositions` returns opposing occupied positions
+accepted by the same validation used for capture execution, in deterministic
+row-major order through a read-only collection. It includes pieces in
+formations, excludes the current player's pieces, and returns no targets
+outside an eligible capture phase. If the opponent has no pieces, it returns
+an empty collection; attempting capture returns `NoAvailableCaptureTarget`
+without skipping the turn or changing the phase. This no-target case has no
+approved resolution and remains an unresolved gameplay condition.
+
+The recurring-formation integration tests play a complete alternating
+placement sequence, execute both initial captures, and then use legal
+movement and capture actions to exercise D5-D6-D5. A separate branch lets the
+opponent complete C3-D3-E3 and capture the strategically important D6 piece.
+Neither branch treats the pattern as an automatic win.
+
+Automatic losing-condition evaluation, draws, repetition, blocked-player
+handling, and automatic first-game starter selection remain out of scope.
+
+Step 03E validation: the Sha library Debug build succeeded with zero warnings
+or errors; the Sha test project passed 209 tests with zero failures or skips.
+The full solution Debug build succeeded with zero warnings or errors, and the
+solution test run passed 212 tests with zero failures or skips (209 Sha tests
+and one empty template test in each of the other three test projects).
+
 ## Board dimensions and coordinates
 
 The board is a 7 by 7 grid. Columns are A through G, left to right; rows are
@@ -345,7 +416,58 @@ debugging or tutorial contexts. Colours, piece visuals, and movement
 indicators are not specified here and remain UI decisions.
 
 The topology is implemented and validated by static topology tests. Placement,
-initial-capture entitlement tracking, movement, and pending-capture
-transitions are implemented as described above. Capture execution, outcome
-evaluation, and unresolved gameplay behavior remain unimplemented. See
-[Sha Test Scenarios](08-Sha-Test-Scenarios.md) for coverage and status.
+initial-capture entitlement tracking and execution, movement, normal capture
+execution, capture-turn transitions, and the two confirmed losing conditions
+are implemented as described above. Unresolved gameplay behavior remains
+undecided. See [Sha Test Scenarios](08-Sha-Test-Scenarios.md) for coverage and
+status.
+
+## Step 03F confirmed losing conditions and turn-boundary evaluation
+
+`ShaGameOutcomeEvaluator.Evaluate` evaluates only during normal movement.
+It returns an existing completed outcome unchanged and otherwise declares
+the current player the loser when they have fewer than three pieces or
+exactly three pieces with no legal movement. Legal movement is queried
+through `ShaGameEngine.GetLegalMovementActions`, so blockade detection uses
+the same direct-connectivity, occupancy, and no-jumping rules as normal
+movement. Three pieces with any legal move may continue; no flying exception
+is introduced.
+
+The engine applies this evaluation after a non-capturing movement hands the
+turn to the opponent and after a capture resolves and hands the turn over.
+It does not evaluate during placement, initial capture, or while a normal
+capture is pending. Thus a capture from four to three continues only when the
+three-piece player has a legal move, while a capture below three completes
+the game immediately. A completed snapshot retains the final board, player
+allocations, and capture history, clears pending capture by entering
+`Completed`, and rejects later actions. The current player remains the player
+whose turn would have begun (the loser).
+
+`ShaGameDiagnostic` reports two unresolved states without changing game
+outcomes or turns:
+
+- `BlockedMovementRuleUnresolved` when a current player with more than three
+  pieces has no legal move. The game remains ongoing and the turn is not
+  skipped.
+- `PendingCaptureTargetsUnavailable` when a pending capture has no opposing
+  piece to remove. The phase and turn remain unchanged; no substitute target,
+  skip, or outcome is inferred. This state is unreachable through ordinary
+  legal progression: initial captures begin with 12 pieces per player, and
+  normal captures that reduce a player below three complete the game.
+
+The evaluator lives in `INetz.Games.Sha.Engine` and reuses the engine's legal
+movement query rather than duplicating movement rules. No project references
+or packages were added for Step 03F. Focused evaluation and transition tests
+cover both player identities, timing around all phases, completed-game
+behavior, capture from four to three and below three, exact-three blockades,
+and both unresolved diagnostics.
+
+Step 03F validation:
+
+- Sha library Debug build succeeded with zero warnings and zero errors.
+- Sha test project: 221 passed, zero failed, zero skipped.
+- Full solution Debug build succeeded with zero warnings and zero errors;
+  Android, iOS, Mac Catalyst, and Windows MAUI targets built.
+- Full solution tests: 224 passed, zero failed, zero skipped (221 Sha tests
+  and one test in each of the other three projects; those remain empty
+  template tests).

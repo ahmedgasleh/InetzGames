@@ -15,5 +15,9 @@ public enum ShaActionError
     EmptySourcePosition = 8,
     SourcePieceNotOwnedByActingPlayer = 9,
     SamePosition = 10,
-    PositionsNotDirectlyConnected = 11
+    PositionsNotDirectlyConnected = 11,
+    NoCaptureEntitlement = 12,
+    EmptyCapturePosition = 13,
+    CaptureTargetNotOpponent = 14,
+    NoAvailableCaptureTarget = 15
 }
