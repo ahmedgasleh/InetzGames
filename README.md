@@ -39,14 +39,15 @@ summarized below. The current mobile page and API are starter templates.
 - `src/INetz.Games.Sha` - Sha game project boundary.
 - `tests/` - four xUnit test projects for API, Application, Core, and Sha.
 
-The Sha project contains immutable board topology and game-state models, plus
-the approved placement phase and initial-capture entitlement tracking. It
-stops before capture execution or normal movement. There is no game board UI,
-authentication, multiplayer, wallet, payment flow, or persistence layer. The
-Sha test project references the Sha library; no other project references were
-introduced. See [System Architecture](docs/02-System-Architecture.md) for the
-implemented and intended boundaries and
-[Development Roadmap](docs/03-Development-Roadmap.md) for planned milestones.
+The Sha project contains immutable board topology and game-state models,
+placement, movement, formation detection, and pending-capture transitions. It
+stops before capture execution and automatic outcome evaluation. There is no
+game board UI, authentication, multiplayer, wallet, payment flow, or
+persistence layer. The Sha test project references the Sha library; no other
+project references were introduced. See
+[System Architecture](docs/02-System-Architecture.md) for the implemented
+and intended boundaries and [Development Roadmap](docs/03-Development-Roadmap.md)
+for planned milestones.
 
 ## Development
 
@@ -72,3 +73,6 @@ Repository-wide development constraints are in [AGENTS.md](AGENTS.md).
 - [Development Roadmap](docs/03-Development-Roadmap.md)
 - [Baseline Verification](docs/04-Baseline-Verification.md)
 - [Architecture Decisions](docs/05-Architecture-Decisions.md)
+- [Sha Game Rules](docs/06-Sha-Game-Rules.md)
+- [Sha Board Definition](docs/07-Sha-Board-Definition.md)
+- [Sha Test Scenarios](docs/08-Sha-Test-Scenarios.md)

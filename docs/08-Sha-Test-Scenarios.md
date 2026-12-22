@@ -3,14 +3,14 @@
 ## Status
 
 Board topology, player, occupancy, allocation, game-state,
-action-representation, outcome-model, placement, formation-evaluation, and
-initial-capture-entitlement scenarios are implemented in
+action-representation, outcome-model, placement, movement, formation
+evaluation, and initial-capture-entitlement scenarios are implemented in
 `INetz.Games.Sha.Tests`; validation results are recorded in
-[Sha Board Definition](07-Sha-Board-Definition.md). Normal movement, capture
-execution, movement turn switching, post-capture transitions, and outcome
-evaluation remain proposed tests and are **not implemented or executed**.
+[Sha Board Definition](07-Sha-Board-Definition.md). Capture execution,
+post-capture transitions, and outcome evaluation remain proposed tests and
+are **not implemented or executed**.
 Cases depending on unresolved rules are explicitly marked pending and must
-not be given assumed outcomes. The Sha project passes 149 tests, including
+not be given assumed outcomes. The Sha project passes 187 tests, including
 the 107 topology and data-model tests completed before Step 03C.
 
 ## Step 03B data-model coverage (implemented)
@@ -52,6 +52,28 @@ the 107 topology and data-model tests completed before Step 03C.
 - Final transition to `InitialCapture`, 12 pieces per player, zero captures,
   correct first capture actor, and rejection of further placement.
 
+## Step 03D movement coverage (implemented)
+
+- Validation for movement phase, current player, source ownership, empty
+  source, destination occupancy, playable endpoints, same-position moves,
+  direct connectivity, and pending or completed games.
+- Immutable movement snapshots, unchanged piece allocations and placement
+  history, source/destination occupancy, and unchanged original states after
+  rejection.
+- Direct horizontal and vertical connections, movement across light squares,
+  and rejection of diagonal moves, jumps over empty or occupied positions,
+  centre-crossing moves, and disconnected endpoints.
+- Newly completed outer-, middle-, inner-ring and inter-ring formations;
+  broken, restored, unchanged, and opposing-player formations.
+- Pending capture retains the acting player's turn and prevents another
+  movement; a move without a new formation passes the turn.
+- The D5-D6-D5 recurring-formation strategy, modeled with separate
+  invariant-valid snapshots around the unimplemented capture execution.
+- Deterministic read-only legal-action and legal-destination queries,
+  including blocked states and all unavailable phases.
+- Exhaustive analysis of all 64 directed connections against the 16
+  formations; no move can complete two formations simultaneously.
+
 ## Board topology and formations
 
 | ID | Scenario | Expected result |
@@ -71,13 +93,13 @@ the 107 topology and data-model tests completed before Step 03C.
 
 | ID | Scenario | Expected result |
 | --- | --- | --- |
-| MOVE-01 | Move a piece along a listed connection to an empty position. | The move is accepted and the origin becomes empty. |
-| MOVE-02 | Attempt to move between non-adjacent positions, even if they lie on the same ring. | The move is rejected; pieces cannot jump. |
-| MOVE-03 | Attempt a diagonal move. | The move is rejected. |
-| MOVE-04 | Attempt to move to an occupied position. | The move is rejected. |
-| MOVE-05 | Attempt to move to a non-playable position, including D4. | The move is rejected. |
-| MOVE-06 | Verify direct connectivity uses only the listed topology. | `AreConnected` is true only for the listed direct edges. This static connectivity check is implemented; move execution is not. |
-| MOVE-07 | Move with exactly three pieces when at least one legal move exists. | The move remains permitted. |
+| MOVE-01 | Move a piece along a listed connection to an empty position. | **Implemented:** the move is accepted and the origin becomes empty. |
+| MOVE-02 | Attempt to move between non-adjacent positions, even if they lie on the same ring. | **Implemented:** the move is rejected; pieces cannot jump. |
+| MOVE-03 | Attempt a diagonal move. | **Implemented:** the move is rejected. |
+| MOVE-04 | Attempt to move to an occupied position. | **Implemented:** the move is rejected. |
+| MOVE-05 | Attempt to move to a non-playable position, including D4. | **Implemented:** the move is rejected. |
+| MOVE-06 | Verify direct connectivity uses only the listed topology. | **Implemented:** `AreConnected` and movement execution allow only listed direct edges. |
+| MOVE-07 | Move with exactly three pieces when at least one legal move exists. | **Implemented:** movement remains permitted and no outcome is evaluated. |
 
 ## Placement and initial capture sequence
 
@@ -102,11 +124,11 @@ the 107 topology and data-model tests completed before Step 03C.
 
 | ID | Scenario | Expected result |
 | --- | --- | --- |
-| CAPTURE-01 | A movement creates a valid formation not previously complete. | The player earns the specified capture opportunity. |
-| CAPTURE-02 | A previously valid formation was broken, then is restored. | Restoration earns another capture opportunity. |
-| CAPTURE-03 | A formation remains unchanged through a move. | It does not independently earn another capture. |
-| CAPTURE-04 | Move creates multiple distinct formations simultaneously. | **Pending clarification:** whether this grants one capture or one per new formation is unresolved. |
-| CAPTURE-05 | Use the D5-D6-D5 recurring-formation example with the required pieces. | Each newly completed/restored formation permits a capture; this is not treated as an automatic win. |
+| CAPTURE-01 | A movement creates a valid formation not previously complete. | **Implemented:** pending capture is recorded for the moving player; removal is not implemented. |
+| CAPTURE-02 | A previously valid formation was broken, then is restored. | **Implemented:** restoration creates another pending capture on its movement turn. |
+| CAPTURE-03 | A formation remains unchanged through a move. | **Implemented:** it does not independently create a pending capture. |
+| CAPTURE-04 | Move creates multiple distinct formations simultaneously. | **Not reachable on the approved topology:** exhaustive analysis covers all 64 directed moves; the traditional rule remains unresolved if topology or movement rules change. |
+| CAPTURE-05 | Use the D5-D6-D5 recurring-formation example with the required pieces. | **Implemented as movement-state tests:** each newly completed/restored formation creates pending capture; this is not treated as an automatic win. |
 | CAPTURE-06 | Capture an opposing piece outside any formation. | The capture is permitted. |
 | CAPTURE-07 | Capture an opposing piece that belongs to a formation. | The capture is permitted; no formation immunity applies. |
 | CAPTURE-08 | Resolve a capture. | The captured position becomes empty and the capturing player does not receive another movement turn. |

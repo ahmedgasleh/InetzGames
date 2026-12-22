@@ -71,6 +71,30 @@ public class ShaFormationEvaluatorTests
     }
 
     [Fact]
+    public void EnumeratesAllCompletedFormationsForOnlyTheSpecifiedPlayer()
+    {
+        var board = CreateBoard(
+            ("A1", ShaPlayerId.PlayerOne),
+            ("D1", ShaPlayerId.PlayerOne),
+            ("G1", ShaPlayerId.PlayerOne),
+            ("A7", ShaPlayerId.PlayerTwo),
+            ("D7", ShaPlayerId.PlayerTwo),
+            ("G7", ShaPlayerId.PlayerTwo));
+
+        var playerOneFormations = ShaFormationEvaluator.GetCompletedFormations(
+            board,
+            ShaPlayerId.PlayerOne);
+        var playerTwoFormations = ShaFormationEvaluator.GetCompletedFormations(
+            board,
+            ShaPlayerId.PlayerTwo);
+
+        Assert.Single(playerOneFormations);
+        Assert.Single(playerTwoFormations);
+        Assert.Equal(ShaPlayerId.PlayerOne, board.GetOccupant(ShaPosition.Parse("A1")));
+        Assert.Equal(ShaPlayerId.PlayerTwo, board.GetOccupant(ShaPosition.Parse("A7")));
+    }
+
+    [Fact]
     public void RejectsMixedPlayerAndIncompleteFormations()
     {
         var mixedBoard = CreateBoard(

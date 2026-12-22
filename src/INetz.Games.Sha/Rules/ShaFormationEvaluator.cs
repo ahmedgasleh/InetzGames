@@ -26,9 +26,26 @@ public static class ShaFormationEvaluator
             return Array.Empty<ShaFormation>();
         }
 
-        var formations = ShaFormation.GetContaining(position)
+        return Array.AsReadOnly(
+            GetCompletedFormations(board, playerId)
+                .Where(formation => formation.Contains(position))
+                .ToArray());
+    }
+
+    public static IReadOnlyList<ShaFormation> GetCompletedFormations(
+        ShaBoardState board,
+        ShaPlayerId playerId)
+    {
+        ArgumentNullException.ThrowIfNull(board);
+
+        if (!playerId.IsSupported())
+        {
+            throw new ArgumentOutOfRangeException(nameof(playerId), playerId, "Unsupported Sha player.");
+        }
+
+        var formations = ShaFormation.All
             .Where(formation => formation.Positions.All(
-                formationPosition => board.GetOccupant(formationPosition) == playerId))
+                position => board.GetOccupant(position) == playerId))
             .ToArray();
 
         return Array.AsReadOnly(formations);

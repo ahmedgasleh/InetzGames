@@ -13,11 +13,11 @@
 | `src/INetz.Games.Core` | Empty scaffold. |
 | `src/INetz.Games.Infrastructure` | Empty scaffold. |
 | `src/INetz.Games.Abstractions` | Empty scaffold for shared game abstractions. |
-| `src/INetz.Games.Sha` | Pure .NET 10 library containing immutable Sha topology and state models, placement execution, placement formation evaluation, initial-capture entitlement tracking, and transition to the initial-capture phase. Capture execution and normal movement are not implemented. |
+| `src/INetz.Games.Sha` | Pure .NET 10 library containing immutable Sha topology and state models, placement and movement execution, formation evaluation, initial-capture entitlement tracking, and pending-capture transitions. Capture execution and outcome evaluation are not implemented. |
 | `tests/INetz.Games.Api.Tests` | xUnit project with one empty template test. |
 | `tests/INetz.Games.Application.Tests` | xUnit project with one empty template test. |
 | `tests/INetz.Games.Core.Tests` | xUnit project with one empty template test. |
-| `tests/INetz.Games.Sha.Tests` | xUnit project referencing the Sha library and testing topology, immutable data models, placement, and initial-capture entitlement behavior. |
+| `tests/INetz.Games.Sha.Tests` | xUnit project referencing the Sha library and testing topology, immutable data models, placement, movement, formation, and pending-capture behavior. |
 
 The Sha test project references the Sha library; no other project-to-project
 references are introduced. The project names indicate intended boundaries,
@@ -27,9 +27,9 @@ not completed layering or integration.
 
 The intended modular design keeps game rules and state transitions in game
 engines that are independent of MAUI, persistence, and networking. The Sha
-project implements the approved placement-phase transitions only. Capture
-execution, normal movement, and subsequent phase transitions remain outside
-the current implementation. Shared
+project implements approved placement and normal movement transitions,
+including pending-capture state, but does not execute captures or evaluate
+outcomes. Shared
 game contracts or abstractions belong outside presentation and infrastructure
 details. The MAUI app presents the game and invokes the engine; the ASP.NET
 Core backend hosts server-side application capabilities and remains the

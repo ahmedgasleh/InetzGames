@@ -123,7 +123,7 @@ entitlement and becomes current; with 24 alternating placements, this is the
 player who placed second. Both players have 12 pieces on the board, no pieces
 have been captured, and no further placement is available.
 
-`ShaActionError` currently distinguishes `IncorrectGamePhase`, `WrongPlayer`,
+Placement failures include `IncorrectGamePhase`, `WrongPlayer`,
 `InvalidOrNonPlayablePosition`, `OccupiedPosition`,
 `NoPiecesRemainingToPlace`, and `GameCompleted`. `ShaActionResult.State` is
 always present, and `Error` is null only on success. A default
@@ -147,6 +147,73 @@ Step 03C validation:
   Android, iOS, Mac Catalyst, and Windows MAUI targets.
 - Full solution tests: 152 passed, 0 failed, 0 skipped. The three
   non-Sha test projects each contain one empty template test.
+
+## Step 03D movement and pending-capture transitions
+
+`ShaGameEngine.MovePiece` validates and executes one move in the normal
+movement phase. It requires the current player to own a piece on a playable
+source, an empty playable destination, and one direct connection in
+`ShaBoardConnectivity`. It rejects same-position moves, disconnected moves,
+jumps, and moves while capture is pending. Rejected actions return the
+unchanged state and a machine-readable `ShaActionError`.
+
+The stable movement errors are `CapturePending`, `EmptySourcePosition`,
+`SourcePieceNotOwnedByActingPlayer`, `SamePosition`, and
+`PositionsNotDirectlyConnected`, in addition to the existing
+`GameCompleted`, `IncorrectGamePhase`, `WrongPlayer`,
+`InvalidOrNonPlayablePosition`, and `OccupiedPosition` errors. `OccupiedPosition`
+also applies to a movement destination.
+
+On success, the source is cleared and the destination occupied in a new
+immutable board snapshot. Player allocations, captured counts, initial
+capture history, starting player, and outcome remain unchanged. The engine
+compares the acting player's completed formation set before and after the
+move using `ShaFormation` value equality:
+
+- A formation present only after the move, including a restored formation,
+  creates a pending capture for the acting player. The phase becomes
+  `PendingCapture`; the current and pending-capture player remain the actor.
+- An unchanged formation, a broken formation, or an opponent's formation
+  does not create a pending capture. The phase remains `NormalMovement` and
+  the turn passes to the opponent.
+- No capture is removed or executed, no entitlement is consumed, and no
+  automatic outcome is evaluated.
+
+`GetLegalMovementActions` returns all currently available actions for the
+current player; `GetLegalMovementDestinations` returns directly connected,
+empty destinations for a selected piece owned by that player. Both return
+deterministic read-only results and return no actions outside normal movement
+or while a capture is pending. A blocked player receives an empty result;
+the engine does not skip the turn or decide an outcome.
+
+### Simultaneous formation analysis
+
+All 32 unique connections were examined in both directions (64 legal
+directed moves). Every destination belongs to exactly two formations, and
+for every directed connection the source belongs to at least one of those
+two formations. Since movement vacates the source and only adds occupancy at
+the destination, any formation containing the source is broken or incomplete
+after the move. Therefore, at most one new formation can be completed by any
+single legal movement on the approved topology. This result is covered by an
+exhaustive topology test. The traditional multiple-capture question remains
+documented as unresolved, but no multiple-capture entitlement behavior is
+needed for the current topology.
+
+The recurring D5-D6-D5 example is tested using invariant-valid snapshots for
+the pending-capture and later normal-movement turns. Those snapshots model
+the intervening capture and opponent turn; capture execution itself is not
+implemented. A pending capture prevents the acting player from moving again
+until that capture is resolved.
+
+The movement API does not transition from initial-capture resolution into
+normal movement because initial capture execution is outside this milestone.
+No blocked-player turn skipping, win/loss, or draw behavior is implemented.
+
+Step 03D validation: the Sha library Debug build succeeded with zero warnings
+or errors; the Sha test project passed 187 tests with zero failures or skips.
+The full solution Debug build succeeded with zero warnings or errors, and the
+solution test run passed 190 tests with zero failures or skips (187 Sha tests
+and one empty template test in each of the other three test projects).
 
 ## Board dimensions and coordinates
 
@@ -277,7 +344,8 @@ the movement connections as lines. Board coordinates are optional outside
 debugging or tutorial contexts. Colours, piece visuals, and movement
 indicators are not specified here and remain UI decisions.
 
-The topology is implemented and validated by static topology tests. Placement
-and initial-capture entitlement behavior are implemented as described above;
-other gameplay scenarios remain proposed or unresolved. See
+The topology is implemented and validated by static topology tests. Placement,
+initial-capture entitlement tracking, movement, and pending-capture
+transitions are implemented as described above. Capture execution, outcome
+evaluation, and unresolved gameplay behavior remain unimplemented. See
 [Sha Test Scenarios](08-Sha-Test-Scenarios.md) for coverage and status.

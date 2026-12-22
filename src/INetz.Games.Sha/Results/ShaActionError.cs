@@ -10,5 +10,10 @@ public enum ShaActionError
     InvalidOrNonPlayablePosition = 3,
     OccupiedPosition = 4,
     NoPiecesRemainingToPlace = 5,
-    GameCompleted = 6
+    GameCompleted = 6,
+    CapturePending = 7,
+    EmptySourcePosition = 8,
+    SourcePieceNotOwnedByActingPlayer = 9,
+    SamePosition = 10,
+    PositionsNotDirectlyConnected = 11
 }

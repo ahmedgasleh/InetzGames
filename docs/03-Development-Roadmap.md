@@ -35,21 +35,29 @@ and request confirmation before encoding them.
    executed and normal movement does not begin in this milestone. The full
    solution builds without warnings or errors and passes 152 tests; see
    [Sha Board Definition](07-Sha-Board-Definition.md).
-6. **Resolve remaining Sha requirements.** Seek expert/product-owner
+6. **Step 03D - Implement Sha movement validation and formation detection
+   (completed).** Execute only direct connected moves, detect newly completed
+   or restored formations, transition to pending capture when eligible, and
+   expose phase-aware legal movement queries. The Sha test project passes
+   187 tests; captures and automatic outcomes remain unimplemented. See
+   [Sha Board Definition](07-Sha-Board-Definition.md) for full validation and
+   the simultaneous-formation topology analysis.
+7. **Resolve remaining Sha requirements.** Seek expert/product-owner
    verification for the listed open rules and any additional edge cases.
    Record decisions before using the unresolved cases as implementation
-   requirements. The approved placement subset does not resolve other rules.
-7. **Continue implementing confirmed Sha gameplay.** Through separately
+   requirements. The approved placement and movement subsets do not resolve
+   other rules.
+8. **Continue implementing confirmed Sha gameplay.** Through separately
    approved steps, extend the UI-, persistence-, and network-independent
    engine and add automated tests for agreed behavior; do not infer answers
    to unresolved rules.
-8. **Build the Sha mobile experience.** Present the confirmed game in MAUI,
+9. **Build the Sha mobile experience.** Present the confirmed game in MAUI,
    with Somali and English localization and no hardcoded user-facing strings.
    Reuse the same engine for local single-player play.
-9. **Add backend-authoritative multiplayer.** After a separately approved
+10. **Add backend-authoritative multiplayer.** After a separately approved
    scope, host multiplayer game state and rule enforcement on the backend
    using the same game engine. Do not trust client-reported game outcomes.
-10. **Plan later catalogue games.** Define and approve separate requirements
+11. **Plan later catalogue games.** Define and approve separate requirements
    and scopes for 4Deks and Domino before adding game modules or implementing
    their rules.
 
