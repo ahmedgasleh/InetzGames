@@ -252,4 +252,24 @@ Replay seeds 17 and 59 through completion and seed 31 through the unresolved
 block. Require no proposal at each stop. Truncate a second seed 17 run at
 30 actions and verify another legal action remains available. See the
 [simulation table](14-Sha-Computer-Opponent.md#simulation-results).
-Recurring formations carry no strategic score or guaranteed win.
+The baseline has no strategic scoring.
+
+### Step 07B strategic scenarios
+
+StrategicShaComputerOpponentTests replays placements through the engine,
+including the Seed 31 opening. Check entitlement, blocking and both initial
+captures. For tactical isolation use synthetic boards with unique playable
+cells, zero reserves, captured counts balancing each allocation to 12 and
+matching current and pending seats. These fixtures omit placement history.
+The targetless capture deliberately models an unreachable defensive case.
+
+Verify D5 to D6 and back with an intervening capture and legal reply.
+Check that a legal D2 to D3 reply can expose the moving side to a capture.
+Isolate weights to test mobility, tie order, breaking a recurring line and
+protecting it. With all weights zero a confirmed winning continuation must
+still beat the first quiet move. Verify snapshot preservation, wrong seats,
+completion, both diagnostics and a playable alternative to an unknown block.
+
+ShaOpponentBenchmarkTests runs [100 balanced games](14-Sha-Computer-Opponent.md#step-07b-benchmark)
+and requires every proposal to execute successfully. Timing and win rates
+are observations, never pass thresholds.

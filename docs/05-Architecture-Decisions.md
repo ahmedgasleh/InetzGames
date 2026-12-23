@@ -134,3 +134,13 @@ and executes proposals. A failed selection leaves the snapshot with the
 caller. A session can inspect engine diagnostics without interpreting an
 empty list as permission to pass. Simulation limits belong to tests only.
 See [Sha Computer Opponent](14-Sha-Computer-Opponent.md).
+
+## DEC-011 - Bound strategic evaluation to one turn and a disruption check
+
+Rank engine-generated snapshots and include the best legal earned capture
+in a movement score. Keep the existing single-action contract so the caller
+can revalidate each proposal. Only recurring patterns trigger an immediate
+reply check. There is no recursive search. Prefer continued play over an
+unresolved diagnostic when possible. This policy avoids rewarding a block
+as a tactical success and leaves the traditional ruling open. Equal scores
+retain engine order to make simulations reproducible.

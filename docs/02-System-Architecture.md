@@ -33,6 +33,12 @@ one action. The caller owns the snapshot and submits proposals to the engine.
 Only tests currently coordinate automated games. Selection has no dependency
 on the UI, backend, storage, connectivity, accounts or payment services.
 
+Step 07B adds StrategicShaComputerOpponent alongside BasicShaComputerOpponent.
+They share IShaComputerOpponent. The strategic implementation uses the same
+engine transitions for hypothetical snapshots and passes them to an internal
+ShaPositionEvaluator. ShaHeuristicWeights configures preferences. Neither
+the evaluator nor the weights participate in engine validation or outcomes.
+
 The intended modular design keeps game rules and state transitions in game
 engines that are independent of MAUI, persistence, and networking. The Sha
 project implements approved placement and normal movement transitions,

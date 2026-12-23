@@ -112,25 +112,28 @@ and request confirmation before encoding them.
    [tester guide](13-Sha-Experienced-Player-Testing.md) are prepared.
 17. **Phase 06 (pending).** Collect experienced-player feedback in parallel
    with development. Partial Android evidence does not complete this phase.
-18. **Step 07A (implemented, awaiting review).** Add the
+18. **Step 07A (approved).** Add the
    [seeded opponent](14-Sha-Computer-Opponent.md) and bounded test simulations.
    Difficulty levels and player-facing integration require separate approval.
-19. **Resolve remaining Sha requirements.** Seek expert/product-owner
+19. **Step 07B (implemented, awaiting review).** Evaluate one strategic turn
+   and benchmark against the baseline. Advanced search is reserved for
+   Step 07C subject to approval. Phase 06 remains pending.
+20. **Resolve remaining Sha requirements.** Seek expert/product-owner
    verification for the listed open rules and any additional edge cases.
    Record decisions before using the unresolved cases as implementation
    requirements. The approved placement, movement, and capture subsets do
    not resolve other rules.
-20. **Continue implementing confirmed Sha gameplay.** Through separately
+21. **Continue implementing confirmed Sha gameplay.** Through separately
    approved steps, extend the UI-, persistence-, and network-independent
    engine and add automated tests for agreed behavior; do not infer answers
    to unresolved rules.
-21. **Continue the Sha mobile experience.** Present the confirmed game in MAUI,
+22. **Continue the Sha mobile experience.** Present the confirmed game in MAUI,
    with Somali and English localization and no hardcoded user-facing strings.
    Reuse the same engine for local single-player play.
-22. **Add backend-authoritative multiplayer.** After a separately approved
+23. **Add backend-authoritative multiplayer.** After a separately approved
    scope, host multiplayer game state and rule enforcement on the backend
    using the same game engine. Do not trust client-reported game outcomes.
-23. **Plan later catalogue games.** Define and approve separate requirements
+24. **Plan later catalogue games.** Define and approve separate requirements
    and scopes for 4Deks and Domino before adding game modules or implementing
    their rules.
 

@@ -143,9 +143,14 @@ and diagnostics. The engine returns identifiers and game data, not localized
 text. Somali (`so`) and English (`en`) remain product localization
 requirements.
 
-## Step 07A computer-controlled turns
+## Computer-controlled turns
 
-Create a [seeded selector](14-Sha-Computer-Opponent.md) per session. Supply
+Choose a [selector](14-Sha-Computer-Opponent.md) for the assigned seat.
+Use `new BasicShaComputerOpponent(seed)` for a seeded session or
+`new StrategicShaComputerOpponent()` for deterministic tactical evaluation.
+Pass an optional immutable `ShaHeuristicWeights` to adjust preferences.
+Hypothetical captures are discarded. After submitting a movement, query
+the accepted snapshot again if the engine requires a pending capture. Supply
 the configured computer seat even when the current turn belongs to a human.
 The following example assumes an existing engine, selector and snapshot.
 
