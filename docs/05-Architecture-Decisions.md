@@ -125,3 +125,12 @@ recreating active or completed game state. See
 [Sha Mobile Board Preview](10-Sha-Mobile-Board.md) and the
 [offline prototype verification guide](12-Sha-Offline-Prototype-Verification.md)
 for behavior and manual checks.
+
+## DEC-010 - Separate Sha action selection from execution
+
+Step 07A keeps a seeded selector beside the engine so future hosts can
+reuse the same action types and legal queries. The engine alone validates
+and executes proposals. A failed selection leaves the snapshot with the
+caller. A session can inspect engine diagnostics without interpreting an
+empty list as permission to pass. Simulation limits belong to tests only.
+See [Sha Computer Opponent](14-Sha-Computer-Opponent.md).

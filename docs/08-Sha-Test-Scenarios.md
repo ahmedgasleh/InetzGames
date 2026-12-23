@@ -242,7 +242,14 @@ milestones, not a count of the topology and data-model subset alone.
 
 ## Computer-player strategy status
 
-The recurring-formation example is an illustration of possible strategy, not
-a defined AI policy. No AI tests are specified or implemented. A future
-computer-player milestone may propose and separately approve strategy tests;
-it must not treat a detected double formation as a guaranteed win.
+Step 07A adds ShaComputerOpponentTests. Check each selected action against
+the phase-specific legal list, reject off-turn requests, compare snapshots
+before and after selection and require successful engine execution. Exercise
+both capture phases, including a synthetic pending capture without targets.
+Check that off-turn requests preserve the seeded sequence.
+
+Replay seeds 17 and 59 through completion and seed 31 through the unresolved
+block. Require no proposal at each stop. Truncate a second seed 17 run at
+30 actions and verify another legal action remains available. See the
+[simulation table](14-Sha-Computer-Opponent.md#simulation-results).
+Recurring formations carry no strategic score or guaranteed win.

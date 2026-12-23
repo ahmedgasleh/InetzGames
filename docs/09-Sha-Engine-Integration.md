@@ -143,6 +143,34 @@ and diagnostics. The engine returns identifiers and game data, not localized
 text. Somali (`so`) and English (`en`) remain product localization
 requirements.
 
+## Step 07A computer-controlled turns
+
+Create a [seeded selector](14-Sha-Computer-Opponent.md) per session. Supply
+the configured computer seat even when the current turn belongs to a human.
+The following example assumes an existing engine, selector and snapshot.
+
+```csharp
+if (selector.TrySelectAction(state, computerPlayer, out var action))
+{
+    var result = action switch
+    {
+        ShaPlacementAction place => engine.PlacePiece(state, place),
+        ShaMovementAction move => engine.MovePiece(state, move),
+        ShaCaptureAction capture => engine.CapturePiece(state, capture),
+        _ => throw new InvalidOperationException()
+    };
+
+    if (result.IsSuccess)
+        state = result.State;
+}
+```
+
+On rejection retain the snapshot and inspect result.Error. After success
+read the returned phase and player again. A pending capture requires a new
+selection for that player. On false, inspect the turn, outcome and
+ShaGameOutcomeEvaluator.GetDiagnostic(state) before requesting further input.
+Leave unresolved positions unchanged.
+
 ## Public engine API reference
 
 | Capability | API |
@@ -169,7 +197,7 @@ missing engine capability requiring an API redesign.
 ## Step 04B mobile gameplay integration
 
 The gameplay page is a separately registered Shell route and is reachable
-from the preserved home counter page. Both local human players share the
+from Home. Both local human players share the
 device. A player must select Player One or Player Two as the starter before
 starting; there is no implicit first-game selection.
 

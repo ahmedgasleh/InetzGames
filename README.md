@@ -25,14 +25,16 @@ Somali-speaking communities.
 - **Domino** - two-player game; planned.
 
 The catalogue describes product scope; the Sha implementation status is
-summarized below. The mobile app retains its starter counter page and includes
-both a read-only board preview and a local two-player Sha gameplay prototype.
+summarized below. Home opens local two-player Sha via Play Sha. Debug builds
+also offer a separate read-only board preview.
 Its Settings page lets users choose Somali or English; the selection is
 persisted locally and can be changed without restarting an active Sha game.
 Completed local games retain their final board and offer a rematch started by
 the confirmed previous winner. See the [offline prototype verification
 guide](docs/12-Sha-Offline-Prototype-Verification.md) for repeatable manual
-checks; these checks have not been run on a device.
+checks and partial Android evidence. Phase 06 experienced-player evaluation
+remains pending. Step 07A adds a seeded computer opponent to the Sha library
+for automated play. Mobile gameplay remains local and human-controlled.
 
 ## Solution structure
 
@@ -93,3 +95,5 @@ Repository-wide development constraints are in [AGENTS.md](AGENTS.md).
 - [Sha Mobile Board Preview](docs/10-Sha-Mobile-Board.md)
 - [Somali Translation Review](docs/11-Somali-Translation-Review.md)
 - [Sha Offline Prototype Verification](docs/12-Sha-Offline-Prototype-Verification.md)
+- [Sha Experienced-Player Testing](docs/13-Sha-Experienced-Player-Testing.md)
+- [Sha Computer Opponent](docs/14-Sha-Computer-Opponent.md)

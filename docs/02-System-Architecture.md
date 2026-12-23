@@ -6,7 +6,7 @@
 
 | Project | Current role/status |
 | --- | --- |
-| `src/INetz.Games.Mobile` | .NET MAUI single-project app; retains the counter page, read-only Sha board preview, and local two-player gameplay prototype using the Sha engine. Targets Android, iOS, Mac Catalyst, and Windows (conditional on OS). |
+| `src/INetz.Games.Mobile` | .NET MAUI single-project app with a Debug board preview and local two-player Sha gameplay. Targets Android, iOS, Mac Catalyst, and Windows (conditional on OS). |
 | `src/INetz.Games.Api` | ASP.NET Core Web API; currently a template Weather Forecast endpoint and OpenAPI setup. |
 | `src/INetz.Games.Application` | Empty scaffold. |
 | `src/INetz.Games.Contracts` | Empty scaffold. |
@@ -26,6 +26,12 @@ project names indicate intended boundaries, not completed layering or
 integration.
 
 ## Intended boundaries
+
+The [computer opponent](14-Sha-Computer-Opponent.md) lives inside
+`INetz.Games.Sha`. It reads legal options from the engine and proposes
+one action. The caller owns the snapshot and submits proposals to the engine.
+Only tests currently coordinate automated games. Selection has no dependency
+on the UI, backend, storage, connectivity, accounts or payment services.
 
 The intended modular design keeps game rules and state transitions in game
 engines that are independent of MAUI, persistence, and networking. The Sha
