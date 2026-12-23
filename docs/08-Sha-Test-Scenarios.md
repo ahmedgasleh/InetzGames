@@ -273,3 +273,13 @@ completion, both diagnostics and a playable alternative to an unknown block.
 ShaOpponentBenchmarkTests runs [100 balanced games](14-Sha-Computer-Opponent.md#step-07b-benchmark)
 and requires every proposal to execute successfully. Timing and win rates
 are observations, never pass thresholds.
+
+### Step 07C-1 discovery tests
+
+JareScenarioTests checks the owner's alternating placements, WrongPlayer
+rejection, unchanged blocked snapshot, conditional opening, earned captures,
+recurrence and interruption. A synthetic four-vacancy board isolates a
+two-move opening. Graph traversal checks the connectivity premise for
+excluding simultaneous immobility. JareBenchmarkTests compares five schedules,
+checks immutable input and engine acceptance, and pins the prior totals.
+See [replay instructions and case fields](15-Sha-Blocked-Game-Analysis.md).

@@ -153,6 +153,13 @@ patterns. Placement had the largest individual sample. Timings depend on
 hardware and process warm-up. Basic capture samples are sparse. Measure on
 target mobile devices before choosing a UI scheduling policy.
 
+## Step 07C-1 policy experiments
+
+The [blocked-game study](15-Sha-Blocked-Game-Analysis.md) retains the
+Step 07B schedule and weights. Separate test policies replace only placement
+or only initial capture selection. Neither is available to production
+callers. Their results are hypotheses for pending Phase 06 evaluation.
+
 ## Future options requiring separate approval
 
 - Beginner could reuse seeded selection as a baseline.

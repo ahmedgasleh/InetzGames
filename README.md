@@ -99,3 +99,5 @@ Repository-wide development constraints are in [AGENTS.md](AGENTS.md).
 - [Sha Offline Prototype Verification](docs/12-Sha-Offline-Prototype-Verification.md)
 - [Sha Experienced-Player Testing](docs/13-Sha-Experienced-Player-Testing.md)
 - [Sha Computer Opponent](docs/14-Sha-Computer-Opponent.md)
+- [Jare Oodan and the five test-only comparisons](docs/15-Sha-Blocked-Game-Analysis.md)
+- [Traditional Sha poetry and cultural features proposal](docs/16-Sha-Traditional-Poetry-and-Cultural-Features.md)

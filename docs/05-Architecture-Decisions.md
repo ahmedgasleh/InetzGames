@@ -144,3 +144,12 @@ reply check. There is no recursive search. Prefer continued play over an
 unresolved diagnostic when possible. This policy avoids rewarding a block
 as a tactical success and leaves the traditional ruling open. Equal scores
 retain engine order to make simulations reproducible.
+
+## DEC-012 - Isolate Jare Oodan discovery from gameplay
+
+Preserve the Step 07B benchmark, weights and engine authority. Use the
+test assembly to vary one policy phase at a time and to examine alternative
+seats after recording a diagnostic. Keep the original snapshot unchanged.
+An opening in a hypothetical branch cannot settle consent, concession or
+an actual result. The [analysis](15-Sha-Blocked-Game-Analysis.md) records
+proposals for review. Cultural responses cannot signal rule decisions.

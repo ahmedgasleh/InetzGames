@@ -176,6 +176,14 @@ selection for that player. On false, inspect the turn, outcome and
 ShaGameOutcomeEvaluator.GetDiagnostic(state) before requesting further input.
 Leave unresolved positions unchanged.
 
+## Investigating a blocked turn
+
+Keep the original snapshot, current player and diagnostic. The test-only
+JareAnalysis.View reconstructs an immutable normal movement snapshot with
+the other seat for [counterfactual analysis](15-Sha-Blocked-Game-Analysis.md).
+An opening observed there has no authority in a live session. Production
+callers still submit only current-player actions and preserve the diagnostic.
+
 ## Public engine API reference
 
 | Capability | API |

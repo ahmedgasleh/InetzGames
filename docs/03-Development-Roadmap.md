@@ -115,9 +115,13 @@ and request confirmation before encoding them.
 18. **Step 07A (approved).** Add the
    [seeded opponent](14-Sha-Computer-Opponent.md) and bounded test simulations.
    Difficulty levels and player-facing integration require separate approval.
-19. **Step 07B (implemented, awaiting review).** Evaluate one strategic turn
-   and benchmark against the baseline. Advanced search is reserved for
-   Step 07C subject to approval. Phase 06 remains pending.
+19. **Step 07B (approved).** Evaluate one strategic turn and benchmark
+   against the baseline.
+   **Step 07C-1 (analysis awaiting review).** Reproduce the benchmark,
+   investigate [Jare Oodan](15-Sha-Blocked-Game-Analysis.md) and document
+   [cultural features](16-Sha-Traditional-Poetry-and-Cultural-Features.md).
+   Phase 06 remains pending. Rule changes, advanced search, collection of
+   owner-sourced poetry and presentation work remain separate.
 20. **Resolve remaining Sha requirements.** Seek expert/product-owner
    verification for the listed open rules and any additional edge cases.
    Record decisions before using the unresolved cases as implementation

@@ -39,6 +39,12 @@ engine transitions for hypothetical snapshots and passes them to an internal
 ShaPositionEvaluator. ShaHeuristicWeights configures preferences. Neither
 the evaluator nor the weights participate in engine validation or outcomes.
 
+Step 07C-1 keeps [opening probes and experimental policies](15-Sha-Blocked-Game-Analysis.md)
+in the Sha test assembly. Only a diagnostic copy changes the seat for
+counterfactual queries. No application references the test project.
+Future [poetry presentation](16-Sha-Traditional-Poetry-and-Cultural-Features.md)
+could observe established events without submitting engine actions.
+
 The intended modular design keeps game rules and state transitions in game
 engines that are independent of MAUI, persistence, and networking. The Sha
 project implements approved placement and normal movement transitions,

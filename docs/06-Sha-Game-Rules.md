@@ -127,15 +127,23 @@ The following is a supplied strategic example, not a guaranteed win condition:
   piece.
 
 A detected recurring or "double formation" pattern does not guarantee
-victory. Computer-player planning based on this pattern is only a possible
-future strategy, not an approved AI requirement or implemented behavior.
+victory. The [Step 07B opponent](14-Sha-Computer-Opponent.md) considers
+recurrence and possible disruption as strategic preferences. Only the
+engine determines the outcome.
 
-**Possible computer-player strategy (proposal only):** a future AI could
-recognize moves that create or restore formations, while also considering
-whether the opponent can disrupt the pattern on their normal turn. This is an
-unapproved strategic idea, not a rule or a complete AI design.
+## Owner observations pending traditional review
+
+The owner calls temporary blockage **Jare Oodan**. A player may ask for
+an opening. The opponent may agree and could form three and capture while
+giving a move. Players sometimes agree to concede after placement. Early
+competition for corners and avoiding one-sided placement are strategies.
+None changes the confirmed three-piece loss, creates a compulsory pass or
+adds a concession outcome. See [Jare Oodan analysis](15-Sha-Blocked-Game-Analysis.md).
 
 ## Unresolved rules
+
+Confirm who must agree, whether an opening is compulsory or repeatable,
+how a capture affects the obligation and how refusal or concession is handled.
 
 The following must be resolved rather than inferred:
 

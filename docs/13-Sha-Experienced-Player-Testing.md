@@ -94,6 +94,24 @@ Record examples and differing answers. All decisions await product-owner approva
 8. Haddii qof is dhiibo ama ciyaarta ka tago, yaa guulaysta? Yaa bilaaba tan xigta?
 9. Xeerar kale ama xaalado gaar ah ma jiraan? Tusaale ma ku muujin kartaa looxa?
 
+## Jare Oodan iyo suugaanta / Follow-up interviews
+
+Show the [owner's position](15-Sha-Blocked-Game-Analysis.md#owner-replay)
+before suggesting a resolution. Record local variations and exceptions.
+
+- Marka ciyaartu bilaabato, geesahee ayaad ku tartantaan? Maxaa dhaca
+  haddii xabbadahaagu dhinac keliya isugu yimaadaan?
+- Marka jare oodan dhaco, yaa codsada in loo furo? Qofka kale ma diidi
+  karaa? Haddii hal dhaqaaq ku filnaan waayo, sidee loo sii wadaa?
+- Haddii qofka furayaa saddex safo, xabbad ma qaadan karaa? Yaa ku xiga?
+  Haddii saddex xabbo oo keliya kuu hareen, xeerku ma is beddelaa?
+- Marka la dhammeeyo dhigista, sidee la isugu raacaa in qof is dhiibo?
+- Goorma ayaa gabay la isu mariyaa? Sidee looga jawaabaa? Deegaannadu
+  ma ku kala duwan yihiin? Ha duubin cod adigoon oggolaansho helin.
+
+Refer authentic examples to the owner for [separate review](16-Sha-Traditional-Poetry-and-Cultural-Features.md).
+Phase 06 remains pending.
+
 ## Warbixinta tijaabada / Feedback
 
 Hal arrin ku qor foomkiiba. Magac iyo xog xiriir looma baahna. Sawirka
