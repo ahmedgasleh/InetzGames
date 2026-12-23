@@ -2,11 +2,19 @@
 
 ## Status
 
-This guide is the repeatable manual checklist prepared for Step 05B. The
-Windows and Android application scenarios below have not been run; none is
-marked as passed. Record the device, OS, build, date, and observed result for
-each run. Automated builds and engine tests are reported separately and do
-not establish that the UI behaves correctly.
+Step 05C carries forward the Step 05B checklist. Use a separate environment
+record per run. Automated tests do not establish UI behavior. For player
+sessions use the [experienced-player guide](13-Sha-Experienced-Player-Testing.md).
+
+### Android evidence supplied by the product owner
+
+The owner reported a screenshot showing successful launch and correct mobile
+board rendering. Ten ivory pieces remained. All three remaining red pieces
+(D1, G1 and A7) were blocked. The game automatically declared PlayerOne the
+winner and correctly gave the reason that the opponent had three pieces and
+no legal move. Play Again was visible. Its execution and the preceding moves
+were not observed. Device model, OS version, build and capture date were
+not supplied. Repeat these checks on the evaluation build.
 
 The application has previously required selecting `INetz.Games.Mobile` as
 the MAUI startup project before launch. If the IDE reports no startup project,
@@ -17,7 +25,7 @@ recreate the solution or projects.
 
 | Field | Record |
 | --- | --- |
-| Tester and date | Not run |
+| Session code and date | Not run |
 | Commit or working-tree revision | Not run |
 | IDE and version | Not run |
 | Target device/emulator and OS | Not run |
@@ -107,19 +115,26 @@ read-only, no winner or draw is shown, no turn is skipped, and no rematch is
 offered. Use the confirmed New Game flow to abandon this state and choose an
 explicit starter.
 
+## Offline operation
+
+On each target with connectivity already unavailable, cold-launch the installed
+app, open Sha, complete a local game, start a rematch and change language.
+Record any network prompts, stalls or unavailable controls and the last action.
+
 ## Results
 
-| Scenario | Automated or manual | Result |
+| Manual scenario | Windows | Android |
 | --- | --- | --- |
-| Windows launch and board interaction | Manual | Not run |
-| Android launch and board interaction | Manual | Not run |
-| Placement and initial-capture ordering | Manual | Not run |
-| Movement, recurring formation, and capture | Manual | Not run |
-| Completed outcome and PlayerOne winner rematch | Manual | Not run |
-| PlayerTwo winner rematch | Manual | Not run |
-| Active-game restart cancellation and confirmation | Manual | Not run |
-| Unresolved Seed 31 handling | Manual | Not run |
-| Language switching, state preservation, and preference restoration | Manual | Not run |
-
-Automated validation results for Step 05A are recorded in the completion
-report and are not represented as manual runtime results.
+| Launch and board rendering | Not run | Observed by owner |
+| Home navigation, resizing or rotation and touch interaction | Not run | Not run |
+| Placement and initial captures | Not run | Not run |
+| Movement, recurring formation and capture | Not run | Not run |
+| Blocked three, PlayerOne win, reason and Play Again visibility | Not run | Observed by owner |
+| Other outcomes and final board input lock | Not run | Not run |
+| Winner starts rematch after PlayerOne win | Not run | Not run |
+| Winner starts rematch after PlayerTwo win | Not run | Not run |
+| Restart cancellation and confirmation | Not run | Not run |
+| Unresolved Seed 31 presentation and restart | Not run | Not run |
+| Active and completed game language switching | Not run | Not run |
+| Language preference after relaunch | Not run | Not run |
+| Offline operation | Not run | Not run |

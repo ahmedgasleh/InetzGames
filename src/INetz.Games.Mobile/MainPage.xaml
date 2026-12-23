@@ -5,14 +5,8 @@
 
     <ScrollView>
         <VerticalStackLayout
-            Padding="30,0"
+            Padding="30"
             Spacing="25">
-            <Image
-                x:Name="HomeImage"
-                Source="dotnet_bot.png"
-                HeightRequest="185"
-                Aspect="AspectFit" />
-
             <Label
                 x:Name="WelcomeTitle"
                 Style="{StaticResource Headline}"
@@ -24,16 +18,6 @@
                 SemanticProperties.HeadingLevel="Level2" />
 
             <Button
-                x:Name="CounterBtn"
-                Clicked="OnCounterClicked"
-                HorizontalOptions="Fill" />
-
-            <Button
-                x:Name="ShaBoardPreviewBtn"
-                Clicked="OnShaBoardPreviewClicked"
-                HorizontalOptions="Fill" />
-
-            <Button
                 x:Name="ShaGameBtn"
                 Clicked="OnShaGameClicked"
                 HorizontalOptions="Fill" />
@@ -41,6 +25,11 @@
             <Button
                 x:Name="SettingsBtn"
                 Clicked="OnSettingsClicked"
+                HorizontalOptions="Fill" />
+            <Button
+                x:Name="ShaBoardPreviewBtn"
+                IsVisible="False"
+                Clicked="OnShaBoardPreviewClicked"
                 HorizontalOptions="Fill" />
         </VerticalStackLayout>
     </ScrollView>

@@ -1,5 +1,4 @@
-﻿using System.Globalization;
-using INetz.Games.Mobile.Features.Settings.Views;
+﻿using INetz.Games.Mobile.Features.Settings.Views;
 using INetz.Games.Mobile.Games.Sha.Views;
 using INetz.Games.Mobile.Services.Localization;
 
@@ -8,7 +7,6 @@ namespace INetz.Games.Mobile;
 public partial class MainPage : ContentPage
 {
 	private readonly ILocalizationService _localizationService;
-	private int _count;
 
 	public MainPage(ILocalizationService localizationService)
 	{
@@ -31,13 +29,6 @@ public partial class MainPage : ContentPage
 		base.OnDisappearing();
 	}
 
-	private void OnCounterClicked(object? sender, EventArgs e)
-	{
-		_count++;
-		UpdateCounterText();
-		SemanticScreenReader.Announce(CounterBtn.Text);
-	}
-
 	private void OnLanguageChanged(object? sender, EventArgs e)
 	{
 		UpdateLocalizedText();
@@ -46,35 +37,14 @@ public partial class MainPage : ContentPage
 	private void UpdateLocalizedText()
 	{
 		Title = _localizationService.GetString("HomeTitle");
-		SemanticProperties.SetDescription(
-			HomeImage,
-			_localizationService.GetString("HomeImageDescription"));
 		WelcomeTitle.Text = _localizationService.GetString("WelcomeTitle");
 		WelcomeDescription.Text = _localizationService.GetString("WelcomeDescription");
-		SemanticProperties.SetHint(
-			CounterBtn,
-			_localizationService.GetString("CounterSemanticHint"));
+#if DEBUG
+		ShaBoardPreviewBtn.IsVisible = true;
 		ShaBoardPreviewBtn.Text = ShaBoardPreviewLabels.Navigation;
+#endif
 		ShaGameBtn.Text = ShaGameLabels.GameNavigation;
 		SettingsBtn.Text = _localizationService.GetString("SettingsNavigation");
-		UpdateCounterText();
-	}
-
-	private void UpdateCounterText()
-	{
-		if (_count == 0)
-		{
-			CounterBtn.Text = _localizationService.GetString("CounterInitial");
-			return;
-		}
-
-		var resourceKey = _count == 1
-			? "CounterClickedSingular"
-			: "CounterClickedPlural";
-		CounterBtn.Text = string.Format(
-			CultureInfo.CurrentCulture,
-			_localizationService.GetString(resourceKey),
-			_count);
 	}
 
 	private async void OnShaBoardPreviewClicked(object? sender, EventArgs e)
