@@ -49,7 +49,7 @@ scenarios are recorded in [Sha Game Rules](06-Sha-Game-Rules.md),
 [Sha Board Definition](07-Sha-Board-Definition.md), and
 [Sha Test Scenarios](08-Sha-Test-Scenarios.md). Placement, movement, capture,
 and the two confirmed losing conditions are implemented only within approved
-milestones. Draws, blocked movement with more than three pieces, and other
+milestones. Draws, repetition and other
 unresolved rules remain undecided. This does not claim independent
 verification of traditional rules.
 
@@ -153,3 +153,12 @@ seats after recording a diagnostic. Keep the original snapshot unchanged.
 An opening in a hypothetical branch cannot settle consent, concession or
 an actual result. The [analysis](15-Sha-Blocked-Game-Analysis.md) records
 proposals for review. Cultural responses cannot signal rule decisions.
+
+## DEC-013 - Implement Option A through explicit engine actions
+
+The owner approved [Step 07C-2](17-Sha-Jare-Oodan-and-Concession.md).
+Keep the decision with the blocked seat until a request or voluntary
+concession. An opening needs no acceptance. Preserve the existing movement
+and capture phases with an immutable turn context. Retain all legal capture
+targets. Successful restoration is a computer preference pending a separate
+decision on mandatory filtering. DEC-012 still applies to unapproved policies.

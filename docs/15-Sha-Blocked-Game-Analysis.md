@@ -1,5 +1,11 @@
 # Sha blocked-game analysis and Jare Oodan
 
+**Historical Step 07C-1 baseline.** The owner's subsequent [Option A](17-Sha-Jare-Oodan-and-Concession.md)
+supersedes the model recommendations below. The newer label Option A
+means mandatory help on request, distinct from this study's Model A.
+Current opening probes and owner regression use production RequestOpening.
+The original benchmark still stops at the first decision for comparison.
+
 Step 07C-1 is a test-only study. Phase 06 experienced-player evaluation is
 pending. [Approved prototype rules](06-Sha-Game-Rules.md) still control all
 scored games. No opening, pass, concession or new loss is enabled.

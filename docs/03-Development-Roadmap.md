@@ -61,8 +61,7 @@ and request confirmation before encoding them.
    (completed).** Verify full placement-to-movement workflows, state
    invariants, legal-action consistency, confirmed terminal conditions, and
    eight reproducible seeded simulations. The simulations reproduced a
-   blocked player with more than three pieces; this remains unresolved and
-   has not been assigned a turn skip or outcome. The engine integration guide
+   blocked player with more than three pieces; this was unresolved until Step 07C-2. The engine integration guide
    and detailed results are in
    [Sha Engine Integration](09-Sha-Engine-Integration.md). The Sha test
    project passes 226 tests and the full solution passes 229.
@@ -117,11 +116,15 @@ and request confirmation before encoding them.
    Difficulty levels and player-facing integration require separate approval.
 19. **Step 07B (approved).** Evaluate one strategic turn and benchmark
    against the baseline.
-   **Step 07C-1 (analysis awaiting review).** Reproduce the benchmark,
+   **Step 07C-1 (approved).** Reproduce the benchmark,
    investigate [Jare Oodan](15-Sha-Blocked-Game-Analysis.md) and document
    [cultural features](16-Sha-Traditional-Poetry-and-Cultural-Features.md).
    Phase 06 remains pending. Rule changes, advanced search, collection of
    owner-sourced poetry and presentation work remain separate.
+   **Step 07C-2 (implemented, awaiting review).** Support the owner's
+   [Option A](17-Sha-Jare-Oodan-and-Concession.md) in the engine and both
+   opponents. Mobile integration and runtime verification remain future
+   work. Phase 06 remains pending.
 20. **Resolve remaining Sha requirements.** Seek expert/product-owner
    verification for the listed open rules and any additional edge cases.
    Record decisions before using the unresolved cases as implementation

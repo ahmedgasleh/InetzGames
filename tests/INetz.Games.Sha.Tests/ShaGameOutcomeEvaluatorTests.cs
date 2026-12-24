@@ -67,7 +67,7 @@ public class ShaGameOutcomeEvaluatorTests
     }
 
     [Fact]
-    public void MoreThanThreeBlockedPiecesRemainUnresolvedAndAreDiagnosed()
+    public void MoreThanThreeBlockedPiecesAwaitDecisionWithoutDiagnostic()
     {
         var state = CreateState(
             ShaPlayerId.PlayerOne,
@@ -84,9 +84,8 @@ public class ShaGameOutcomeEvaluatorTests
 
         Assert.Empty(_engine.GetLegalMovementActions(state));
         Assert.Same(ShaGameOutcome.Ongoing, ShaGameOutcomeEvaluator.Evaluate(state));
-        Assert.Equal(
-            ShaGameDiagnostic.BlockedMovementRuleUnresolved,
-            ShaGameOutcomeEvaluator.GetDiagnostic(state));
+        Assert.Equal(ShaJareOodanStatus.AwaitingDecision, state.JareOodan);
+        Assert.Null(ShaGameOutcomeEvaluator.GetDiagnostic(state));
         Assert.Same(ShaGameOutcome.Ongoing, state.Outcome);
         Assert.Equal(ShaPlayerId.PlayerOne, state.CurrentPlayer);
         Assert.Equal(ShaGamePhase.NormalMovement, state.Phase);

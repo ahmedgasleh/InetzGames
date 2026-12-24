@@ -12,6 +12,53 @@ namespace INetz.Games.Sha.Engine;
 /// </summary>
 public sealed class ShaGameEngine
 {
+    internal static bool IsJareOodan(ShaGameState state) =>
+        state.Phase == ShaGamePhase.NormalMovement &&
+        state.GetPlayer(state.CurrentPlayer).PiecesOnBoard > 3 &&
+        !state.Board.GetOccupiedPositions(state.CurrentPlayer)
+            .Any(source => LegalDestinations(state, source).Any());
+
+    public ShaActionResult RequestOpening(ShaGameState state, ShaRequestOpeningAction action)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        ArgumentNullException.ThrowIfNull(action);
+        if (state.Outcome.IsCompleted)
+        {
+            return ShaActionResult.Rejected(state, ShaActionError.GameCompleted);
+        }
+        if (state.JareOodan != ShaJareOodanStatus.AwaitingDecision)
+        {
+            return ShaActionResult.Rejected(state, ShaActionError.IncorrectGamePhase);
+        }
+        if (action.ActingPlayer != state.CurrentPlayer)
+        {
+            return ShaActionResult.Rejected(state, ShaActionError.WrongPlayer);
+        }
+
+        return ShaActionResult.Success(state.GrantOpening());
+    }
+
+    /// <summary>Only the submitting seat can concede its own game.</summary>
+    public ShaActionResult Concede(ShaGameState state, ShaConcedeAction action)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        ArgumentNullException.ThrowIfNull(action);
+        if (state.Outcome.IsCompleted)
+        {
+            return ShaActionResult.Rejected(state, ShaActionError.GameCompleted);
+        }
+        if (state.Phase == ShaGamePhase.Placement)
+        {
+            return ShaActionResult.Rejected(state, ShaActionError.IncorrectGamePhase);
+        }
+
+        var outcome = ShaGameOutcome.CreateCompleted(action.ActingPlayer.Opponent(),
+            ShaGameOutcomeReason.Concession);
+        return ShaActionResult.Success(new ShaGameState(state.Board, state.PlayerOne, state.PlayerTwo,
+            state.StartingPlayer, action.ActingPlayer, ShaGamePhase.Completed,
+            state.InitialCaptureEntitlements, outcome: outcome));
+    }
+
     /// <summary>
     /// Attempts to place one piece during the placement phase.
     /// </summary>
@@ -94,6 +141,11 @@ public sealed class ShaGameEngine
             action.ActingPlayer);
         var previousFormations = formationsBefore.ToHashSet();
         var hasNewFormation = formationsAfter.Any(formation => !previousFormations.Contains(formation));
+        if (hasNewFormation && state.JareOodan == ShaJareOodanStatus.OpeningMovement)
+        {
+            return ShaActionResult.Success(state.WithOpeningCapture(board));
+        }
+
         var nextPhase = hasNewFormation
             ? ShaGamePhase.PendingCapture
             : ShaGamePhase.NormalMovement;
@@ -225,14 +277,14 @@ public sealed class ShaGameEngine
             return Array.Empty<ShaPosition>();
         }
 
-        var destinations = ShaBoardConnectivity.GetNeighbors(source)
+        return Array.AsReadOnly(LegalDestinations(state, source).ToArray());
+    }
+
+    private static IEnumerable<ShaPosition> LegalDestinations(ShaGameState state, ShaPosition source) =>
+        ShaBoardConnectivity.GetNeighbors(source)
             .Where(destination => ValidateMovement(
                 state,
-                new ShaMovementAction(state.CurrentPlayer, source, destination)) is null)
-            .ToArray();
-
-        return Array.AsReadOnly(destinations);
-    }
+                new ShaMovementAction(state.CurrentPlayer, source, destination)) is null);
 
     /// <summary>
     /// Gets all legal opposing capture positions for the current player in

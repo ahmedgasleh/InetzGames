@@ -12,7 +12,7 @@ Everything below is a proposal for separate review.
 
 | Field | Review question |
 | --- | --- |
-| Event and speaker | Is this appropriate for a confirmed winning move, a request for an opening, an accepted opening, a reply or another documented occasion? Who speaks first? |
+| Event and speaker | Is this appropriate for a confirmed winning move, a request for an opening, a granted opening, a reply or another documented occasion? Who speaks first? |
 | Somali original | What exact words, spelling, rhythm and line breaks did the contributor provide? Preserve the source version alongside any edited transcription. |
 | English translation | Does a Somali-speaking reviewer agree with the meaning, tone and any explanatory note for an idiom? |
 | Regional variation | Where is this version used? Keep alternative wording and uncertain provenance explicit. Avoid assigning one regional usage to all players. |
@@ -38,8 +38,9 @@ Everything below is a proposal for separate review.
 
 A future presentation component could observe already established game events,
 choose a reviewed entry for the event and language, and offer an optional
-reviewed response. A blocked diagnostic alone cannot imply victory, consent
-or concession. A poem or response cannot submit an action, alter a turn,
+reviewed response. A [Jare Oodan decision](17-Sha-Jare-Oodan-and-Concession.md), opening request,
+opening capture or concession could inform future presentation. The request
+requires no acceptance. A suggestion or verse cannot imply surrender. A poem or response cannot submit an action, alter a turn,
 change the game clock or establish any outcome.
 
 Offer separate settings for poetry, translations, regional preferences and

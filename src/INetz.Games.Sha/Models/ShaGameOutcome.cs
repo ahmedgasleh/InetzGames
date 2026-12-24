@@ -41,7 +41,8 @@ public sealed class ShaGameOutcome
         }
 
         if (reason is not ShaGameOutcomeReason.FewerThanThreePieces
-            and not ShaGameOutcomeReason.ThreePiecesAndNoLegalMove)
+            and not ShaGameOutcomeReason.ThreePiecesAndNoLegalMove
+            and not ShaGameOutcomeReason.Concession)
         {
             throw new ArgumentOutOfRangeException(nameof(reason), reason, "Unsupported Sha outcome reason.");
         }

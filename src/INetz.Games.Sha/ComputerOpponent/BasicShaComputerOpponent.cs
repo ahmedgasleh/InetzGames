@@ -24,7 +24,12 @@ public sealed class BasicShaComputerOpponent(int seed) : IShaComputerOpponent
             return false;
         }
 
-        // Empty legal lists also cover both unresolved engine diagnostics.
+        if (state.JareOodan == ShaJareOodanStatus.AwaitingDecision)
+        {
+            action = new ShaRequestOpeningAction(computerPlayer);
+            return true;
+        }
+
         switch (state.Phase)
         {
             case ShaGamePhase.Placement:
@@ -36,12 +41,24 @@ public sealed class BasicShaComputerOpponent(int seed) : IShaComputerOpponent
             case ShaGamePhase.InitialCapture:
             case ShaGamePhase.PendingCapture:
                 var targets = _engine.GetLegalCapturePositions(state);
+                if (state.JareOodan == ShaJareOodanStatus.OpeningCapture)
+                {
+                    targets = PreferRestoringTargets(state, targets);
+                }
                 if (targets.Count > 0)
                     action = new ShaCaptureAction(computerPlayer, Pick(targets));
                 break;
 
             case ShaGamePhase.NormalMovement:
                 var moves = _engine.GetLegalMovementActions(state);
+                if (state.JareOodan == ShaJareOodanStatus.OpeningMovement)
+                {
+                    var useful = moves.Where(m => CanOpen(_engine.MovePiece(state, m).State)).ToArray();
+                    if (useful.Length > 0)
+                    {
+                        moves = useful;
+                    }
+                }
                 if (moves.Count > 0)
                     action = Pick(moves);
                 break;
@@ -49,6 +66,27 @@ public sealed class BasicShaComputerOpponent(int seed) : IShaComputerOpponent
 
         return action is not null;
     }
+
+    private bool CanOpen(ShaGameState afterMove)
+    {
+        if (afterMove.JareOodan != ShaJareOodanStatus.OpeningCapture)
+        {
+            return afterMove.JareOodan == ShaJareOodanStatus.None;
+        }
+
+        return _engine.GetLegalCapturePositions(afterMove).Any(p => Restores(afterMove, p));
+    }
+
+    private IReadOnlyList<Board.ShaPosition> PreferRestoringTargets(
+        ShaGameState state, IReadOnlyList<Board.ShaPosition> targets)
+    {
+        var useful = targets.Where(p => Restores(state, p)).ToArray();
+        return useful.Length > 0 ? useful : targets;
+    }
+
+    private bool Restores(ShaGameState state, Board.ShaPosition target) =>
+        _engine.CapturePiece(state, new ShaCaptureAction(state.CurrentPlayer, target))
+            .State.JareOodan == ShaJareOodanStatus.None;
 
     private T Pick<T>(IReadOnlyList<T> options) => options[_random.Next(options.Count)];
 }

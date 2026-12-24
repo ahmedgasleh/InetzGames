@@ -123,11 +123,8 @@ Do not display enum names as user-facing messages.
   action queries return no actions and further actions are rejected.
 
 `ShaGameOutcomeEvaluator.GetDiagnostic(state)` returns a
-`ShaGameDiagnostic?` for unresolved blocked movement with more than three
-pieces or a pending capture without an opposing target. These conditions do
-not produce an inferred result or turn skip. Present or log the diagnostic
-through an approved product experience; do not convert it to a win, draw, or
-automatic action.
+`ShaGameDiagnostic?` for a pending capture without a target. This remains
+unresolved. Read state.JareOodan separately before querying movement.
 
 ## Player identity and localization
 
@@ -159,6 +156,7 @@ if (selector.TrySelectAction(state, computerPlayer, out var action))
 {
     var result = action switch
     {
+        ShaRequestOpeningAction request => engine.RequestOpening(state, request),
         ShaPlacementAction place => engine.PlacePiece(state, place),
         ShaMovementAction move => engine.MovePiece(state, move),
         ShaCaptureAction capture => engine.CapturePiece(state, capture),
@@ -176,13 +174,15 @@ selection for that player. On false, inspect the turn, outcome and
 ShaGameOutcomeEvaluator.GetDiagnostic(state) before requesting further input.
 Leave unresolved positions unchanged.
 
-## Investigating a blocked turn
+## Responding to a blocked turn
 
-Keep the original snapshot, current player and diagnostic. The test-only
-JareAnalysis.View reconstructs an immutable normal movement snapshot with
-the other seat for [counterfactual analysis](15-Sha-Blocked-Game-Analysis.md).
-An opening observed there has no authority in a live session. Production
-callers still submit only current-player actions and preserve the diagnostic.
+Check state.JareOodan before the ordinary phase prompt. AwaitingDecision
+keeps the blocked seat current. A valid request grants OpeningMovement.
+Apply the returned state directly. OpeningCapture uses normal CapturePiece.
+Do not reconstruct state by swapping seats. A voluntary concession identifies
+only the actor and immediately ends post-placement play. Bind the actor
+to the caller's seat. No suggestion changes state.
+See [Option A](17-Sha-Jare-Oodan-and-Concession.md).
 
 ## Public engine API reference
 
@@ -201,6 +201,9 @@ callers still submit only current-player actions and preserve the diagnostic.
 | Read piece allocation | `GetPlayer(playerId)` and `ShaPlayer` counts |
 | Read initial capture history | `InitialCaptureEntitlements` |
 | Read outcome | `Outcome` and `ShaGameOutcome` |
+| Read opening context | `JareOodan`, `BlockedPlayer`, `OpeningPlayer` |
+| Request a move | `engine.RequestOpening(state, new ShaRequestOpeningAction(seat))` |
+| Concede voluntarily | `engine.Concede(state, new ShaConcedeAction(seat))` |
 | Read unresolved-state diagnostic | `ShaGameOutcomeEvaluator.GetDiagnostic(state)` |
 
 These APIs are sufficient for a future ViewModel to operate confirmed game
@@ -280,10 +283,9 @@ rule.
 Seed 31 shows that a blocked player with more than three pieces can occur
 through legal play. After all 24 placements, both qualifying players made
 their initial captures; PlayerTwo then had no legal movement despite having
-11 pieces. The engine correctly leaves the game ongoing and reports
-`BlockedMovementRuleUnresolved`. This is a traditional-rule question for
-expert/product-owner review; this milestone does not add a turn skip or
-outcome.
+11 pieces. This historical replay previously returned the blocked diagnostic.
+Since Step 07C-2 expect AwaitingDecision, an ongoing game, no diagnostic
+and a valid request from PlayerTwo.
 
 The reproducible action sequence is:
 
@@ -316,7 +318,7 @@ PlayerTwo capture G4
 PlayerOne capture C4
 ```
 
-At the unresolved state, PlayerOne occupies `G1, B2, D2, C3, D3, B4, E4,
+At the decision, PlayerOne occupies `G1, B2, D2, C3, D3, B4, E4,
 F4, C5, A7, G7`; PlayerTwo occupies `A1, D1, F2, E3, A4, D5, E5, B6, D6,
 F6, D7`. `G4` and `C4` are empty. Current player is PlayerTwo.
 

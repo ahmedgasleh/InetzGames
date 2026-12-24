@@ -28,6 +28,7 @@ internal static class JareAnalysis
     {
         var result = action switch
         {
+            ShaRequestOpeningAction request => GameEngine.RequestOpening(state, request),
             ShaPlacementAction p => GameEngine.PlacePiece(state, p),
             ShaCaptureAction c => GameEngine.CapturePiece(state, c),
             ShaMovementAction m => GameEngine.MovePiece(state, m),
@@ -58,7 +59,7 @@ internal static class JareAnalysis
 
     internal static IEnumerable<Opening> Probe(ShaGameState blocked)
     {
-        var helper = View(blocked, blocked.CurrentPlayer.Opponent());
+        var helper = Apply(blocked, new ShaRequestOpeningAction(blocked.CurrentPlayer));
         foreach (var move in GameEngine.GetLegalMovementActions(helper))
         {
             var next = Apply(helper, move);
@@ -114,7 +115,7 @@ internal static class JareAnalysis
         var own = Moves(state, seat);
         var other = Moves(state, seat.Opponent());
         var sources = own.Select(m => m.From).Distinct().Count();
-        return (ShaGameOutcomeEvaluator.GetDiagnostic(state) is null ? 0 : -1000)
+        return (state.JareOodan == ShaJareOodanStatus.None ? 0 : -1000)
             + 5 * own.Count - 2 * other.Count + 10 * sources
             - (sources == 1 ? 30 : 0) - (sources == 0 ? 100 : 0)
             + 25 * (Recurring(state.Board, seat) - Recurring(state.Board, seat.Opponent()));

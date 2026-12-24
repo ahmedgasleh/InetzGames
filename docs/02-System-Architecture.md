@@ -45,6 +45,13 @@ counterfactual queries. No application references the test project.
 Future [poetry presentation](16-Sha-Traditional-Poetry-and-Cultural-Features.md)
 could observe established events without submitting engine actions.
 
+Step 07C-2 moves approved opening management into the engine. Immutable
+ShaGameState carries JareOodan alongside Phase. Engine requests grant the
+opening, while ordinary movement and capture finish it. A concession is a
+separate action. Hosts must bind the actor to their own seat. Presentation,
+social suggestions and future poetry cannot change a result. See the
+[turn contract](17-Sha-Jare-Oodan-and-Concession.md).
+
 The intended modular design keeps game rules and state transitions in game
 engines that are independent of MAUI, persistence, and networking. The Sha
 project implements approved placement and normal movement transitions,

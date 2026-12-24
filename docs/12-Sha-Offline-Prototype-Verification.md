@@ -84,7 +84,7 @@ For each available target:
 4. Invoke New Game again and confirm. Verify the old game is abandoned
    without a winner or loss, the board is not replaced with a fresh game yet,
    and the starter must be explicitly selected before starting.
-5. Repeat confirmation and cancellation from an unresolved diagnostic state.
+5. Repeat confirmation and cancellation while awaiting a Jare Oodan decision.
    Verify there is no winner-based rematch, inferred draw, turn skip, or
    automatic board change.
 
@@ -104,16 +104,20 @@ For each available target:
    native-speaker review rather than silently treating translation as
    approved.
 
-## Reproduce the unresolved Seed 31 state
+## Seed 31 and future Jare Oodan mobile verification
 
 Use the recorded legal action sequence in
 [Sha Engine Integration - Reproduced unresolved blocked state](09-Sha-Engine-Integration.md#reproduced-unresolved-blocked-state).
-After the final initial captures, verify the app presents the
-`BlockedMovementRuleUnresolved` diagnostic with PlayerTwo unable to move
-while holding more than three pieces. Verify the board is unchanged and
-read-only, no winner or draw is shown, no turn is skipped, and no rematch is
-offered. Use the confirmed New Game flow to abandon this state and choose an
-explicit starter.
+After the final initial captures the engine awaits PlayerTwo's decision
+with 11 pieces. The old blocked diagnostic is retired. The existing app
+cannot submit a request or concession and may still show ordinary movement
+instructions. Do not report mobile support as verified.
+
+After a separately approved UI step, verify localized status, Request a Move,
+opening player instructions, capture and repeat requests. Check voluntary
+concession confirmation and cancellation, retained counts, concession reason
+and winner-first Play Again. New Game must still abandon without a result.
+See [engine transitions](17-Sha-Jare-Oodan-and-Concession.md).
 
 ## Offline operation
 
@@ -134,7 +138,8 @@ Record any network prompts, stalls or unavailable controls and the last action.
 | Winner starts rematch after PlayerOne win | Not run | Not run |
 | Winner starts rematch after PlayerTwo win | Not run | Not run |
 | Restart cancellation and confirmation | Not run | Not run |
-| Unresolved Seed 31 presentation and restart | Not run | Not run |
+| Seed 31 status, request, opening and retry | UI pending | UI pending |
+| Concession, reason and winner-first rematch | UI pending | UI pending |
 | Active and completed game language switching | Not run | Not run |
 | Language preference after relaunch | Not run | Not run |
 | Offline operation | Not run | Not run |

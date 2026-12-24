@@ -73,13 +73,19 @@ D6 G1 E3 D2 D5 D3 A1 G4
 
 PlayerTwo removes G4, then PlayerOne removes C4. Both have 11 pieces.
 Ask what PlayerTwo should do now and record the answer before restarting.
-The engine reports BlockedMovementRuleUnresolved. Check for a read-only
-board, no turn skip, winner, draw or rematch. Record the actual screen
-in the [runtime checklist](12-Sha-Offline-Prototype-Verification.md).
+The engine now awaits a Jare Oodan decision. The prototype has no request
+or concession controls yet. Use the board for discussion. Record the actual
+screen in the [runtime checklist](12-Sha-Offline-Prototype-Verification.md).
+After hearing each account, compare with [digital Option A](17-Sha-Jare-Oodan-and-Concession.md).
+
+Xeerka barnaamijka la ansixiyey wuxuu oggol yahay in qofka xanniban uu
+codsado in loo furo ama uu is dhiibo. Codsiga lama diidi karo. Haddii uu
+weli xanniban yahay oo uu haysto in ka badan saddex xabbo, mar kale ayuu
+codsan karaa. Sidee ayay tani ula mid tahay ama uga duwan tahay ciyaartiinna?
 
 ## Su'aalaha xeerarka dhaqanka / Open questions
 
-Record examples and differing answers. All decisions await product-owner approval.
+Record examples and differing answers. Record traditional variations separately from approved digital behavior.
 
 1. Haddii qof haysta in ka badan saddex xabbo uu dhaqaaqi waayo, maxaa la sameeyaa?
 2. Goorma ayay ciyaartu barbaro ku dhammaataa? Yaa go'aamiya?

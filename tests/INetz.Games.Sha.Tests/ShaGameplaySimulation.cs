@@ -11,7 +11,7 @@ internal enum ShaSimulationStopReason
 {
     InsufficientPieces,
     ThreePieceBlockade,
-    UnresolvedBlockedMovement,
+    JareOodanDecision,
     UnresolvedCaptureTargets,
     ActionLimitReached,
     UnexpectedExecutionFailure,
@@ -85,9 +85,9 @@ internal static class ShaGameplaySimulation
             }
 
             var diagnostic = ShaGameOutcomeEvaluator.GetDiagnostic(state);
-            if (diagnostic == ShaGameDiagnostic.BlockedMovementRuleUnresolved)
+            if (state.JareOodan == ShaJareOodanStatus.AwaitingDecision)
             {
-                return nameof(ShaSimulationStopReason.UnresolvedBlockedMovement);
+                return nameof(ShaSimulationStopReason.JareOodanDecision);
             }
 
             if (diagnostic == ShaGameDiagnostic.PendingCaptureTargetsUnavailable)
@@ -264,10 +264,8 @@ internal static class ShaGameplaySimulation
                     Finish(ShaSimulationStopReason.InsufficientPieces, state.Outcome.Reason),
                 nameof(ShaSimulationStopReason.ThreePieceBlockade) =>
                     Finish(ShaSimulationStopReason.ThreePieceBlockade, state.Outcome.Reason),
-                nameof(ShaSimulationStopReason.UnresolvedBlockedMovement) =>
-                    Finish(
-                        ShaSimulationStopReason.UnresolvedBlockedMovement,
-                        diagnostic: ShaGameDiagnostic.BlockedMovementRuleUnresolved),
+                nameof(ShaSimulationStopReason.JareOodanDecision) =>
+                    Finish(ShaSimulationStopReason.JareOodanDecision),
                 nameof(ShaSimulationStopReason.UnresolvedCaptureTargets) =>
                     Finish(
                         ShaSimulationStopReason.UnresolvedCaptureTargets,

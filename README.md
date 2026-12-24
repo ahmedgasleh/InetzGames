@@ -53,12 +53,11 @@ Mobile gameplay remains local and human-controlled. In the Step 07B benchmark
 The Sha project contains immutable board topology and game-state models,
 placement, movement, formation detection, initial and normal capture
 execution, turn transitions, confirmed losing-condition evaluation, and
-diagnostics for unresolved blocked/no-target states. It does not resolve
-unconfirmed rules such as draws or blocked movement with more than three
-pieces. The mobile project references the Sha library to render its board
-topology and immutable occupancy, and its gameplay page submits local player
-actions to the same engine. It does not resolve open rules such as draws or
-blocked movement with more than three pieces. There is no online multiplayer,
+[Jare Oodan and voluntary concession](docs/17-Sha-Jare-Oodan-and-Concession.md).
+After a request the opponent gives one opening turn, including any earned
+capture. The engine and computer opponents support this flow. The MAUI
+prototype still needs request, concession and opening controls. Phase 06
+and mobile verification remain pending. There is no online multiplayer,
 authentication, wallet, payment flow, or game-state persistence layer. The Sha
 test project also references the Sha library. The mobile app stores only the
 language preference locally; it does not persist Sha game state. See

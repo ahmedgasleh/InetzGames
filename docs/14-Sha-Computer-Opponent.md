@@ -18,10 +18,15 @@ proposal. Only the [engine](09-Sha-Engine-Integration.md) can apply it.
 | NormalMovement | GetLegalMovementActions | One listed ShaMovementAction |
 | PendingCapture | GetLegalCapturePositions | ShaCaptureAction before any further move |
 
-A wrong seat, completed game or empty list returns false with a null action
-and consumes no random choice. The two current unresolved diagnostics have
-empty legal lists. Preserve the current player and inspect the engine outcome
-and diagnostic. Never infer a pass, draw or winner from selection failure.
+Step 07C-2 adds one decision before the phase queries. Both selectors
+propose ShaRequestOpeningAction for the blocked seat at AwaitingDecision.
+Neither volunteers concession. Basic prefers restoring opening moves and
+targets using seeded choice. Strategic retains its existing preference for
+playable outcomes and evaluates capture continuations. All engine-legal
+choices remain available if none restore play. A wrong seat, completed game
+or targetless pending capture returns false with no proposal. See the
+[post-approval benchmarks](17-Sha-Jare-Oodan-and-Concession.md).
+
 Repetition, long games without captures and other unconfirmed traditional
 exceptions remain open for product-owner review.
 
@@ -36,6 +41,8 @@ and avoid sharing the stream across concurrent games. Runtime or ordering
 changes can alter seeded results, so retain action logs for durable replays.
 
 ## Simulation results
+
+Historical runs below stop at the first block. Seed 31 now permits a request.
 
 Step 07A Debug tests on .NET 10 start from an empty board and count each
 placement, move and capture separately.
@@ -94,14 +101,14 @@ piece belongs to a completed formation. No pattern guarantees victory.
 ### Uncertainty
 
 Engine-confirmed wins and losses use the highest and lowest long values.
-An engine diagnostic gets a separate ordering value (long.MinValue / 2)
-below playable alternatives and above a confirmed loss. It carries no
-positional or capture bonus. If all options lead to diagnostics, engine
-order breaks the tie. At a diagnostic there is no action. This preference
-does not settle the blocked-player or missing-target rules. Repeated
-positions and long capture-free runs have no special score or outcome.
+The existing low, nonterminal ordering value applies to a new opening
+decision and to a missing capture target. The former permits a request,
+the latter has no supported action. Neither scores as a defeat or draw.
+Repetition and long capture-free runs have no special score or outcome.
 
 ## Step 07B benchmark
+
+Historical first-block comparison. Current full games continue through requests.
 
 Run from the repository root with .NET 10. Detailed xUnit output includes
 the seed, starter, strategic seat and action count for each unfinished game.

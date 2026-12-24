@@ -59,8 +59,10 @@ public sealed class ShaComputerOpponentTests(ITestOutputHelper output)
         Assert.Equal(ShaPlayerId.PlayerTwo, state.CurrentPlayer);
         Assert.Equal(11, state.PlayerTwo.PiecesOnBoard);
         Assert.False(state.Outcome.IsCompleted);
-        Assert.Equal(ShaGameDiagnostic.BlockedMovementRuleUnresolved,
-            ShaGameOutcomeEvaluator.GetDiagnostic(state));
+        Assert.Equal(ShaJareOodanStatus.AwaitingDecision, state.JareOodan);
+        Assert.Null(ShaGameOutcomeEvaluator.GetDiagnostic(state));
+        Assert.True(new BasicShaComputerOpponent(31).TrySelectAction(state, state.CurrentPlayer, out var action));
+        Assert.IsType<ShaRequestOpeningAction>(action);
     }
 
     [Fact]
@@ -80,6 +82,7 @@ public sealed class ShaComputerOpponentTests(ITestOutputHelper output)
         var count = 0;
         var phases = new HashSet<ShaGamePhase>();
         while (count < limit && !state.Outcome.IsCompleted &&
+               state.JareOodan != ShaJareOodanStatus.AwaitingDecision &&
                ShaGameOutcomeEvaluator.GetDiagnostic(state) is null)
         {
             var before = ShaStateInvariantAssertions.Snapshot(state);

@@ -30,6 +30,12 @@ public sealed class StrategicShaComputerOpponent : IShaComputerOpponent
             return false;
         }
 
+        if (state.JareOodan == ShaJareOodanStatus.AwaitingDecision)
+        {
+            action = new ShaRequestOpeningAction(computerPlayer);
+            return true;
+        }
+
         ShaGameAction? best = null;
         var highest = long.MinValue;
         void Consider(ShaGameAction candidate, ShaActionResult result)

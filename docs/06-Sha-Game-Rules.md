@@ -106,10 +106,8 @@ reduces a player below three pieces ends the game immediately after that
 capture. A capture from four to three does not itself end the game: the
 three-piece player's legal movement is checked at their turn boundary.
 
-The specification still does not determine the result for a blocked player
-with more than three pieces. The engine leaves the game ongoing and the turn
-with that player, exposing a diagnostic rather than skipping a turn or
-declaring an outcome. Likewise, a pending capture with no opposing target
+A blocked player with more than three pieces enters Jare Oodan under the
+approved digital rules below. A pending capture with no opposing target
 remains unresolved and is diagnosed; no target or turn transition is
 invented. Under ordinary legal progression, the latter state is unreachable:
 initial captures start with all 12 pieces per player, and normal captures
@@ -131,23 +129,22 @@ victory. The [Step 07B opponent](14-Sha-Computer-Opponent.md) considers
 recurrence and possible disruption as strategic preferences. Only the
 engine determines the outcome.
 
-## Owner observations pending traditional review
+## Step 07C-2 digital rules
 
-The owner calls temporary blockage **Jare Oodan**. A player may ask for
-an opening. The opponent may agree and could form three and capture while
-giving a move. Players sometimes agree to concede after placement. Early
-competition for corners and avoiding one-sided placement are strategies.
-None changes the confirmed three-piece loss, creates a compulsory pass or
-adds a concession outcome. See [Jare Oodan analysis](15-Sha-Blocked-Game-Analysis.md).
+The product owner approved [Option A, J01–J10](17-Sha-Jare-Oodan-and-Concession.md).
+At a normal movement boundary a blocked player with more than three pieces
+may request a move or concede. A request requires one opponent movement and
+any earned capture. Return control to the blocked seat and check automatic
+losses first. If still blocked above three, allow a new request. Suggestions
+never compel surrender. Concession after placement awards the opponent a win
+without removing pieces. The winner starts the rematch.
+
+These digital decisions await independent traditional review. Corner
+competition and balanced placement are strategies. A mandatory requirement
+to restore mobility where possible remains unapproved.
 
 ## Unresolved rules
 
-Confirm who must agree, whether an opening is compulsory or repeatable,
-how a capture affects the obligation and how refusal or concession is handled.
-
-The following must be resolved rather than inferred:
-
-- What happens when a player with more than three pieces has no legal move?
 - Under what conditions does the traditional game declare a draw?
 - How are repeated positions handled?
 - How is prolonged gameplay without captures handled?

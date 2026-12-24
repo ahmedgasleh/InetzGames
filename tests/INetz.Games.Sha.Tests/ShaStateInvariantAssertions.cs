@@ -203,7 +203,7 @@ internal static class ShaStateInvariantAssertions
                 + $"{entitlement.FormedFirstDuringPlacement}:{entitlement.WasGranted}:"
                 + $"{entitlement.GrantedByFallback}:{entitlement.WasUsed}"));
 
-        return $"{state.StartingPlayer}|{state.CurrentPlayer}|{state.Phase}|"
+        return $"{state.StartingPlayer}|{state.CurrentPlayer}|{state.Phase}|{state.JareOodan}|"
             + $"{state.PendingCapturePlayer}|{state.Outcome.Winner}|{state.Outcome.Loser}|"
             + $"{state.Outcome.Reason}|{state.PlacementProgress}|{players}|"
             + $"{entitlements}|{occupancy}";

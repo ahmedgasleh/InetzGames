@@ -17,9 +17,10 @@ internal sealed class ShaPositionEvaluator(ShaGameEngine engine, ShaHeuristicWei
             return state.Outcome.Winner == player ? long.MaxValue : long.MinValue;
         }
 
-        // Prefer a playable continuation to an unknown branch, but never treat
-        // uncertainty as a confirmed defeat. Do not reward immobilization here.
-        if (ShaGameOutcomeEvaluator.GetDiagnostic(state) is not null)
+        // Prefer uninterrupted movement to a request or unavailable capture.
+        // Neither is a terminal result.
+        if (state.JareOodan == ShaJareOodanStatus.AwaitingDecision ||
+            ShaGameOutcomeEvaluator.GetDiagnostic(state) is not null)
         {
             return Unresolved;
         }

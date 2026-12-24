@@ -41,6 +41,7 @@ public sealed class JareBenchmarkTests(ITestOutputHelper output)
             var actions = 0;
             var latent = false;
             while (actions < 500 && !state.Outcome.IsCompleted &&
+                state.JareOodan != ShaJareOodanStatus.AwaitingDecision &&
                 ShaGameOutcomeEvaluator.GetDiagnostic(state) is null)
             {
                 var first = state.CurrentPlayer == focal;
@@ -91,7 +92,7 @@ public sealed class JareBenchmarkTests(ITestOutputHelper output)
                 continue;
             }
             var diagnostic = ShaGameOutcomeEvaluator.GetDiagnostic(state);
-            if (diagnostic != ShaGameDiagnostic.BlockedMovementRuleUnresolved)
+            if (state.JareOodan != ShaJareOodanStatus.AwaitingDecision)
             {
                 Count(diagnostic?.ToString() ?? "limit");
                 continue;
@@ -113,7 +114,7 @@ public sealed class JareBenchmarkTests(ITestOutputHelper output)
                 .Select(move => Apply(previous, move))
                 .SelectMany(s => s.Phase == ShaGamePhase.PendingCapture ? CaptureEnds(s) : new[] { s });
             Count("avoidableLast", alternatives.Any(s =>
-                !s.Outcome.IsCompleted && ShaGameOutcomeEvaluator.GetDiagnostic(s) is null) ? 1 : 0);
+                !s.Outcome.IsCompleted && s.JareOodan == ShaJareOodanStatus.None) ? 1 : 0);
             Count("initialByFocal", initial.CurrentPlayer == focal ? 1 : 0);
             var paths = Probe(state).ToArray();
             var good = paths.Where(p => p.Restores).ToArray();
@@ -128,7 +129,7 @@ public sealed class JareBenchmarkTests(ITestOutputHelper output)
             Count($"pieces{state.GetPlayer(owner).PiecesOnBoard}/{state.GetPlayer(helper).PiecesOnBoard}");
             Count($"history{history.Count}");
             var ends = CaptureEnds(initial).SelectMany(Responses).ToArray();
-            var playable = ends.Count(s => ShaGameOutcomeEvaluator.GetDiagnostic(s) is null);
+            var playable = ends.Count(s => s.JareOodan == ShaJareOodanStatus.None);
             var both = ends.Count(s => Moves(s, owner).Count > 0 && Moves(s, helper).Count > 0);
             Count("noPlayableAlternative", playable == 0 ? 1 : 0);
             Count("noBothMobile", both == 0 ? 1 : 0);

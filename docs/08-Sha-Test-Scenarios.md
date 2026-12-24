@@ -12,7 +12,7 @@ conditions are implemented. Step 03G adds full initial-capture workflows,
 state invariants, legal-action consistency, terminal integration, and seeded
 simulations. The Sha project passes 226 tests; see
 [Sha Engine Integration](09-Sha-Engine-Integration.md) for simulation results
-and the reproduced unresolved blocked state.
+and the historical blocked state now covered by Jare Oodan.
 Cases depending on unresolved rules are explicitly marked pending and must
 not be given assumed outcomes. The test count is cumulative across completed
 milestones, not a count of the topology and data-model subset alone.
@@ -130,8 +130,7 @@ milestones, not a count of the topology and data-model subset alone.
   hands the turn to the opponent.
 - Completed outcomes remain stable, retain the final board and piece
   allocation, expose no legal actions, and reject further actions.
-- More than three blocked pieces remain ongoing and are reported by the
-  `BlockedMovementRuleUnresolved` diagnostic; no skip or result is inferred.
+- More than three blocked pieces enter AwaitingDecision without a winner.
 - A pending capture without opposing targets remains unresolved and is
   reported by `PendingCaptureTargetsUnavailable`.
 
@@ -234,7 +233,7 @@ milestones, not a count of the topology and data-model subset alone.
 | WIN-01 | A player is reduced to fewer than three pieces by a capture. | **Implemented:** that player loses immediately after capture. |
 | WIN-02 | A player has exactly three pieces and no legal move at their normal-movement turn boundary. | **Implemented:** that player loses. |
 | WIN-03 | A player has exactly three pieces and at least one legal move. | **Implemented:** play may continue with normal movement restrictions. |
-| WIN-04 | A player has more than three pieces but no legal move. | **Unresolved:** game remains ongoing with no turn skip; a diagnostic identifies the case. |
+| WIN-04 | A player has more than three pieces but no legal move. | Await a request or voluntary concession. A request grants one opening turn. |
 | DRAW-01 | A position repeats. | **Pending:** repetition and draw conditions are unresolved. |
 | DRAW-02 | Gameplay continues for a prolonged period without captures. | **Pending:** no duration or draw rule is specified. |
 | CAPTURE-12 | A pending capture has no opposing target. | **Unresolved:** a diagnostic is exposed; phase and turn remain unchanged. The state is unreachable through ordinary legal progression under the confirmed losing conditions. |
@@ -248,8 +247,9 @@ before and after selection and require successful engine execution. Exercise
 both capture phases, including a synthetic pending capture without targets.
 Check that off-turn requests preserve the seeded sequence.
 
-Replay seeds 17 and 59 through completion and seed 31 through the unresolved
-block. Require no proposal at each stop. Truncate a second seed 17 run at
+Replay seeds 17 and 59 through completion and seed 31 through the first
+Jare Oodan decision. Expect a request there and no proposals after completion.
+Truncate a second seed 17 run at
 30 actions and verify another legal action remains available. See the
 [simulation table](14-Sha-Computer-Opponent.md#simulation-results).
 The baseline has no strategic scoring.
@@ -268,7 +268,7 @@ Check that a legal D2 to D3 reply can expose the moving side to a capture.
 Isolate weights to test mobility, tie order, breaking a recurring line and
 protecting it. With all weights zero a confirmed winning continuation must
 still beat the first quiet move. Verify snapshot preservation, wrong seats,
-completion, both diagnostics and a playable alternative to an unknown block.
+completion, the targetless diagnostic and a playable alternative to another request.
 
 ShaOpponentBenchmarkTests runs [100 balanced games](14-Sha-Computer-Opponent.md#step-07b-benchmark)
 and requires every proposal to execute successfully. Timing and win rates
@@ -283,3 +283,12 @@ two-move opening. Graph traversal checks the connectivity premise for
 excluding simultaneous immobility. JareBenchmarkTests compares five schedules,
 checks immutable input and engine acceptance, and pins the prior totals.
 See [replay instructions and case fields](15-Sha-Blocked-Game-Analysis.md).
+
+### Step 07C-2 production regressions
+
+Replay the owner sequence through RequestOpening, verify the five choices
+and both recurring and defensive lines. Test opening captures that restore
+play or require another request. Check rejected actions, unchanged snapshots,
+entitlement history, both conceding seats and a fresh winner-first game.
+The [expectation changes and 300-game run](17-Sha-Jare-Oodan-and-Concession.md)
+distinguish first-decision replay tests from full games.

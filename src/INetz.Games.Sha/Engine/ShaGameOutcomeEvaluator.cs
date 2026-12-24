@@ -43,7 +43,7 @@ public static class ShaGameOutcomeEvaluator
     }
 
     /// <summary>
-    /// Identifies unresolved blocked movement or pending-capture situations.
+    /// Identifies unresolved pending-capture situations.
     /// </summary>
     public static ShaGameDiagnostic? GetDiagnostic(ShaGameState state)
     {
@@ -52,13 +52,6 @@ public static class ShaGameOutcomeEvaluator
         if (state.Outcome.IsCompleted)
         {
             return null;
-        }
-
-        if (state.Phase == ShaGamePhase.NormalMovement
-            && state.GetPlayer(state.CurrentPlayer).PiecesOnBoard > 3
-            && GameEngine.GetLegalMovementActions(state).Count == 0)
-        {
-            return ShaGameDiagnostic.BlockedMovementRuleUnresolved;
         }
 
         if (state.Phase == ShaGamePhase.PendingCapture

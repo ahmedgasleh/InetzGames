@@ -32,6 +32,7 @@ public sealed class ShaOpponentBenchmarkTests(ITestOutputHelper output)
             var basic = new BasicShaComputerOpponent(seed);
             var count = 0;
             while (count < limit && !state.Outcome.IsCompleted &&
+                   state.JareOodan != ShaJareOodanStatus.AwaitingDecision &&
                    ShaGameOutcomeEvaluator.GetDiagnostic(state) is null)
             {
                 var isStrategic = state.CurrentPlayer == strategicSeat;
@@ -69,7 +70,8 @@ public sealed class ShaOpponentBenchmarkTests(ITestOutputHelper output)
             var winner = state.Outcome.Winner == strategicSeat ? "Strategic" : "Basic";
             var stop = state.Outcome.IsCompleted
                 ? $"{winner} {state.Outcome.Reason}"
-                : diagnostic?.ToString() ?? "Limit";
+                : state.JareOodan == ShaJareOodanStatus.AwaitingDecision
+                    ? "First Jare Oodan" : diagnostic?.ToString() ?? "Limit";
             results[stop] = results.GetValueOrDefault(stop) + 1;
             if (!state.Outcome.IsCompleted)
             {

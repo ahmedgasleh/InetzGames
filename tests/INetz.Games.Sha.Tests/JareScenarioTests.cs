@@ -15,6 +15,34 @@ public sealed class JareScenarioTests
 {
     private static ShaPosition P(string cell) => ShaPosition.Parse(cell);
 
+    private static ShaGameState Apply(ShaGameState before, ShaGameAction action)
+    {
+        var original = ShaStateInvariantAssertions.Snapshot(before);
+        var after = JareAnalysis.Apply(before, action);
+        Assert.Equal(original, ShaStateInvariantAssertions.Snapshot(before));
+        Assert.Null(ShaStateInvariantAssertions.FindViolation(after, GameEngine));
+        Assert.Equal(before.CurrentPlayer, action.ActingPlayer);
+        foreach (var cell in ShaBoardDefinition.PlayablePositions)
+        {
+            var expected = action switch
+            {
+                ShaPlacementAction p when cell == p.Position => p.ActingPlayer,
+                ShaMovementAction m when cell == m.From => null,
+                ShaMovementAction m when cell == m.To => m.ActingPlayer,
+                ShaCaptureAction c when cell == c.Position => null,
+                _ => before.Board.GetOccupant(cell)
+            };
+            Assert.Equal(expected, after.Board.GetOccupant(cell));
+        }
+        foreach (var player in before.Players)
+        {
+            var removed = action is ShaCaptureAction && player.PlayerId != action.ActingPlayer;
+            Assert.Equal(player.CapturedPieceCount + (removed ? 1 : 0),
+                after.GetPlayer(player.PlayerId).CapturedPieceCount);
+        }
+        return after;
+    }
+
     private static ShaGameState Place(string sequence)
     {
         var state = ShaGameState.CreateNew(PlayerTwo); // red
@@ -32,7 +60,7 @@ public sealed class JareScenarioTests
         Apply(state, new ShaMovementAction(state.CurrentPlayer, P(from), P(to)));
 
     [Fact]
-    public void OwnerContinuationNeedsConsentBeforeTheFirstWhiteMove()
+    public void OwnerContinuationRequiresRedRequestBeforeWhiteMoves()
     {
         var placed = Place("A7 G1 G7 A1 C5 E5 C3 F6 B2 F2 B6 E3 D5 G4 A4 D6 C4 D3 D7 E4 F4 D1 B4 D2");
         var red = Apply(placed, new ShaCaptureAction(PlayerTwo, P("E4")));
@@ -42,13 +70,19 @@ public sealed class JareScenarioTests
         Assert.Equal(11, blocked.PlayerTwo.PiecesOnBoard);
         Assert.Equal(PlayerTwo, blocked.CurrentPlayer);
         Assert.Empty(GameEngine.GetLegalMovementActions(blocked));
-        Assert.Equal(ShaGameDiagnostic.BlockedMovementRuleUnresolved, ShaGameOutcomeEvaluator.GetDiagnostic(blocked));
-        Assert.Equal(5, Moves(blocked, PlayerOne).Count);
+        Assert.Equal(ShaJareOodanStatus.AwaitingDecision, blocked.JareOodan);
+        Assert.Null(ShaGameOutcomeEvaluator.GetDiagnostic(blocked));
         var rejected = GameEngine.MovePiece(blocked, new ShaMovementAction(PlayerOne, P("E5"), P("E4")));
         Assert.Equal(ShaActionError.WrongPlayer, rejected.Error);
         Assert.Same(blocked, rejected.State);
 
-        var opening = Move(View(blocked, PlayerOne), "E5", "E4");
+        var granted = Apply(blocked, new ShaRequestOpeningAction(PlayerTwo));
+        Assert.Equal(ShaJareOodanStatus.OpeningMovement, granted.JareOodan);
+        Assert.Equal(PlayerOne, granted.CurrentPlayer);
+        Assert.Equal(PlayerTwo, granted.BlockedPlayer);
+        Assert.Equal(5, GameEngine.GetLegalMovementActions(granted).Count);
+        var opening = Move(granted, "E5", "E4");
+        Assert.Equal(ShaJareOodanStatus.None, opening.JareOodan);
         Assert.Equal(PlayerTwo, opening.CurrentPlayer);
         var reply = Move(opening, "D5", "E5");
         Assert.Equal(PlayerOne, reply.CurrentPlayer);
@@ -65,9 +99,13 @@ public sealed class JareScenarioTests
         var allow = Move(end, "C5", "D5");
         var outward = Move(allow, "G1", "G4");
         Assert.Equal(ShaGamePhase.PendingCapture, outward.Phase);
+        Assert.Contains(ShaFormationEvaluator.GetCompletedFormations(outward.Board, PlayerOne),
+            f => f.Contains(P("E4")) && f.Contains(P("F4")) && f.Contains(P("G4")));
         var taken = Apply(outward, new ShaCaptureAction(PlayerOne, P("B6")));
         var back = Move(Move(taken, "D5", "C5"), "G4", "G1");
         Assert.Equal(ShaGamePhase.PendingCapture, back.Phase);
+        Assert.Contains(ShaFormationEvaluator.GetCompletedFormations(back.Board, PlayerOne),
+            f => f.Contains(P("A1")) && f.Contains(P("D1")) && f.Contains(P("G1")));
         var deny = Move(end, "G7", "G4");
         Assert.DoesNotContain(GameEngine.GetLegalMovementActions(deny), m => m.To == P("G4"));
         Assert.Equal(snapshot, ShaStateInvariantAssertions.Snapshot(blocked));
@@ -82,13 +120,15 @@ public sealed class JareScenarioTests
             .Select(p => KeyValuePair.Create(p, white.Contains(p) ? PlayerOne : PlayerTwo)));
         var blocked = new ShaGameState(board, new ShaPlayer(PlayerOne, 0, 4),
             new ShaPlayer(PlayerTwo, 0, 0), PlayerTwo, PlayerTwo, ShaGamePhase.NormalMovement);
-        Assert.Equal(ShaGameDiagnostic.BlockedMovementRuleUnresolved, ShaGameOutcomeEvaluator.GetDiagnostic(blocked));
+        Assert.Equal(ShaJareOodanStatus.AwaitingDecision, blocked.JareOodan);
+        Assert.Null(ShaGameOutcomeEvaluator.GetDiagnostic(blocked));
         var options = Probe(blocked).ToArray();
         Assert.NotEmpty(options);
         Assert.DoesNotContain(options, p => p.Restores);
-        var again = Move(View(blocked, PlayerOne), "D1", "A1");
-        Assert.Equal(ShaGameDiagnostic.BlockedMovementRuleUnresolved, ShaGameOutcomeEvaluator.GetDiagnostic(again));
-        var open = Move(View(again, PlayerOne), "D2", "D1");
+        var again = Move(Apply(blocked, new ShaRequestOpeningAction(PlayerTwo)), "D1", "A1");
+        Assert.Equal(ShaJareOodanStatus.AwaitingDecision, again.JareOodan);
+        Assert.Null(ShaGameOutcomeEvaluator.GetDiagnostic(again));
+        var open = Move(Apply(again, new ShaRequestOpeningAction(PlayerTwo)), "D2", "D1");
         Assert.Contains(GameEngine.GetLegalMovementActions(open), m => m.From == P("B2") && m.To == P("D2"));
     }
 

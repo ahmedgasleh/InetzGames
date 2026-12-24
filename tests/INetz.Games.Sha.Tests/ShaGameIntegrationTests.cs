@@ -358,7 +358,7 @@ public sealed class ShaGameIntegrationTests
             Assert.NotNull(result.FinalSnapshot);
             Assert.Equal(result.ActionCount, result.Actions.Count);
 
-            if (result.StopReason is ShaSimulationStopReason.UnresolvedBlockedMovement
+            if (result.StopReason is ShaSimulationStopReason.JareOodanDecision
                 or ShaSimulationStopReason.UnresolvedCaptureTargets)
             {
                 _output.WriteLine($"Reproduction sequence for seed {result.Seed}:");
@@ -386,16 +386,16 @@ public sealed class ShaGameIntegrationTests
         Assert.Equal(
             1,
             results.Count(result => result.StopReason == ShaSimulationStopReason.ThreePieceBlockade));
-        var unresolvedBlockade = Assert.Single(results, result => result.Seed == 31);
+        var blockedTurn = Assert.Single(results, result => result.Seed == 31);
         Assert.Equal(
-            ShaSimulationStopReason.UnresolvedBlockedMovement,
-            unresolvedBlockade.StopReason);
-        Assert.Equal(ShaGameDiagnostic.BlockedMovementRuleUnresolved, unresolvedBlockade.Diagnostic);
-        Assert.Equal(26, unresolvedBlockade.ActionCount);
+            ShaSimulationStopReason.JareOodanDecision,
+            blockedTurn.StopReason);
+        Assert.Null(blockedTurn.Diagnostic);
+        Assert.Equal(26, blockedTurn.ActionCount);
         Assert.Equal(
             1,
             results.Count(result =>
-                result.StopReason == ShaSimulationStopReason.UnresolvedBlockedMovement));
+                result.StopReason == ShaSimulationStopReason.JareOodanDecision));
         Assert.All(
             results,
             result => Assert.NotEqual(
@@ -435,7 +435,7 @@ public sealed class ShaGameIntegrationTests
                 "PlayerTwo capture G4",
                 "PlayerOne capture C4"
             },
-            unresolvedBlockade.Actions);
+            blockedTurn.Actions);
         Assert.DoesNotContain(
             results,
             result => result.StopReason == ShaSimulationStopReason.UnresolvedCaptureTargets);

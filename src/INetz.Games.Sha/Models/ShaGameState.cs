@@ -1,4 +1,5 @@
 using INetz.Games.Sha.Board;
+using INetz.Games.Sha.Engine;
 using INetz.Games.Sha.Enums;
 
 namespace INetz.Games.Sha.Models;
@@ -69,6 +70,11 @@ public sealed class ShaGameState
                 nameof(outcome));
         }
 
+        if (gameOutcome.Reason == ShaGameOutcomeReason.Concession && currentPlayer != gameOutcome.Loser)
+        {
+            throw new ArgumentException("The conceding player must be the recorded loser.", nameof(currentPlayer));
+        }
+
         if (board.GetPieceCount(ShaPlayerId.PlayerOne) != playerOne.PiecesOnBoard
             || board.GetPieceCount(ShaPlayerId.PlayerTwo) != playerTwo.PiecesOnBoard)
         {
@@ -92,6 +98,10 @@ public sealed class ShaGameState
         Outcome = gameOutcome;
         _initialCaptureEntitlements = Array.AsReadOnly(
             entitlements.OrderBy(entitlement => entitlement.PlayerId).ToArray());
+        if (ShaGameEngine.IsJareOodan(this))
+        {
+            JareOodan = ShaJareOodanStatus.AwaitingDecision;
+        }
     }
 
     public ShaBoardState Board { get; }
@@ -119,6 +129,31 @@ public sealed class ShaGameState
     public ShaPlayerId? PendingCapturePlayer { get; }
 
     public ShaGameOutcome Outcome { get; }
+
+    public ShaJareOodanStatus JareOodan { get; private init; }
+
+    public ShaPlayerId? BlockedPlayer => JareOodan switch
+    {
+        ShaJareOodanStatus.None => null,
+        ShaJareOodanStatus.AwaitingDecision => CurrentPlayer,
+        _ => CurrentPlayer.Opponent()
+    };
+
+    public ShaPlayerId? OpeningPlayer => BlockedPlayer?.Opponent();
+
+    internal ShaGameState GrantOpening() =>
+        new(Board, PlayerOne, PlayerTwo, StartingPlayer, CurrentPlayer.Opponent(),
+            ShaGamePhase.NormalMovement, InitialCaptureEntitlements)
+        {
+            JareOodan = ShaJareOodanStatus.OpeningMovement
+        };
+
+    internal ShaGameState WithOpeningCapture(ShaBoardState board) =>
+        new(board, PlayerOne, PlayerTwo, StartingPlayer, CurrentPlayer,
+            ShaGamePhase.PendingCapture, InitialCaptureEntitlements, CurrentPlayer)
+        {
+            JareOodan = ShaJareOodanStatus.OpeningCapture
+        };
 
     /// <summary>
     /// Gets the number of pieces placed so far, derived from both players'

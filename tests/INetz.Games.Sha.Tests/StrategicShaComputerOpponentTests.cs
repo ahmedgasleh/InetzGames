@@ -124,16 +124,16 @@ public sealed class StrategicShaComputerOpponentTests
     }
 
     [Fact]
-    public void AvoidsAnUnresolvedBlockWhenAnotherTargetKeepsPlayGoing()
+    public void PrefersMobilityAndRequestsAnOpeningWhenBlocked()
     {
         var state = Fixture("D1 A4 G4 D7 C5 D5 E5", "A1 G1 A7 G7 F2", true);
         var blocked = _engine.CapturePiece(state, new ShaCaptureAction(PlayerOne, P("F2"))).State;
-        Assert.Equal(ShaGameDiagnostic.BlockedMovementRuleUnresolved,
-            ShaGameOutcomeEvaluator.GetDiagnostic(blocked));
-        AssertStops(blocked);
+        Assert.Equal(ShaJareOodanStatus.AwaitingDecision, blocked.JareOodan);
+        Assert.Null(ShaGameOutcomeEvaluator.GetDiagnostic(blocked));
+        Select<ShaRequestOpeningAction>(blocked);
         var capture = Select<ShaCaptureAction>(state, Zero with { TrappedPiece = 100 });
         Assert.NotEqual(P("F2"), capture.Position);
-        Assert.Null(ShaGameOutcomeEvaluator.GetDiagnostic(_engine.CapturePiece(state, capture).State));
+        Assert.Equal(ShaJareOodanStatus.None, _engine.CapturePiece(state, capture).State.JareOodan);
     }
 
     [Fact]

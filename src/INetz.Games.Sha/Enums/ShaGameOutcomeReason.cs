@@ -7,5 +7,6 @@ namespace INetz.Games.Sha.Enums;
 public enum ShaGameOutcomeReason
 {
     FewerThanThreePieces = 1,
-    ThreePiecesAndNoLegalMove = 2
+    ThreePiecesAndNoLegalMove = 2,
+    Concession = 3
 }
