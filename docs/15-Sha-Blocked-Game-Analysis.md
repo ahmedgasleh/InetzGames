@@ -12,6 +12,12 @@ scored games. No opening, pass, concession or new loss is enabled.
 
 ## Main findings
 
+The later [Step 07C-3A comparison](14-Sha-Computer-Opponent.md#step-07c-3a-corner-aware-policy)
+adapts corner and balance scoring to production and tests initial replies
+separately. It continues through Jare Oodan and uses varied legal openings.
+The first-block totals below remain historical. A lower block count alone
+does not predict victories under the approved rules.
+
 The [Step 07B](14-Sha-Computer-Opponent.md#step-07b-benchmark) result
 reproduced exactly. Strategic won eight games by reducing Basic below three
 pieces and two by blocking three. The other 90 stopped in NormalMovement

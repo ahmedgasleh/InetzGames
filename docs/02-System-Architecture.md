@@ -52,6 +52,13 @@ separate action. Hosts must bind the actor to their own seat. Presentation,
 social suggestions and future poetry cannot change a result. See the
 [turn contract](17-Sha-Jare-Oodan-and-Concession.md).
 
+Step 07C-3A keeps Basic separate. Strategic and CornerAware delegate to
+the same internal ShaTurnSelector and ShaPositionEvaluator. Only CornerAware
+supplies ShaCornerWeights. Both use immutable engine results, including
+opening captures. Additional initial-capture planning ends after the
+opponent's granted reply. Policy configuration stays in the Sha library.
+No application, persistence, transport or external inference service is needed.
+
 The intended modular design keeps game rules and state transitions in game
 engines that are independent of MAUI, persistence, and networking. The Sha
 project implements approved placement and normal movement transitions,

@@ -6,7 +6,8 @@ using INetz.Games.Sha.Rules;
 
 namespace INetz.Games.Sha.ComputerOpponent;
 
-internal sealed class ShaPositionEvaluator(ShaGameEngine engine, ShaHeuristicWeights weights)
+internal sealed class ShaPositionEvaluator(ShaGameEngine engine, ShaHeuristicWeights weights,
+    ShaCornerWeights? positional = null)
 {
     internal const long Unresolved = long.MinValue / 2;
 
@@ -44,19 +45,70 @@ internal sealed class ShaPositionEvaluator(ShaGameEngine engine, ShaHeuristicWei
         }
 
         // Estimate space for either side without fabricating a different current player.
+        var placement = state.Phase == ShaGamePhase.Placement;
+        var sources = 0;
+        var horizontal = 0;
+        var vertical = 0;
+        Span<int> rings = stackalloc int[4];
+        rings.Clear();
         foreach (var piece in board.GetOccupiedPositions(player))
         {
             var exits = 0;
+            var supported = false;
             foreach (var neighbor in ShaBoardConnectivity.GetNeighbors(piece))
             {
-                if (board.IsEmpty(neighbor))
+                var occupant = board.GetOccupant(neighbor);
+                if (occupant is null)
                 {
                     exits++;
                 }
+                else if (occupant == player)
+                {
+                    supported = true;
+                }
             }
             score += exits == 0 ? -(long)weights.TrappedPiece : (long)exits * weights.Mobility;
+            if (positional is null)
+            {
+                continue;
+            }
+
+            // On the three concentric squares, corners have equal nonzero offsets.
+            var x = piece.ColumnIndex - 3;
+            var y = piece.RowIndex - 3;
+            if (Math.Abs(x) == Math.Abs(y))
+            {
+                score += !placement ? positional.RetainedCorner
+                    : state.PlacementProgress <= positional.EarlyThroughPlacement
+                        ? positional.EarlyCorner : positional.LateCorner;
+            }
+            rings[Math.Max(Math.Abs(x), Math.Abs(y))]++;
+            horizontal += Math.Sign(x);
+            vertical += Math.Sign(y);
+            if (exits > 0) sources++;
+            if (exits > 1) score += positional.MultipleExits;
+            if (!supported) score -= positional.Isolated;
         }
 
+        if (positional is not null)
+        {
+            if (placement)
+            {
+                var range = Math.Max(rings[1], Math.Max(rings[2], rings[3]))
+                    - Math.Min(rings[1], Math.Min(rings[2], rings[3]));
+                score -= (long)positional.RingSpread * range
+                    + (long)positional.SideImbalance * (Math.Abs(horizontal) + Math.Abs(vertical));
+            }
+            else if (sources == 1)
+            {
+                score -= positional.SingleSource;
+            }
+        }
+
+        Span<ulong> pairs = stackalloc ulong[ShaFormation.All.Count];
+        var pairCount = 0;
+        var independent = false;
+        ulong supports = 0;
         foreach (var line in ShaFormation.All)
         {
             if (!TryFindGap(board, line, player, out var gap))
@@ -65,6 +117,29 @@ internal sealed class ShaPositionEvaluator(ShaGameEngine engine, ShaHeuristicWei
             }
 
             score += weights.OpenPair;
+            if (positional is not null)
+            {
+                score += positional.PairBonus;
+                ulong mask = 0;
+                foreach (var cell in line.Positions)
+                {
+                    mask |= 1UL << cell.Index;
+                }
+                var pieces = mask & ~(1UL << gap.Index);
+                score += (long)System.Numerics.BitOperations.PopCount(supports & pieces)
+                    * positional.SharedSupport;
+                supports |= pieces;
+                // Two disjoint threats cannot both be erased by one removal.
+                for (var i = 0; i < pairCount && !independent; i++)
+                {
+                    if ((pairs[i] & mask) == 0)
+                    {
+                        score += positional.IndependentPairs;
+                        independent = true;
+                    }
+                }
+                pairs[pairCount++] = mask;
+            }
             if (state.Phase == ShaGamePhase.Placement && state.CurrentPlayer == player && !entitlement.WasGranted)
             {
                 score += weights.PlacementThreat;

@@ -214,6 +214,15 @@ checks. Times in milliseconds vary with workload. No device timing is implied.
 
 ## Host boundaries and remaining questions
 
+Step 07C-3A adds [CornerAware](14-Sha-Computer-Opponent.md#step-07c-3a-corner-aware-policy)
+under the same Option A transitions. It requests help, evaluates opening
+captures and retains all legal targets. There is no automatic concession.
+The benchmark above remains the original no-prefix comparison.
+
+**Before external testing of updated gameplay**, gate decision-state taps,
+provide Request a Move, explain opening movements and captures, and support
+concession formatting. Step 07C-3A does not change MAUI or verify devices.
+
 MAUI retains its existing two-human flow. CanInteractWithBoard currently
 checks completion and diagnostics, so the board can still accept taps at
 AwaitingDecision. Ordinary movement cannot progress there. A future UI must

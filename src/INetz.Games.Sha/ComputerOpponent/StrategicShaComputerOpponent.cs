@@ -10,14 +10,30 @@ namespace INetz.Games.Sha.ComputerOpponent;
 /// <summary>Ranks one turn, including an earned capture. Equal scores retain engine order.</summary>
 public sealed class StrategicShaComputerOpponent : IShaComputerOpponent
 {
-    private readonly ShaGameEngine _engine = new();
-    private readonly ShaPositionEvaluator _evaluator;
-    private readonly ShaHeuristicWeights _weights;
+    private readonly ShaTurnSelector _selector;
 
     public StrategicShaComputerOpponent(ShaHeuristicWeights? weights = null)
     {
-        _weights = weights ?? new ShaHeuristicWeights();
-        _evaluator = new ShaPositionEvaluator(_engine, _weights);
+        _selector = new ShaTurnSelector(weights ?? new ShaHeuristicWeights());
+    }
+
+    public bool TrySelectAction(ShaGameState state, ShaPlayerId computerPlayer,
+        [NotNullWhen(true)] out ShaGameAction? action) =>
+        _selector.TrySelectAction(state, computerPlayer, out action);
+}
+
+internal sealed class ShaTurnSelector
+{
+    private readonly ShaGameEngine _engine = new();
+    private readonly ShaPositionEvaluator _evaluator;
+    private readonly ShaHeuristicWeights _weights;
+    private readonly bool _lookahead;
+
+    internal ShaTurnSelector(ShaHeuristicWeights weights, ShaCornerWeights? positional = null)
+    {
+        _weights = weights;
+        _lookahead = positional?.InitialCaptureLookahead == true;
+        _evaluator = new ShaPositionEvaluator(_engine, weights, positional);
     }
 
     public bool TrySelectAction(ShaGameState state, ShaPlayerId computerPlayer,
@@ -45,9 +61,14 @@ public sealed class StrategicShaComputerOpponent : IShaComputerOpponent
                 return;
             }
 
-            var score = candidate is ShaMovementAction && result.State.Phase == ShaGamePhase.PendingCapture
-                ? ScoreContinuation(result.State)
-                : _evaluator.Score(result.State, computerPlayer);
+            var score = result.State.Phase switch
+            {
+                ShaGamePhase.PendingCapture when candidate is ShaMovementAction =>
+                    ScoreContinuation(result.State),
+                ShaGamePhase.InitialCapture when _lookahead && candidate is ShaCaptureAction =>
+                    ScoreInitialReply(result.State, computerPlayer),
+                _ => _evaluator.Score(result.State, computerPlayer)
+            };
 
             if (best is null || score > highest)
             {
@@ -85,6 +106,22 @@ public sealed class StrategicShaComputerOpponent : IShaComputerOpponent
 
         action = best;
         return action is not null;
+    }
+
+    // Only the engine can grant a second initial capture. No further reply search.
+    private long ScoreInitialReply(ShaGameState reply, ShaPlayerId player)
+    {
+        long? lowest = null;
+        foreach (var target in _engine.GetLegalCapturePositions(reply))
+        {
+            var result = _engine.CapturePiece(reply, new ShaCaptureAction(reply.CurrentPlayer, target));
+            if (result.IsSuccess)
+            {
+                var score = _evaluator.Score(result.State, player);
+                lowest = lowest.HasValue ? Math.Min(lowest.Value, score) : score;
+            }
+        }
+        return lowest ?? _evaluator.Score(reply, player);
     }
 
     private long ScoreContinuation(ShaGameState pending)

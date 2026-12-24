@@ -33,10 +33,12 @@ Completed local games retain their final board and offer a rematch started by
 the confirmed previous winner. See the [offline prototype verification
 guide](docs/12-Sha-Offline-Prototype-Verification.md) for repeatable manual
 checks and partial Android evidence. Phase 06 experienced-player evaluation
-remains pending. The Sha library provides a seeded baseline and a deterministic
-[strategic opponent](docs/14-Sha-Computer-Opponent.md) for automated play.
-Mobile gameplay remains local and human-controlled. In the Step 07B benchmark
-90 of 100 games stopped at an unresolved block, limiting strength comparisons.
+remains pending. The Sha library provides Basic, Strategic and
+[CornerAware](docs/14-Sha-Computer-Opponent.md#step-07c-3a-corner-aware-policy)
+opponents. The corner policy is an alternative playing style. Strategic won
+more games in their paired comparison. Mobile gameplay remains local and
+human-controlled. Resolve the [mobile release blockers](docs/17-Sha-Jare-Oodan-and-Concession.md#host-boundaries-and-remaining-questions)
+before distributing updated gameplay to external testers.
 
 ## Solution structure
 

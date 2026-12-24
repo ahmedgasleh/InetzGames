@@ -162,3 +162,13 @@ concession. An opening needs no acceptance. Preserve the existing movement
 and capture phases with an immutable turn context. Retain all legal capture
 targets. Successful restoration is a computer preference pending a separate
 decision on mandatory filtering. DEC-012 still applies to unapproved policies.
+
+## DEC-014 - Keep corner-aware play selectable independently
+
+Retain Strategic and its weights as a stable reference. The separate
+CornerAware implementation shares action ranking and terminal handling.
+Its immutable weights can disable individual positional features or the
+single initial-capture reply evaluation. Corners, balance and resilient
+formations are preferences. They grant no additional actions or restricted
+targets. Use paired legal openings to compare policies before assigning any
+future difficulty label. See [benchmark results](14-Sha-Computer-Opponent.md#step-07c-3a-corner-aware-policy).

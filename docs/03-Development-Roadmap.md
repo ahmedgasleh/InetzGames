@@ -121,10 +121,15 @@ and request confirmation before encoding them.
    [cultural features](16-Sha-Traditional-Poetry-and-Cultural-Features.md).
    Phase 06 remains pending. Rule changes, advanced search, collection of
    owner-sourced poetry and presentation work remain separate.
-   **Step 07C-2 (implemented, awaiting review).** Support the owner's
+   **Step 07C-2 (approved).** Support the owner's
    [Option A](17-Sha-Jare-Oodan-and-Concession.md) in the engine and both
    opponents. Mobile integration and runtime verification remain future
    work. Phase 06 remains pending.
+   **Step 07C-3A (implemented, awaiting review).** Add the
+   [corner-aware policy and comparisons](14-Sha-Computer-Opponent.md#step-07c-3a-corner-aware-policy).
+   Reserve recursive search and alpha-beta pruning for separately approved
+   Step 07C-3B. Phase 06 remains pending. Resolve the four mobile integration
+   gaps before external testing of the updated game.
 20. **Resolve remaining Sha requirements.** Seek expert/product-owner
    verification for the listed open rules and any additional edge cases.
    Record decisions before using the unresolved cases as implementation

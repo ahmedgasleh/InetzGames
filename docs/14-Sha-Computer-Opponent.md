@@ -167,6 +167,183 @@ Step 07B schedule and weights. Separate test policies replace only placement
 or only initial capture selection. Neither is available to production
 callers. Their results are hypotheses for pending Phase 06 evaluation.
 
+## Step 07C-3A corner-aware policy
+
+CornerAware is a separate production policy. Strategic remained stronger
+in their direct comparison, winning 68 games to 28 with four capped.
+No difficulty ranking has been assigned. Phase 06 remains pending.
+
+### Configuration and bounded evaluation
+
+`CornerAwareShaComputerOpponent(ShaCornerWeights? weights = null, ShaHeuristicWeights? tacticalWeights = null)`
+implements IShaComputerOpponent. Both records are immutable. Pass an
+override with a record copy to isolate a feature. For example:
+
+~~~csharp
+var options = new ShaCornerWeights(InitialCaptureLookahead: false);
+IShaComputerOpponent opponent = new CornerAwareShaComputerOpponent(options);
+~~~
+
+Strategic and CornerAware use the same internal ShaTurnSelector and
+ShaPositionEvaluator. Strategic supplies no positional overrides. Basic
+retains seeded selection. Score both sides of each engine-approved successor
+and subtract opposing strength. Equal scores retain engine ordering. The
+existing tactical weights above still apply, including the single unused
+grant, first formation, completed lines, ready lines and disruption checks.
+
+The [07C-1 experiment](15-Sha-Blocked-Game-Analysis.md) inspired these
+preferences. This version retains Strategic's tactical framework instead
+of replacing it with the experimental placement formula. Strategic's open
+pair value 10 plus 8 reproduces 18. It retains the original Strategic
+recurrence and threat values. The following additions are tunable strategy
+choices. They never affect legal actions, captures or results.
+
+| ShaCornerWeights property | Default | Intended effect and limitation |
+| --- | ---: | --- |
+| EarlyCorner | 30 | Favor each owned corner through the early placement window. A first grant and tactical threat can outweigh this. |
+| LateCorner | 8 | Reduce corner influence during later placement. |
+| EarlyThroughPlacement | 12 | Count total placements including the candidate. |
+| SideImbalance | 5 | Deduct per absolute left/right and top/bottom difference, excluding points on the corresponding axis. |
+| RingSpread | 4 | Deduct per piece of difference between fullest and emptiest square. Only these two balance terms are limited to placement. |
+| RetainedCorner | 6 | Value each surviving corner after placement. Removing one can still open an opposing exit. |
+| PairBonus | 8 | Reward each two-piece line with a gap, including denial of the other side's pairs. |
+| IndependentPairs | 20 | Award once for two pairs with no cells in common. One initial removal cannot break both. |
+| SharedSupport | 7 | Reward a piece participating in two open pairs. Losing this one support can weaken both. |
+| MultipleExits | 5 | Reward each piece with more than one adjacent vacancy. This estimates options even off turn. |
+| Isolated | 3 | Deduct for no adjacent friendly piece. A useful distant defender may be undervalued. |
+| SingleSource | 15 | After placement penalize reliance on exactly one movable piece. |
+| InitialCaptureLookahead | true | If a first capture leaves a second grant, evaluate every legal opposing capture and maximize the worst resulting score. |
+
+The engine's 24 playable cells give three squares by distance from D4.
+Equal absolute row and column offsets identify A1 G1 A7 G7, B2 F2 B6 F6,
+C3 E3 C5 E5. The evaluator uses three ring counts and 49-cell bit masks
+on the stack to check overlapping supports. The last placement is forced
+and its successor already uses post-placement scoring.
+
+The evaluator recognizes the D5–D6 and G1–G4 shuttles from the formation
+catalogue. It discounts a line when the opponent can occupy its gap or
+legally capture support, including after a formation-producing reply.
+These checks cover immediate disruption only. A confirmed engine win
+outranks any pattern. All opposing pieces offered by the engine remain
+eligible. No hypothetical capture is committed to a live game.
+
+Initial reply analysis uses at most 12 first targets by 12 responses. A
+single grant needs no reply search. Earned movement captures use the
+existing best-continuation evaluation. There is no recursive search.
+During Jare Oodan the policy requests an opening, favors restoration when
+helping and never concedes. There is no mandatory restoration filter.
+
+### Paired comparison methodology
+
+~~~powershell
+dotnet test tests/INetz.Games.Sha.Tests/INetz.Games.Sha.Tests.csproj --configuration Debug --filter FullyQualifiedName~CornerCompetition --logger "console;verbosity=detailed"
+~~~
+
+Each row contains 100 starts. For each seed 1–25, System.Random selects
+four successive legal placement indices on a fresh board. These four moves
+are shared across policies and count toward game length, not selection
+timings. The policies choose from placement five onward. Cross both starters
+with both left-seat assignments. Basic uses its own fresh seed stream.
+The 500-action test cap includes requests, moves and all captures.
+A limit leaves the game unfinished. No draws are assigned.
+
+The 25 distinct starting sequences are reused across comparisons. Each
+gives two policy orders, each mirrored by seat exchange. Traces count
+different action sequences after dropping seat names. They are not
+independent samples. Self-play yields only 25 traces and the lookahead
+comparison yields 31 because many games follow identical choices.
+Early corner counts include the two forced placements per side.
+
+| Code | Configuration |
+| --- | --- |
+| A | Unchanged Strategic |
+| B | A plus early and late placement corners only |
+| C | B plus side and ring balance |
+| D | C plus initial reply planning |
+| E0 | All positional terms, reply planning disabled |
+| E | Default CornerAware, all terms and reply planning |
+
+### Outcomes and costs
+
+Wins and reasons are left/right. Below three and blocked three refer only
+to confirmed losses. Captures include initial and opening captures.
+Mean and maximum length include unfinished runs.
+
+| Pair | Traces | Completed | Wins | Below three | Blocked three | Limits | Captures | Mean / max actions |
+| --- | ---: | ---: | --- | --- | --- | ---: | ---: | --- |
+| A/A | 25 | 96 | 48/48 | 40/40 | 8/8 | 4 | 1216 | 85.48 / 500 |
+| B/A | 50 | 98 | 20/78 | 10/48 | 10/30 | 2 | 1158 | 71.42 / 500 |
+| C/A | 50 | 100 | 28/72 | 20/50 | 8/22 | 0 | 1216 | 65.48 / 86 |
+| D/A | 50 | 100 | 26/74 | 18/48 | 8/26 | 0 | 1186 | 64.48 / 86 |
+| E0/A | 50 | 94 | 26/68 | 20/54 | 6/14 | 6 | 1204 | 90.02 / 500 |
+| E/A | 50 | 96 | 28/68 | 22/48 | 6/20 | 4 | 1200 | 81.14 / 500 |
+| E/Basic | 50 | 100 | 100/0 | 72/0 | 28/0 | 0 | 1026 | 60.62 / 82 |
+| E/E | 25 | 92 | 46/46 | 36/36 | 10/10 | 8 | 1188 | 99.16 / 500 |
+| E/E0 | 31 | 92 | 50/42 | 40/32 | 10/10 | 8 | 1188 | 98.88 / 500 |
+
+| Pair | Games with blocks | Requests | Opening captures | Restored | Corners at 12 L/R | Side imbalance L/R | Ring spread L/R |
+| --- | ---: | ---: | ---: | ---: | --- | --- | --- |
+| A/A | 16 | 36 | 0 | 36 | 2.42/2.42 | 2.24/2.24 | 1.68/1.68 |
+| B/A | 24 | 26 | 10 | 26 | 4.00/2.04 | 2.30/2.30 | 1.42/1.42 |
+| C/A | 30 | 34 | 8 | 34 | 3.94/1.96 | 1.52/1.52 | 1.50/1.50 |
+| D/A | 30 | 34 | 8 | 34 | 3.94/1.96 | 1.52/1.52 | 1.50/1.50 |
+| E0/A | 18 | 20 | 8 | 20 | 3.84/2.12 | 1.46/1.46 | 1.60/1.60 |
+| E/A | 18 | 20 | 8 | 20 | 3.84/2.12 | 1.46/1.46 | 1.60/1.60 |
+| E/Basic | 66 | 90 | 28 | 90 | 3.56/2.92 | 2.18/2.18 | 1.90/1.90 |
+| E/E | 12 | 12 | 12 | 12 | 3.44/3.44 | 1.84/1.84 | 1.52/1.52 |
+| E/E0 | 12 | 12 | 12 | 12 | 3.44/3.44 | 1.84/1.84 | 1.52/1.52 |
+
+There were 284 requests in 226 games, all restored after one opening turn.
+The 58 additional requests occurred after play resumed. No immediate retry,
+concession or unresolved diagnostic occurred. All 32 capped games reached
+500 actions. Scores for side imbalance and ring spread are means at placement
+24. They match across seats because the two sides partition a full symmetric
+board. Smaller values indicate a more even distribution.
+
+Windows .NET 10.0.16 Debug, one full Sha test run. Stopwatch covers selection
+including hypothetical transitions, excluding submission and assertions.
+Nearest-rank p95 and maxima include cold calls. Values vary by load and phase
+mix. They do not establish mobile responsiveness.
+
+| Pair | Left mean / p95 / max ms | Right mean / p95 / max ms |
+| --- | --- | --- |
+| A/A | 0.3258 / 1.0490 / 11.4493 | 0.3216 / 1.0561 / 15.7698 |
+| B/A | 0.2354 / 0.7929 / 4.0971 | 0.4237 / 1.6108 / 6.3954 |
+| C/A | 0.3090 / 1.0077 / 6.7176 | 0.4255 / 1.4067 / 15.2294 |
+| D/A | 0.3200 / 0.9978 / 5.4372 | 0.4372 / 1.4533 / 8.0950 |
+| E0/A | 0.2606 / 0.7134 / 9.4643 | 0.3688 / 1.3076 / 6.0750 |
+| E/A | 0.2891 / 0.7949 / 8.7581 | 0.3667 / 1.2586 / 5.4808 |
+| E/Basic | 0.7701 / 2.8642 / 10.9412 | 0.0079 / 0.0180 / 0.3176 |
+| E/E | 0.2823 / 0.9537 / 7.5874 | 0.2818 / 0.9451 / 7.7270 |
+| E/E0 | 0.2871 / 1.0115 / 7.5879 | 0.2499 / 0.8013 / 7.1319 |
+
+### Interpretation
+
+- Against Strategic, B increased early corner occupancy but won only 20/98
+  decisions. Adding balance increased wins to 28/100 and lowered side
+  imbalance from 2.30 to 1.52. Ring spread rose from 1.42 to 1.50.
+- Adding reply planning to C reduced wins to 26/100. With all positional
+  features, planning moved E0's 26 wins and six limits to E's 28 wins and
+  four limits. Losses stayed at 68. In direct E/E0 games E won 50 to 42
+  with eight limits. E had a legal opposing initial reply to evaluate on
+  only 40 of those starts. The mixed results do not establish a general
+  benefit. Reply planning can increase cost significantly on two-grant boards.
+- E won 28/96 decided games against A (29.2%). Its 100 wins against Basic
+  do not demonstrate improvement over Strategic. The paired suite tests
+  adaptation after partial openings and does not measure human strength.
+- The separate [07C-2 schedule](17-Sha-Jare-Oodan-and-Concession.md)
+  still starts empty. It reproduced all 300 completions and 214 successful
+  openings. These are distinct controls, excluded from the 900 games above.
+
+### Difficulty boundaries
+
+A future session could map approved difficulty options to factories for
+IShaComputerOpponent with immutable settings. Keep Basic, Strategic and
+CornerAware selectable independently until player evaluation supports a
+ranking. Step 07C-3B search requires separate approval. Resolve decision-state
+taps, concession formatting, Request a Move and opening instructions before
+external testing. No mobile interface or runtime verification is included.
+
 ## Future options requiring separate approval
 
 - Beginner could reuse seeded selection as a baseline.

@@ -292,3 +292,19 @@ play or require another request. Check rejected actions, unchanged snapshots,
 entitlement history, both conceding seats and a fresh winner-first game.
 The [expectation changes and 300-game run](17-Sha-Jare-Oodan-and-Concession.md)
 distinguish first-decision replay tests from full games.
+
+### Step 07C-3A corner-aware play
+
+CornerAwareOpponentTests isolates each of the twelve corners and checks
+ring and side balance, first entitlement and defensive blocks on non-corners.
+Use the Seed 31 placements to verify worst-reply mobility against every
+initial target and legal response. Check that a capture frees a second
+source, an immediate confirmed win dominates, and completed states stop.
+Exercise D5–D6 and G1–G4, disruption by a possible reply and a complete
+opening request, move and capture. Assert immutable inputs, correct seats
+and engine acceptance. Tactical fixtures conserve all twelve pieces per seat.
+
+OpeningBenchmarkTests keeps the three no-prefix Step 07C-2 comparisons.
+CornerCompetition adds nine paired schedules with four seeded placements.
+See [metrics and reproduction](14-Sha-Computer-Opponent.md#step-07c-3a-corner-aware-policy).
+Win rates and elapsed times are observations, never test thresholds.
