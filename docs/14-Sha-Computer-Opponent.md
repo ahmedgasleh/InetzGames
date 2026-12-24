@@ -2,7 +2,8 @@
 
 Step 07A introduces engine-only action selection. Phase 06
 [experienced-player evaluation](13-Sha-Experienced-Player-Testing.md)
-remains pending. The MAUI prototype still supports two local human players.
+remains pending. MAUI offers [offline computer play](20-Sha-Offline-Computer-Gameplay.md)
+and two local human players.
 
 ## Selection contract
 
@@ -341,15 +342,12 @@ Step 07C-3B adds [Advanced search](18-Sha-Advanced-Search-and-Difficulty.md)
 and a provisional ShaOpponentFactory mapping. Beginner selects Basic,
 Intermediate selects Strategic and Advanced selects bounded search.
 CornerAware remains directly constructible. Existing policy defaults and
-historical benchmark schedules are unchanged. Resolve decision-state
-taps, concession formatting, Request a Move and opening instructions before
-external testing. No mobile interface or runtime verification is included.
+historical benchmark schedules are unchanged. The offline host uses this
+factory with a per-game seed and handles Jare Oodan in either direction.
 
 ## Future options requiring separate approval
 
 - A future UI could expose player-tested difficulty labels and device budgets.
-- A human-versus-computer session could assign a seat, accept human input
-  and request one proposal each time the engine returns control to that seat.
 - A computer-versus-computer runner could compare policies across paired
   starters and log actions, diagnostics and test limits separately.
 - A local session could own the snapshot on device. An online session would

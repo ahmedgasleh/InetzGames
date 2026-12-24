@@ -123,15 +123,18 @@ and request confirmation before encoding them.
    owner-sourced poetry and presentation work remain separate.
    **Step 07C-2 (approved).** Support the owner's
    [Option A](17-Sha-Jare-Oodan-and-Concession.md) in the engine and both
-   opponents. Mobile integration and runtime verification remain future
-   work. Phase 06 remains pending.
+   opponents. Phase 06 remains pending.
    **Step 07C-3A (approved).** Add the
    [corner-aware policy and comparisons](14-Sha-Computer-Opponent.md#step-07c-3a-corner-aware-policy).
-   **Step 07C-3B (implemented, awaiting review).** Add
+   **Step 07C-3B (approved).** Add
    [bounded alpha-beta search](18-Sha-Advanced-Search-and-Difficulty.md)
    and provisional engine-level difficulty selection. Phase 06 remains
-   pending. Validate device budgets and resolve the four mobile integration
-   gaps before external testing of the updated game.
+   pending. Device search budgets remain unverified.
+   **Step 07D-1 (approved).** Verify
+   [local Jare Oodan and concession](19-Sha-Jare-Oodan-Mobile-Integration.md)
+   on both platforms before external testing.
+   **Step 07D-2 (awaiting review).** Exercise [offline computer games](20-Sha-Offline-Computer-Gameplay.md)
+   at all three levels, including navigation during search and Android performance.
 20. **Resolve remaining Sha requirements.** Seek expert/product-owner
    verification for the listed open rules and any additional edge cases.
    Record decisions before using the unresolved cases as implementation

@@ -6,7 +6,8 @@
              x:Class="INetz.Games.Mobile.Games.Sha.Views.ShaGamePage"
              x:DataType="viewModels:ShaGameViewModel"
              Title="Sha">
-    <Grid Padding="10"
+    <ScrollView SizeChanged="OnViewportChanged">
+    <Grid x:Name="GameLayout" Padding="10"
           RowDefinitions="Auto,Auto,*,Auto,Auto"
           RowSpacing="6">
         <Border Grid.Row="0"
@@ -62,6 +63,10 @@
 
         <VerticalStackLayout Grid.Row="1"
                              Spacing="3">
+            <Label Text="{Binding DifficultyText}" IsVisible="{Binding ShowDifficulty}" />
+            <Label Text="{Binding ThinkingText}" IsVisible="{Binding IsThinking}" />
+            <Button Text="{Binding RetryText}" IsVisible="{Binding SelectionFailed}"
+                    Clicked="OnRetry" HorizontalOptions="Center" />
             <Label Text="{Binding PhaseInstruction}"
                    FontSize="16"
                    FontAttributes="Bold"
@@ -69,10 +74,10 @@
             <Label Text="{Binding PlacementProgressText}"
                    IsVisible="{Binding IsPlacementPhase}"
                    LineBreakMode="WordWrap" />
-            <Label Text="{Binding DiagnosticMessage}"
-                   IsVisible="{Binding HasDiagnostic}"
-                   TextColor="DarkRed"
-                   LineBreakMode="WordWrap" />
+            <Button Text="{Binding RequestLabel}"
+                    HorizontalOptions="Center"
+                    IsVisible="{Binding CanRequest}"
+                    Clicked="OnRequestOpeningClicked" />
             <Label Text="{Binding OutcomeMessage}"
                    IsVisible="{Binding IsGameCompleted}"
                    FontAttributes="Bold"
@@ -87,6 +92,8 @@
         </VerticalStackLayout>
 
         <controls:ShaBoardView x:Name="BoardView"
+                               MinimumHeightRequest="250"
+                               IsVisible="{Binding HasGame}"
                                Grid.Row="2"
                                BoardState="{Binding BoardState}"
                                SelectedPosition="{Binding SelectedPosition}"
@@ -149,7 +156,17 @@
 
         <VerticalStackLayout Grid.Row="4"
                              Spacing="4">
-            <Label Text="{Binding StartingPlayerText}"
+            <VerticalStackLayout IsVisible="{Binding CanChooseStartingPlayer}">
+                <Label x:Name="ModeLabel" />
+                <Picker x:Name="ModePicker" SelectedIndexChanged="OnSetupChanged" />
+                <VerticalStackLayout IsVisible="{Binding AgainstComputer}">
+                    <Label x:Name="LevelLabel" />
+                    <Picker x:Name="LevelPicker" SelectedIndexChanged="OnSetupChanged" />
+                    <Label x:Name="SeatLabel" />
+                    <Picker x:Name="SeatPicker" SelectedIndexChanged="OnSetupChanged" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+            <Label Text="{Binding StartingPlayerText}" IsVisible="{Binding CanChooseStartingPlayer}"
                    HorizontalTextAlignment="Center"
                    FontSize="12"
                    LineBreakMode="WordWrap" />
@@ -160,11 +177,14 @@
                 <Button x:Name="SettingsButton"
                         Clicked="OnSettingsClicked" />
                 <Button Text="{Binding PlayerOneLabel}"
-                        IsEnabled="{Binding CanChooseStartingPlayer}"
+                        IsVisible="{Binding CanChooseStartingPlayer}"
                         Clicked="OnPlayerOneSelected" />
                 <Button Text="{Binding PlayerTwoLabel}"
-                        IsEnabled="{Binding CanChooseStartingPlayer}"
+                        IsVisible="{Binding CanChooseStartingPlayer}"
                         Clicked="OnPlayerTwoSelected" />
+                <Button Text="{Binding ConcedeLabel}"
+                        IsVisible="{Binding CanConcede}"
+                        Clicked="OnConcedeClicked" />
                 <Button Text="{Binding StartGameButtonText}"
                         IsEnabled="{Binding CanStartGame}"
                         Clicked="OnStartOrRestartClicked" />
@@ -178,4 +198,5 @@
             </HorizontalStackLayout>
         </VerticalStackLayout>
     </Grid>
+    </ScrollView>
 </ContentPage>

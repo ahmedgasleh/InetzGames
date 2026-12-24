@@ -195,4 +195,44 @@
   <data name="ActionErrorNoAvailableCaptureTarget" xml:space="preserve">
     <value>Ma jiro xabbad ka soo horjeedda oo la qaban karo.</value>
   </data>
+  <data name="BlockedInstruction" xml:space="preserve"><value>Jare Oodan — {0} wuu xanniban yahay. Codso dhaqaaq ama is dhiib. Haddii aad weli xanniban tahay, mar kale codso.</value></data>
+  <data name="RequestOpening" xml:space="preserve"><value>Codso dhaqaaq</value></data>
+  <data name="OpeningMovement" xml:space="preserve"><value>{0}, samee hal dhaqaaq oo bannaan si aad jid u furto.</value></data>
+  <data name="OpeningDestination" xml:space="preserve"><value>{0}, dooro meesha aad xabbadda u rarayso si aad jid u furto.</value></data>
+  <data name="OpeningCapture" xml:space="preserve"><value>{0}, qabso xabbad ka soo horjeedda si aad u dhammaystirto furitaanka.</value></data>
+  <data name="Concede" xml:space="preserve"><value>Is dhiib</value></data>
+  <data name="ConcedeSeat" xml:space="preserve"><value>Yaa is dhiibaya? Dooro ciyaaryahanka aad tahay.</value></data>
+  <data name="ConcedeTitle" xml:space="preserve"><value>{0}, ma is dhiibaysaa?</value></data>
+  <data name="ConcedeMessage" xml:space="preserve"><value>Haddii {0} is dhiibo, {1} ayaa isla markiiba guulaysanaya.</value></data>
+  <data name="ConcedeCancel" xml:space="preserve"><value>Ka noqo</value></data>
+  <data name="OutcomeConcession" xml:space="preserve"><value>{0} ayaa is dhiibay.</value></data>
+  <data name="Mode" xml:space="preserve"><value>Nooca ciyaarta</value></data>
+  <data name="LocalMode" xml:space="preserve"><value>Laba ciyaaryahan oo wada jooga</value></data>
+  <data name="ComputerMode" xml:space="preserve"><value>La ciyaar kombiyuutarka</value></data>
+  <data name="Level" xml:space="preserve"><value>Heerka adkaanta</value></data>
+  <data name="Beginner" xml:space="preserve"><value>Bilow</value></data>
+  <data name="Intermediate" xml:space="preserve"><value>Dhexdhexaad</value></data>
+  <data name="Advanced" xml:space="preserve"><value>Sare</value></data>
+  <data name="YourPieces" xml:space="preserve"><value>Xabbadahaaga</value></data>
+  <data name="IvorySeat" xml:space="preserve"><value>◎ Caddaan</value></data>
+  <data name="RedSeat" xml:space="preserve"><value>⊙ Casaan</value></data>
+  <data name="You" xml:space="preserve"><value>Adiga</value></data>
+  <data name="Computer" xml:space="preserve"><value>Kombiyuutarka</value></data>
+  <data name="Thinking" xml:space="preserve"><value>Kombiyuutarku wuu fikirayaa…</value></data>
+  <data name="PlayingLevel" xml:space="preserve"><value>Kombiyuutarka · {0}</value></data>
+  <data name="RetryComputer" xml:space="preserve"><value>Ku celi wareegga kombiyuutarka</value></data>
+  <data name="ComputerFailed" xml:space="preserve"><value>Kombiyuutarku ma ciyaari karin. Mar kale isku day ama ciyaar cusub bilow.</value></data>
+  <data name="HumanWins" xml:space="preserve"><value>Waad guulaysatay!</value></data>
+  <data name="ComputerWins" xml:space="preserve"><value>Kombiyuutarka ayaa guulaystay.</value></data>
+  <data name="ComputerRequested" xml:space="preserve"><value>Jare Oodan — Kombiyuutarku wuxuu codsaday dhaqaaq. Samee hal dhaqaaq oo bannaan.</value></data>
+  <data name="ComputerBlocked" xml:space="preserve"><value>Jare Oodan — Kombiyuutarku wuu xanniban yahay.</value></data>
+  <data name="ComputerOpening" xml:space="preserve"><value>Kombiyuutarku wuxuu kuu furayaa jid.</value></data>
+  <data name="ComputerOpeningCapture" xml:space="preserve"><value>Kombiyuutarku wuxuu qabsanayaa xabbad si uu u dhammaystiro furitaanka.</value></data>
+  <data name="ComputerPlacement" xml:space="preserve"><value>Kombiyuutarku wuxuu dhigayaa xabbad</value></data>
+  <data name="ComputerInitial" xml:space="preserve"><value>Qabashada koowaad ee kombiyuutarka</value></data>
+  <data name="ComputerCapture" xml:space="preserve"><value>Qabashada kombiyuutarka ee saddex-xabbada</value></data>
+  <data name="ComputerMovement" xml:space="preserve"><value>Dhaqaaqa kombiyuutarka</value></data>
+  <data name="HumanConcedes" xml:space="preserve"><value>Waad is dhiibtay.</value></data>
+  <data name="HumanConfirm" xml:space="preserve"><value>Ma is dhiibaysaa?</value></data>
+  <data name="HumanConfirmMessage" xml:space="preserve"><value>Kombiyuutarka ayaa isla markiiba guulaysanaya.</value></data>
 </root>

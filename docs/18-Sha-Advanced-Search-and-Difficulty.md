@@ -294,13 +294,13 @@ initial-capture and Jare Oodan positions. With mobility and material weights
 isolated it checks both the optimal value and the selected branch. The
 placement and initial cases assert actual pruning and fewer visited edges.
 
-A future MAUI host should capture an immutable snapshot and session revision,
+The [Step 07D-2 host](20-Sha-Offline-Computer-Gameplay.md) uses Standard.
+Capture an immutable snapshot and session revision,
 schedule synchronous selection on a worker and cancel obsolete work. On the
 UI thread, discard results if cancellation was requested, the game changed
 or the seat is stale. Submit the single action through the engine and refresh
 from the accepted state. Recheck the seat for every pending capture. Never
 let a worker mutate the ViewModel. Do not equate cancellation with concession.
-Resolve decision-state taps, request controls, opening instructions and
-concession formatting before external play. No MAUI or device verification
-is part of this milestone. Draw, repetition and prolonged-game rules remain
+Discard even a valid fallback after cancellation. Desktop benchmarks
+do not predict phone latency. Draw, repetition and prolonged-game rules remain
 open.

@@ -1,5 +1,12 @@
 ﻿# Tijaabada Sha ee ciyaartoyda khibradda leh
 
+## La ciyaar kombiyuutarka / Computer play
+
+Heer kasta tijaabi. Midabka beddel. Yaa bilaabay? Goorma ayuu kombiyuutarku
+sameeyay dhaqaaq aadan filayn? Record level, seat, starter, position and
+expected reply. Distinguish weak strategy from an illegal move. Compare
+[requests and captures](20-Sha-Offline-Computer-Gameplay.md) from both sides.
+
 ## Sida loo tijaabiyo
 
 Laba qof ha ku wada ciyaaraan hal qalab. Ka dooro **Dejinta → Soomaali**,
@@ -73,8 +80,10 @@ D6 G1 E3 D2 D5 D3 A1 G4
 
 PlayerTwo removes G4, then PlayerOne removes C4. Both have 11 pieces.
 Ask what PlayerTwo should do now and record the answer before restarting.
-The engine now awaits a Jare Oodan decision. The prototype has no request
-or concession controls yet. Use the board for discussion. Record the actual
+Try [Request a Move and Concede](19-Sha-Jare-Oodan-Mobile-Integration.md).
+Ask whether the helper, capture choices and right to ask again are clear.
+Codso dhaqaaq. Haddii aad weli xanniban tahay, maxaad samayn lahayd?
+Try cancelling Is dhiib before confirming. Record the actual
 screen in the [runtime checklist](12-Sha-Offline-Prototype-Verification.md).
 After hearing each account, compare with [digital Option A](17-Sha-Jare-Oodan-and-Concession.md).
 

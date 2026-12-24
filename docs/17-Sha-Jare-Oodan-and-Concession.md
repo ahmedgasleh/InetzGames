@@ -226,19 +226,10 @@ under the same Option A transitions. It requests help, evaluates opening
 captures and retains all legal targets. There is no automatic concession.
 The benchmark above remains the original no-prefix comparison.
 
-**Before external testing of updated gameplay**, gate decision-state taps,
-provide Request a Move, explain opening movements and captures, and support
-concession formatting. Step 07C-3A does not change MAUI or verify devices.
-
-MAUI retains its existing two-human flow. CanInteractWithBoard currently
-checks completion and diagnostics, so the board can still accept taps at
-AwaitingDecision. Ordinary movement cannot progress there. A future UI must
-gate board input, localize the decision and Request a Move, confirm voluntary
-Concede with cancel, identify the helper and capture obligation, and show
-retry and resumption. The outcome formatter currently lacks Concession and
-would throw if supplied that result. Update it before exposing the action.
-The existing rematch uses Outcome.Winner. Verify both languages and both
-seats on Windows and Android. **Mobile runtime verification is pending.**
+[Step 07D-1](19-Sha-Jare-Oodan-Mobile-Integration.md) gates decision taps,
+routes requests and confirmed concessions, identifies the helper and formats
+all three win reasons. Verify both seats and languages on Windows and Android
+before external testing.
 
 A future authoritative server must bind actor to authenticated seat,
 serialize requests against a game revision, reject stale or duplicate

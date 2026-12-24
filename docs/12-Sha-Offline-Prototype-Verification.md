@@ -104,16 +104,19 @@ For each available target:
    native-speaker review rather than silently treating translation as
    approved.
 
-## Seed 31 and future Jare Oodan mobile verification
+## Seed 31 and Jare Oodan mobile verification
+
+Keep the earlier two-human results separate from the
+[computer runtime evidence](20-Sha-Offline-Computer-Gameplay.md#runtime-evidence).
+Windows Advanced placement was observed. Android computer play remains untested.
 
 Use the recorded legal action sequence in
 [Sha Engine Integration - Reproduced unresolved blocked state](09-Sha-Engine-Integration.md#reproduced-unresolved-blocked-state).
 After the final initial captures the engine awaits PlayerTwo's decision
-with 11 pieces. The old blocked diagnostic is retired. The existing app
-cannot submit a request or concession and may still show ordinary movement
-instructions. Do not report mobile support as verified.
+with 11 pieces. The old blocked diagnostic is retired. Also run the
+[owner replay and alternate branches](19-Sha-Jare-Oodan-Mobile-Integration.md).
 
-After a separately approved UI step, verify localized status, Request a Move,
+Verify localized status, Request a Move,
 opening player instructions, capture and repeat requests. Check voluntary
 concession confirmation and cancellation, retained counts, concession reason
 and winner-first Play Again. New Game must still abandon without a result.
@@ -129,17 +132,17 @@ Record any network prompts, stalls or unavailable controls and the last action.
 
 | Manual scenario | Windows | Android |
 | --- | --- | --- |
-| Launch and board rendering | Not run | Observed by owner |
+| Launch and board rendering | Launched, partial board visible in Somali | Observed by owner |
 | Home navigation, resizing or rotation and touch interaction | Not run | Not run |
-| Placement and initial captures | Not run | Not run |
-| Movement, recurring formation and capture | Not run | Not run |
+| Placement and initial captures | Observed 2/24 only, one each | Not run |
+| Movement, recurring formation and capture | Somali Player 2 formation capture prompt observed at 10 ivory and 11 red, recurrence unverified | Not run |
 | Blocked three, PlayerOne win, reason and Play Again visibility | Not run | Observed by owner |
 | Other outcomes and final board input lock | Not run | Not run |
 | Winner starts rematch after PlayerOne win | Not run | Not run |
 | Winner starts rematch after PlayerTwo win | Not run | Not run |
 | Restart cancellation and confirmation | Not run | Not run |
-| Seed 31 status, request, opening and retry | UI pending | UI pending |
-| Concession, reason and winner-first rematch | UI pending | UI pending |
+| Seed 31 status, request, opening and retry | Not run | Not run |
+| Concession, reason and winner-first rematch | Not run | Not run |
 | Active and completed game language switching | Not run | Not run |
 | Language preference after relaunch | Not run | Not run |
 | Offline operation | Not run | Not run |

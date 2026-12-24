@@ -181,3 +181,17 @@ across iterations, preserve only complete results and fall back to the first
 validated proposal. Only confirmed terminal results receive extreme scores.
 Path repetition has no effect on game rules. Keep the existing policies
 independent of [search configuration and difficulty labels](18-Sha-Advanced-Search-and-Difficulty.md).
+
+## DEC-016 - Confirm the conceding seat on shared devices
+
+Either human may concede after placement. Ask who is acting and name the
+winner before submission. Reject stale confirmations by state identity.
+Only the engine grants an opening or determines a result. Link the portable
+ViewModel and resources into Sha tests, keeping MAUI colors in a partial class.
+See [Step 07D-1](19-Sha-Jare-Oodan-Mobile-Integration.md).
+
+## DEC-017 - Serialize offline computer proposals
+
+Use one opponent per game. Serialize selection even if a cancelled worker
+returns late. Only the UI context can submit a proposal against the same
+session, state and seat. See the [session lifecycle](20-Sha-Offline-Computer-Gameplay.md).

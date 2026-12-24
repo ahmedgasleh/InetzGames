@@ -184,6 +184,15 @@ Leave unresolved positions unchanged.
 
 ## Responding to a blocked turn
 
+In [computer mode](20-Sha-Offline-Computer-Gameplay.md), check CurrentPlayer
+after every action, including initial and opening captures. A blocked
+computer submits its own request. Human input cannot supply computer actions.
+
+The [local implementation](19-Sha-Jare-Oodan-Mobile-Integration.md) passes
+BlockedPlayer to RequestOpening and the explicitly confirmed seat to Concede.
+On success replace the state, clear selection and refresh the bindings.
+On rejection preserve state and translate the returned ShaActionError.
+
 Check state.JareOodan before the ordinary phase prompt. AwaitingDecision
 keeps the blocked seat current. A valid request grants OpeningMovement.
 Apply the returned state directly. OpeningCapture uses normal CapturePiece.

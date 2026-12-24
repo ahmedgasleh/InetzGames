@@ -25,7 +25,8 @@ Somali-speaking communities.
 - **Domino** - two-player game; planned.
 
 The catalogue describes product scope; the Sha implementation status is
-summarized below. Home opens local two-player Sha via Play Sha. Debug builds
+summarized below. Play Sha offers two local players or
+[offline computer play](docs/20-Sha-Offline-Computer-Gameplay.md). Debug builds
 also offer a separate read-only board preview.
 Its Settings page lets users choose Somali or English; the selection is
 persisted locally and can be changed without restarting an active Sha game.
@@ -38,8 +39,7 @@ remains pending. The Sha library provides Basic, Strategic and
 opponents. The corner policy is an alternative playing style. Strategic won
 more games in their paired comparison. Step 07C-3B adds
 [bounded Advanced search and provisional difficulty mapping](docs/18-Sha-Advanced-Search-and-Difficulty.md).
-The long competitions are opt-in. Mobile gameplay remains local and
-human-controlled. Resolve the [mobile release blockers](docs/17-Sha-Jare-Oodan-and-Concession.md#host-boundaries-and-remaining-questions)
+The long competitions are opt-in. Complete the [mobile replay checks](docs/19-Sha-Jare-Oodan-Mobile-Integration.md)
 before distributing updated gameplay to external testers.
 
 ## Solution structure
@@ -60,7 +60,7 @@ execution, turn transitions, confirmed losing-condition evaluation, and
 [Jare Oodan and voluntary concession](docs/17-Sha-Jare-Oodan-and-Concession.md).
 After a request the opponent gives one opening turn, including any earned
 capture. The engine and computer opponents support this flow. The MAUI
-prototype still needs request, concession and opening controls. Phase 06
+prototype now supports requests, opening turns and confirmed concession. Phase 06
 and mobile verification remain pending. There is no online multiplayer,
 authentication, wallet, payment flow, or game-state persistence layer. The Sha
 test project also references the Sha library. The mobile app stores only the

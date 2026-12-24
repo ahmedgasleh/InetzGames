@@ -195,4 +195,44 @@
   <data name="ActionErrorNoAvailableCaptureTarget" xml:space="preserve">
     <value>No opposing piece is available to capture.</value>
   </data>
+  <data name="BlockedInstruction" xml:space="preserve"><value>Jare Oodan — {0} is blocked. Request a move or concede. If still blocked, you may ask again.</value></data>
+  <data name="RequestOpening" xml:space="preserve"><value>Request a Move</value></data>
+  <data name="OpeningMovement" xml:space="preserve"><value>{0}, make one legal move to help open the board.</value></data>
+  <data name="OpeningDestination" xml:space="preserve"><value>{0}, choose a destination for the opening move.</value></data>
+  <data name="OpeningCapture" xml:space="preserve"><value>{0}, capture an opposing piece to finish the opening turn.</value></data>
+  <data name="Concede" xml:space="preserve"><value>Concede</value></data>
+  <data name="ConcedeSeat" xml:space="preserve"><value>Who is conceding? Choose your own seat.</value></data>
+  <data name="ConcedeTitle" xml:space="preserve"><value>{0}, concede?</value></data>
+  <data name="ConcedeMessage" xml:space="preserve"><value>If {0} concedes, {1} wins immediately.</value></data>
+  <data name="ConcedeCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="OutcomeConcession" xml:space="preserve"><value>{0} conceded.</value></data>
+  <data name="Mode" xml:space="preserve"><value>Game mode</value></data>
+  <data name="LocalMode" xml:space="preserve"><value>Local two-player</value></data>
+  <data name="ComputerMode" xml:space="preserve"><value>Play against computer</value></data>
+  <data name="Level" xml:space="preserve"><value>Difficulty</value></data>
+  <data name="Beginner" xml:space="preserve"><value>Beginner</value></data>
+  <data name="Intermediate" xml:space="preserve"><value>Intermediate</value></data>
+  <data name="Advanced" xml:space="preserve"><value>Advanced</value></data>
+  <data name="YourPieces" xml:space="preserve"><value>Your pieces</value></data>
+  <data name="IvorySeat" xml:space="preserve"><value>◎ Ivory</value></data>
+  <data name="RedSeat" xml:space="preserve"><value>⊙ Red</value></data>
+  <data name="You" xml:space="preserve"><value>You</value></data>
+  <data name="Computer" xml:space="preserve"><value>Computer</value></data>
+  <data name="Thinking" xml:space="preserve"><value>Computer is thinking…</value></data>
+  <data name="PlayingLevel" xml:space="preserve"><value>Computer · {0}</value></data>
+  <data name="RetryComputer" xml:space="preserve"><value>Retry computer turn</value></data>
+  <data name="ComputerFailed" xml:space="preserve"><value>The computer could not play. Retry or start a new game.</value></data>
+  <data name="HumanWins" xml:space="preserve"><value>You win!</value></data>
+  <data name="ComputerWins" xml:space="preserve"><value>Computer wins.</value></data>
+  <data name="ComputerRequested" xml:space="preserve"><value>Jare Oodan — Computer requested a move. Make one legal move.</value></data>
+  <data name="ComputerBlocked" xml:space="preserve"><value>Jare Oodan — Computer is blocked.</value></data>
+  <data name="ComputerOpening" xml:space="preserve"><value>Computer is making an opening move.</value></data>
+  <data name="ComputerOpeningCapture" xml:space="preserve"><value>Computer is capturing to finish its opening turn.</value></data>
+  <data name="ComputerPlacement" xml:space="preserve"><value>Computer placement</value></data>
+  <data name="ComputerInitial" xml:space="preserve"><value>Computer initial capture</value></data>
+  <data name="ComputerCapture" xml:space="preserve"><value>Computer formation capture</value></data>
+  <data name="ComputerMovement" xml:space="preserve"><value>Computer movement</value></data>
+  <data name="HumanConcedes" xml:space="preserve"><value>You conceded.</value></data>
+  <data name="HumanConfirm" xml:space="preserve"><value>Concede your game?</value></data>
+  <data name="HumanConfirmMessage" xml:space="preserve"><value>The computer will win immediately.</value></data>
 </root>

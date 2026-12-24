@@ -7,12 +7,10 @@ using INetz.Games.Sha.Engine;
 using INetz.Games.Sha.Enums;
 using INetz.Games.Sha.Models;
 using INetz.Games.Sha.Results;
-using INetz.Games.Mobile.Games.Sha.Models;
-using Microsoft.Maui.Graphics;
 
 namespace INetz.Games.Mobile.Games.Sha.ViewModels;
 
-public sealed class ShaGameViewModel : INotifyPropertyChanged
+public sealed partial class ShaGameViewModel : INotifyPropertyChanged
 {
     private readonly ShaGameEngine _engine = new();
     private ShaGameState? _gameState;
@@ -78,7 +76,53 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
     public bool CanInteractWithBoard =>
         _gameState is not null
         && !_gameState.Outcome.IsCompleted
+        && !ComputerTurn && !_paused && !_disposed
+        && !AwaitingDecision
         && CurrentDiagnostic is null;
+
+    public bool AwaitingDecision => _gameState?.JareOodan == ShaJareOodanStatus.AwaitingDecision;
+
+    public bool CanConcede => HasActiveGame && !IsPlacementPhase;
+
+    public string RequestLabel => ShaGameLabels.Get("RequestOpening");
+
+    public string ConcedeLabel => ShaGameLabels.Get("Concede");
+
+    public void RequestOpening()
+    {
+        if (CanRequest && _gameState is { JareOodan: ShaJareOodanStatus.AwaitingDecision,
+                            BlockedPlayer: ShaPlayerId blocked } state)
+        {
+            ApplyAction(_engine.RequestOpening(state, new ShaRequestOpeningAction(blocked)));
+        }
+    }
+
+    private bool _confirming;
+
+    public async Task ConfirmConcessionAsync(Func<Task<ShaPlayerId?>> confirmSeat)
+    {
+        if (_confirming || !CanConcede || _gameState is not { } state)
+        {
+            return;
+        }
+
+        _confirming = true;
+        Pause();
+        var generation = _generation;
+        try
+        {
+            if (await confirmSeat() is ShaPlayerId seat && generation == _generation &&
+                (!AgainstComputer || seat == HumanSeat) && ReferenceEquals(state, _gameState))
+            {
+                ApplyAction(_engine.Concede(state, new ShaConcedeAction(seat)));
+            }
+        }
+        finally
+        {
+            _confirming = false;
+            if (generation == _generation) Resume();
+        }
+    }
 
     public bool IsBoardInputTransparent => !CanInteractWithBoard;
 
@@ -90,17 +134,13 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
         ? string.Empty
         : ShaGameLabels.Get(_actionFeedbackResourceKey);
 
-    public string PlayerOneLabel => ShaGameLabels.PlayerName(ShaPlayerId.PlayerOne);
+    public string PlayerOneLabel => PlayerName(ShaPlayerId.PlayerOne);
 
-    public string PlayerTwoLabel => ShaGameLabels.PlayerName(ShaPlayerId.PlayerTwo);
+    public string PlayerTwoLabel => PlayerName(ShaPlayerId.PlayerTwo);
 
     public string PlayerOnePieceSymbol => "◎";
 
     public string PlayerTwoPieceSymbol => "⊙";
-
-    public Color PlayerOnePieceColor => ShaBoardTheme.Default.PlayerOnePiece;
-
-    public Color PlayerTwoPieceColor => ShaBoardTheme.Default.PlayerTwoPiece;
 
     public string PlayerOneSymbolDescription => ShaGameLabels.Get("PlayerOneSymbolDescription");
 
@@ -156,7 +196,7 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
 
     public string StartingPlayerText =>
         _selectedStartingPlayer is ShaPlayerId startingPlayer
-            ? ShaGameLabels.Format("StartingPlayerText", ShaGameLabels.PlayerName(startingPlayer))
+            ? ShaGameLabels.Format("StartingPlayerText", PlayerName(startingPlayer))
             : ShaGameLabels.Get("ChooseStarterPrompt");
 
     public string StartGameButtonText =>
@@ -172,7 +212,7 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
             ? string.Empty
             : ShaGameLabels.Format(
                 "CurrentPlayerText",
-                ShaGameLabels.PlayerName(_gameState.CurrentPlayer));
+                PlayerName(_gameState.CurrentPlayer));
 
     public string PhaseInstruction
     {
@@ -183,7 +223,40 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
                 return ShaGameLabels.Get("ChooseStarterPrompt");
             }
 
-            var playerName = ShaGameLabels.PlayerName(_gameState.CurrentPlayer);
+            var playerName = PlayerName(_gameState.CurrentPlayer);
+            if (CurrentDiagnostic.HasValue)
+            {
+                return DiagnosticMessage;
+            }
+
+            if (ComputerTurn)
+                return ShaGameLabels.Get(_gameState.JareOodan switch
+                {
+                    ShaJareOodanStatus.AwaitingDecision => "ComputerBlocked",
+                    ShaJareOodanStatus.OpeningMovement => "ComputerOpening",
+                    ShaJareOodanStatus.OpeningCapture => "ComputerOpeningCapture",
+                    _ => _gameState.Phase switch
+                    {
+                        ShaGamePhase.Placement => "ComputerPlacement",
+                        ShaGamePhase.InitialCapture => "ComputerInitial",
+                        ShaGamePhase.PendingCapture => "ComputerCapture",
+                        _ => "ComputerMovement"
+                    }
+                });
+
+            switch (_gameState.JareOodan)
+            {
+                case ShaJareOodanStatus.AwaitingDecision:
+                    return ShaGameLabels.Format("BlockedInstruction", playerName);
+                case ShaJareOodanStatus.OpeningMovement:
+                    if (AgainstComputer && !ComputerTurn && !_selectedPosition.HasValue)
+                        return ShaGameLabels.Get("ComputerRequested");
+                    return ShaGameLabels.Format(_selectedPosition.HasValue
+                        ? "OpeningDestination" : "OpeningMovement", playerName);
+                case ShaJareOodanStatus.OpeningCapture:
+                    return ShaGameLabels.Format("OpeningCapture", playerName);
+            }
+
             return _gameState.Phase switch
             {
                 ShaGamePhase.Placement =>
@@ -219,9 +292,12 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
 
             var winner = _gameState.Outcome.Winner
                 ?? throw new InvalidOperationException("A completed Sha game must have a winner.");
+            if (AgainstComputer)
+                return ShaGameLabels.Get(winner == HumanSeat ? "HumanWins" : "ComputerWins");
+
             return ShaGameLabels.Format(
                 "WinnerAnnouncement",
-                ShaGameLabels.PlayerName(winner));
+                PlayerName(winner));
         }
     }
 
@@ -236,8 +312,12 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
 
             var loser = _gameState.Outcome.Loser
                 ?? throw new InvalidOperationException("A completed Sha game must have a loser.");
+            if (AgainstComputer && _gameState.Outcome.Reason == ShaGameOutcomeReason.Concession)
+                return ShaGameLabels.Get("HumanConcedes");
+
             var resourceName = _gameState.Outcome.Reason switch
             {
+                ShaGameOutcomeReason.Concession => "OutcomeConcession",
                 ShaGameOutcomeReason.FewerThanThreePieces =>
                     "OutcomeFewerThanThreePieces",
                 ShaGameOutcomeReason.ThreePiecesAndNoLegalMove =>
@@ -246,7 +326,7 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
                     "A completed Sha game must have a supported outcome reason.")
             };
 
-            return ShaGameLabels.Format(resourceName, ShaGameLabels.PlayerName(loser));
+            return ShaGameLabels.Format(resourceName, PlayerName(loser));
         }
     }
 
@@ -295,6 +375,9 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
             return false;
         }
 
+        InvalidateWork();
+        SelectionFailed = false;
+        _opponent = null;
         _gameState = null;
         _selectedStartingPlayer = null;
         _selectedPosition = null;
@@ -343,6 +426,9 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
 
     private void CreateNewGame(ShaPlayerId startingPlayer, string? feedbackResourceKey)
     {
+        InvalidateWork();
+        SelectionFailed = false;
+        _opponent = AgainstComputer ? CreateOpponent(Difficulty) : null;
         _gameState = ShaGameState.CreateNew(startingPlayer);
         _selectedPosition = null;
         SetActionFeedback(feedbackResourceKey);
@@ -472,6 +558,7 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
             return;
         }
 
+        SelectionFailed = false;
         _gameState = result.State;
         _selectedPosition = null;
         SetActionFeedback(null);
@@ -493,6 +580,11 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
 
     public void RefreshLocalizedText()
     {
+        OnPropertyChanged(nameof(DifficultyText));
+        OnPropertyChanged(nameof(ThinkingText));
+        OnPropertyChanged(nameof(RetryText));
+        OnPropertyChanged(nameof(RequestLabel));
+        OnPropertyChanged(nameof(ConcedeLabel));
         OnPropertyChanged(nameof(PlayerOneLabel));
         OnPropertyChanged(nameof(PlayerTwoLabel));
         OnPropertyChanged(nameof(PlayerOneSymbolDescription));
@@ -531,6 +623,8 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
 
     private void NotifyGameStateChanged()
     {
+        OnPropertyChanged(nameof(AwaitingDecision));
+        OnPropertyChanged(nameof(CanConcede));
         OnPropertyChanged(nameof(GameState));
         OnPropertyChanged(nameof(BoardState));
         OnPropertyChanged(nameof(HasGame));
@@ -565,6 +659,8 @@ public sealed class ShaGameViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(StartGameButtonText));
         OnPropertyChanged(nameof(LegalMovementDestinations));
         OnPropertyChanged(nameof(SelectedPosition));
+        NotifyComputer();
+        ScheduleComputer();
     }
 
     private void OnPropertyChanged([CallerMemberName] string? propertyName = null)

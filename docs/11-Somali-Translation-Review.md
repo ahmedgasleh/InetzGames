@@ -110,3 +110,17 @@ do not establish translation quality.
 - Confirm accessibility descriptions are understandable when read aloud.
 - Replace wording only after product-owner/native-speaker agreement; retain
   matching format placeholders in both resource files.
+
+## Step 07D-1 provisional terminology
+
+For Step 07D-2 check “Adiga” and “Kombiyuutarka” against both colors.
+Compare “Bilow”, “Dhexdhexaad” and “Sare” with player expectations.
+Review “Kombiyuutarku wuu fikirayaa…” and the distinction between requests
+and captures in the [computer checks](20-Sha-Offline-Computer-Gameplay.md).
+
+Review all eleven new strings in the [local replay](19-Sha-Jare-Oodan-Mobile-Integration.md).
+Check whether “Codso dhaqaaq” clearly asks the other player for a move,
+“jid u furto” conveys assistance and “mar kale codso” allows a repeat.
+Confirm “Is dhiib” ends the game, “Ka noqo” cancels the dialog and
+“{0} ayaa is dhiibay” identifies the losing seat. In ConcedeMessage,
+{0} concedes and {1} wins. Check both seat orders with a native Sha player.

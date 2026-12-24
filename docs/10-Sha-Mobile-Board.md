@@ -266,6 +266,17 @@ project in Visual Studio, select the Local Machine/Windows target, and start
 debugging. In VS Code, select `INetz.Games.Mobile` using the .NET MAUI
 extension's startup-project status bar or command-palette command, select the
 Windows target, and launch the app. Then execute the manual checklist above.
-There is no MAUI UI test project in the existing solution, so language
-switching and gameplay-presentation checks are documented manual tests, not
-automated UI tests.
+## Step 07D-1 local controls
+
+In [computer setup](20-Sha-Offline-Computer-Gameplay.md) select the level,
+piece marker and starter. The board appears on start. The same renderer
+shows both modes. During selection the status identifies the computer phase
+and the board ignores taps. Settings and New Game remain available.
+
+Starter buttons disappear during play. Request a Move appears under the
+blocked prompt. Concede shares the wrapping footer with Settings and New
+Game after placement. The page scrolls when the player panels, prompts,
+250-unit minimum board height and controls exceed the viewport. Board
+drawing and hit testing are unchanged. The ViewModel also ignores blocked
+taps if an event reaches it. Native interaction and layout still need the
+[device replay](19-Sha-Jare-Oodan-Mobile-Integration.md).

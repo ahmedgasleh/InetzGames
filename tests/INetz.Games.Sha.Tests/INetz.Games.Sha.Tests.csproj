@@ -22,4 +22,12 @@
     <ProjectReference Include="..\..\src\INetz.Games.Sha\INetz.Games.Sha.csproj" />
   </ItemGroup>
 
+  <!-- Test production presentation logic without loading MAUI. -->
+  <ItemGroup>
+    <Compile Include="../../src/INetz.Games.Mobile/Games/Sha/ViewModels/ShaGameViewModel.Computer.cs" Link="Mobile/ShaGameViewModel.Computer.cs" />
+    <Compile Include="../../src/INetz.Games.Mobile/Games/Sha/ViewModels/ShaGameViewModel.cs" Link="Mobile/ShaGameViewModel.cs" />
+    <Compile Include="../../src/INetz.Games.Mobile/Games/Sha/Views/ShaGameLabels.cs" Link="Mobile/ShaGameLabels.cs" />
+    <EmbeddedResource Include="../../src/INetz.Games.Mobile/Resources/Strings/ShaBoardPreviewResources*.resx"
+                      LogicalName="INetz.Games.Mobile.Resources.Strings.%(Filename).resources" />
+  </ItemGroup>
 </Project>

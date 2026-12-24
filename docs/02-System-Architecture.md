@@ -75,6 +75,8 @@ fewer than three pieces, and exactly three pieces with no legal move. Shared
 game contracts or abstractions belong outside presentation and infrastructure
 details. The MAUI gameplay page forwards board input to a presentation
 ViewModel, which owns the current immutable snapshot and invokes the engine.
+In [offline computer mode](20-Sha-Offline-Computer-Gameplay.md) a worker
+proposes one action. The UI context checks generation, snapshot and seat.
 The board view reports playable positions and renders state, selection, and
 optional legal destinations; it contains no gameplay rules. The ASP.NET Core
 backend hosts server-side application capabilities and remains the authority
