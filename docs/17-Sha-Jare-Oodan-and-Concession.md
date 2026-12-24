@@ -98,7 +98,10 @@ all gameplay actions with GameCompleted.
 
 The completed state keeps the same board, both player allocations, starter
 and initial entitlement history. The loser is current, the pending capture
-and opening context clear, and the opponent wins. No piece disappears.
+and opening context clear, and the opponent wins. All occupants remain in
+the engine snapshot. Only the [mobile display](19-Sha-Jare-Oodan-Mobile-Integration.md#traditional-surrender)
+shows the conceding player collecting their remaining pieces. Match history,
+statistics and future authoritative hosts must use the original snapshot.
 Use ShaGameState.CreateNew with the accepted Outcome.Winner, just as the
 existing winner-first rematch does. Restart, New Game, abandonment, exit,
 silence, disconnect and timeout never submit concession.

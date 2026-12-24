@@ -60,6 +60,7 @@
   <data name="GameCompleteStatus" xml:space="preserve">
     <value>Ciyaartu way dhammaatay</value>
   </data>
+  <data name="PiecesSurrendered" xml:space="preserve"><value>Xabbadaha la ururiyey markii la is dhiibay: {0}</value></data>
   <data name="PiecesOnBoard" xml:space="preserve">
     <value>Loox saaran: {0}</value>
   </data>

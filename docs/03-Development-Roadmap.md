@@ -133,6 +133,9 @@ and request confirmation before encoding them.
    **Step 07D-1 (approved).** Verify
    [local Jare Oodan and concession](19-Sha-Jare-Oodan-Mobile-Integration.md)
    on both platforms before external testing.
+   **Step 07D-1A (awaiting review).** Show traditional collection of the
+   conceding player's pieces. Verify the [display and rematch](19-Sha-Jare-Oodan-Mobile-Integration.md#traditional-surrender)
+   in both languages while preserving the recorded position.
    **Step 07D-2 (awaiting review).** Exercise [offline computer games](20-Sha-Offline-Computer-Gameplay.md)
    at all three levels, including navigation during search and Android performance.
 20. **Resolve remaining Sha requirements.** Seek expert/product-owner

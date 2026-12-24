@@ -36,6 +36,11 @@ Everything below is a proposal for separate review.
 
 ## Presentation boundary
 
+The product owner explained that collecting all one's remaining pieces is
+a traditional declaration of surrender. Step 07D-1A depicts that gesture
+immediately after confirmed Is Dhiib. A future reviewed concession poem
+could accompany the event. No verse or audio is included.
+
 A future presentation component could observe already established game events,
 choose a reviewed entry for the event and language, and offer an optional
 reviewed response. A [Jare Oodan decision](17-Sha-Jare-Oodan-and-Concession.md), opening request,

@@ -95,7 +95,7 @@
                                MinimumHeightRequest="250"
                                IsVisible="{Binding HasGame}"
                                Grid.Row="2"
-                               BoardState="{Binding BoardState}"
+                               BoardState="{Binding DisplayBoard}"
                                SelectedPosition="{Binding SelectedPosition}"
                                LegalDestinationPositions="{Binding LegalMovementDestinations}"
                                InputTransparent="{Binding IsBoardInputTransparent}"

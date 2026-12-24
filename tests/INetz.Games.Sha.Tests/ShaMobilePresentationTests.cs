@@ -3,6 +3,7 @@ using INetz.Games.Mobile.Games.Sha.ViewModels;
 using INetz.Games.Mobile.Games.Sha.Views;
 using INetz.Games.Sha.Board;
 using INetz.Games.Sha.Enums;
+using INetz.Games.Sha.Models;
 using INetz.Games.Sha.Results;
 using static INetz.Games.Sha.Enums.ShaPlayerId;
 
@@ -110,6 +111,58 @@ public class ShaMobilePresentationTests
         Assert.Equal(seat.Opponent(), vm.GameState!.CurrentPlayer);
         Assert.Equal(ShaJareOodanStatus.None, vm.GameState.JareOodan);
         Assert.All(vm.GameState.Players, p => Assert.Equal(12, p.PiecesNotYetPlaced));
+    }
+
+    [Fact]
+    public async Task TraditionalSurrenderCollectsOnlyTheLosersRemainingPieces()
+    {
+        foreach (var seat in new[] { PlayerOne, PlayerTwo })
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en");
+            using var vm = Blocked();
+            var before = vm.GameState!;
+            await vm.ConfirmConcessionAsync(() => Task.FromResult<ShaPlayerId?>(null));
+            Assert.Same(before.Board, vm.DisplayBoard);
+            await vm.ConfirmConcessionAsync(() => Task.FromResult<ShaPlayerId?>(seat));
+            var final = vm.GameState!;
+            Assert.Same(before.Board, final.Board);
+            Assert.Equal(ShaGameOutcomeReason.Concession, final.Outcome.Reason);
+            Assert.Equal(seat.Opponent(), final.Outcome.Winner);
+            Assert.All(before.Players, player => Assert.Equal(player.CapturedPieceCount,
+                final.GetPlayer(player.PlayerId).CapturedPieceCount));
+            var display = vm.DisplayBoard;
+            foreach (var cell in ShaBoardDefinition.PlayablePositions)
+            {
+                var occupant = before.Board.GetOccupant(cell);
+                Assert.Equal(occupant == seat ? null : occupant, display.GetOccupant(cell));
+            }
+            string CountLabel() => seat == PlayerOne ? vm.PlayerOnePiecesOnBoardText : vm.PlayerTwoPiecesOnBoardText;
+            var english = CountLabel();
+            Assert.Equal(ShaGameLabels.Format("PiecesSurrendered", 11), english);
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("so");
+            vm.RefreshLocalizedText();
+            Assert.NotEqual(english, CountLabel());
+            Assert.Equal(ShaGameLabels.Format("PiecesSurrendered", 11), CountLabel());
+            Tap(vm, "E5 E4");
+            Assert.Same(final, vm.GameState);
+            Assert.Empty(vm.DisplayBoard.GetOccupiedPositions(seat));
+            Assert.True(vm.StartRematch());
+            Assert.Equal(seat.Opponent(), vm.GameState!.CurrentPlayer);
+            Assert.Same(vm.BoardState, vm.DisplayBoard);
+            Assert.All(vm.GameState.Players, p => Assert.Equal(12, p.PiecesNotYetPlaced));
+            Assert.Equal(ShaGameLabels.Format("PiecesOnBoard", 0), CountLabel());
+            Assert.Equal("so", CultureInfo.CurrentUICulture.Name);
+        }
+    }
+
+    [Theory]
+    [InlineData(ShaGameOutcomeReason.FewerThanThreePieces)]
+    [InlineData(ShaGameOutcomeReason.ThreePiecesAndNoLegalMove)]
+    public void OrdinaryOutcomesKeepBothColors(ShaGameOutcomeReason reason)
+    {
+        using var vm = Blocked();
+        var outcome = ShaGameOutcome.CreateCompleted(PlayerOne, reason);
+        Assert.Same(vm.BoardState, ShaGameViewModel.BoardForDisplay(vm.BoardState, outcome));
     }
 
     [Fact]

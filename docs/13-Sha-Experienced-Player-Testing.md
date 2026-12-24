@@ -81,6 +81,9 @@ D6 G1 E3 D2 D5 D3 A1 G4
 PlayerTwo removes G4, then PlayerOne removes C4. Both have 11 pieces.
 Ask what PlayerTwo should do now and record the answer before restarting.
 Try [Request a Move and Concede](19-Sha-Jare-Oodan-Mobile-Integration.md).
+Marka aad is dhiibto, ma caadi baa inaad ururiso xabbadahaaga haray?
+Can you tell which pieces were collected on surrender and which were
+captured earlier? Check both colors and suggest clearer Somali wording.
 Ask whether the helper, capture choices and right to ask again are clear.
 Codso dhaqaaq. Haddii aad weli xanniban tahay, maxaad samayn lahayd?
 Try cancelling Is dhiib before confirming. Record the actual

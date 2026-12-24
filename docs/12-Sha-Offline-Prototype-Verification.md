@@ -104,6 +104,16 @@ For each available target:
    native-speaker review rather than silently treating translation as
    approved.
 
+## Step 07D-1A · Is Dhiib
+
+Use the [11 versus 11 replay](19-Sha-Jare-Oodan-Mobile-Integration.md#windows-and-android-replay).
+Record both colors' positions and capture counts. Cancel and compare.
+Confirm once for each seat in separate games. Check that all 11 surrendered
+pieces disappear, the other 11 stay put and each capture count stays at one.
+Try tapping, switch languages, then check Play Again clears the surrender
+label, restores 12 each and starts the winner. Compare both ordinary wins.
+Record device evidence separately from automated ViewModel results.
+
 ## Seed 31 and Jare Oodan mobile verification
 
 Keep the earlier two-human results separate from the

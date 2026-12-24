@@ -17,7 +17,7 @@ the same engine actions without the shared-device seat dialog.
 | OpeningMovement | The helper makes one MovePiece action. Assistance remains optional. No successful-opening filter. |
 | OpeningCapture | The helper chooses any engine-legal capture. Wait for CapturePiece before returning control. |
 | Targetless capture diagnostic | Show the diagnostic and lock the board. No automatic result. |
-| Completed | Keep board and counts, announce winner and reason, disable play and offer Play Again. |
+| Completed | Announce winner and reason, disable play and offer Play Again. Only concession changes the displayed pieces. |
 
 An accepted action clears selection. Rejected actions keep state and show
 localized feedback. A request leaves pieces untouched. Follow the resulting
@@ -28,6 +28,16 @@ During active post-placement play either seat can choose Concede, select
 their own name and confirm the named opponent's victory. Dismiss either
 dialog to keep the game. Only one prompt chain can run. A changed state
 invalidates the reply. New Game separately confirms abandonment without a win.
+
+## Traditional surrender
+
+The product owner described collecting one's remaining pieces to declare
+surrender. After the engine confirms concession, DisplayBoard immediately
+shows only the winner's original positions. GameState.Board and BoardState
+retain both colors. The losing panel reports the collected count separately
+from captures. Cancelling keeps the original view. Ordinary wins show both
+colors. Play Again derives its display from the new position, with no
+animation or delayed cleanup.
 
 ## Windows and Android replay
 

@@ -131,6 +131,10 @@ engine determines the outcome.
 
 ## Step 07C-2 digital rules
 
+The product owner explained that a player traditionally declares surrender
+by collecting all their remaining pieces. The app depicts this gesture
+after confirmed Is Dhiib. It awards no captures and changes no engine rule.
+
 The product owner approved [Option A, J01–J10](17-Sha-Jare-Oodan-and-Concession.md).
 At a normal movement boundary a blocked player with more than three pieces
 may request a move or concede. A request requires one opponent movement and

@@ -25,6 +25,18 @@ public sealed partial class ShaGameViewModel : INotifyPropertyChanged
 
     public ShaBoardState BoardState => _gameState?.Board ?? ShaBoardState.Empty;
 
+    // The traditional collection of pieces affects only the board sent to the renderer.
+    public ShaBoardState DisplayBoard => BoardForDisplay(BoardState, _gameState?.Outcome);
+
+    internal static ShaBoardState BoardForDisplay(ShaBoardState board, ShaGameOutcome? outcome)
+    {
+        if (outcome is not { Reason: ShaGameOutcomeReason.Concession, Winner: ShaPlayerId winner })
+            return board;
+
+        return new ShaBoardState(board.GetOccupiedPositions(winner)
+            .Select(position => KeyValuePair.Create(position, winner)));
+    }
+
     public ShaPlayerId? SelectedStartingPlayer => _selectedStartingPlayer;
 
     public ShaPosition? SelectedPosition => _selectedPosition;
@@ -501,7 +513,8 @@ public sealed partial class ShaGameViewModel : INotifyPropertyChanged
         return _gameState is null
             ? string.Empty
             : ShaGameLabels.Format(
-                "PiecesOnBoard",
+                _gameState.Outcome.Reason == ShaGameOutcomeReason.Concession
+                    && _gameState.Outcome.Loser == playerId ? "PiecesSurrendered" : "PiecesOnBoard",
                 _gameState.GetPlayer(playerId).PiecesOnBoard);
     }
 
@@ -627,6 +640,7 @@ public sealed partial class ShaGameViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(CanConcede));
         OnPropertyChanged(nameof(GameState));
         OnPropertyChanged(nameof(BoardState));
+        OnPropertyChanged(nameof(DisplayBoard));
         OnPropertyChanged(nameof(HasGame));
         OnPropertyChanged(nameof(HasActiveGame));
         OnPropertyChanged(nameof(IsGameCompleted));
