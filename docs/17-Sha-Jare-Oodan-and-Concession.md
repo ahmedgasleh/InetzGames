@@ -214,6 +214,13 @@ checks. Times in milliseconds vary with workload. No device timing is implied.
 
 ## Host boundaries and remaining questions
 
+The [Step 07C-3B search](18-Sha-Advanced-Search-and-Difficulty.md) spends
+nodes on requests and earned captures. Each opening movement and any capture
+cost one turn together. A repeated block after an opening carries a finite
+search preference against the helper. All opening movements and capture
+targets remain legal. The engine alone decides whether the next position
+requires another request, resumes play or confirms a loss.
+
 Step 07C-3A adds [CornerAware](14-Sha-Computer-Opponent.md#step-07c-3a-corner-aware-policy)
 under the same Option A transitions. It requests help, evaluates opening
 captures and retains all legal targets. There is no automatic concession.

@@ -125,10 +125,12 @@ and request confirmation before encoding them.
    [Option A](17-Sha-Jare-Oodan-and-Concession.md) in the engine and both
    opponents. Mobile integration and runtime verification remain future
    work. Phase 06 remains pending.
-   **Step 07C-3A (implemented, awaiting review).** Add the
+   **Step 07C-3A (approved).** Add the
    [corner-aware policy and comparisons](14-Sha-Computer-Opponent.md#step-07c-3a-corner-aware-policy).
-   Reserve recursive search and alpha-beta pruning for separately approved
-   Step 07C-3B. Phase 06 remains pending. Resolve the four mobile integration
+   **Step 07C-3B (implemented, awaiting review).** Add
+   [bounded alpha-beta search](18-Sha-Advanced-Search-and-Difficulty.md)
+   and provisional engine-level difficulty selection. Phase 06 remains
+   pending. Validate device budgets and resolve the four mobile integration
    gaps before external testing of the updated game.
 20. **Resolve remaining Sha requirements.** Seek expert/product-owner
    verification for the listed open rules and any additional edge cases.

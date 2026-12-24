@@ -172,3 +172,12 @@ single initial-capture reply evaluation. Corners, balance and resilient
 formations are preferences. They grant no additional actions or restricted
 targets. Use paired legal openings to compare policies before assigning any
 future difficulty label. See [benchmark results](14-Sha-Computer-Opponent.md#step-07c-3a-corner-aware-policy).
+
+## DEC-015 - Search engine transitions within bounded iterations
+
+Use the engine's current seat to maximize or minimize. Keep earned captures
+inside the turn, including during openings. Bound hypothetical transitions
+across iterations, preserve only complete results and fall back to the first
+validated proposal. Only confirmed terminal results receive extreme scores.
+Path repetition has no effect on game rules. Keep the existing policies
+independent of [search configuration and difficulty labels](18-Sha-Advanced-Search-and-Difficulty.md).

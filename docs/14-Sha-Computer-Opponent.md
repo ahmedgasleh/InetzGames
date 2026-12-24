@@ -337,19 +337,17 @@ mix. They do not establish mobile responsiveness.
 
 ### Difficulty boundaries
 
-A future session could map approved difficulty options to factories for
-IShaComputerOpponent with immutable settings. Keep Basic, Strategic and
-CornerAware selectable independently until player evaluation supports a
-ranking. Step 07C-3B search requires separate approval. Resolve decision-state
+Step 07C-3B adds [Advanced search](18-Sha-Advanced-Search-and-Difficulty.md)
+and a provisional ShaOpponentFactory mapping. Beginner selects Basic,
+Intermediate selects Strategic and Advanced selects bounded search.
+CornerAware remains directly constructible. Existing policy defaults and
+historical benchmark schedules are unchanged. Resolve decision-state
 taps, concession formatting, Request a Move and opening instructions before
 external testing. No mobile interface or runtime verification is included.
 
 ## Future options requiring separate approval
 
-- Beginner could reuse seeded selection as a baseline.
-- Intermediate could expose the strategic policy after player evaluation.
-- Advanced could explore bounded replies through engine transitions on
-  immutable snapshots, leaving unresolved states without an invented result.
+- A future UI could expose player-tested difficulty labels and device budgets.
 - A human-versus-computer session could assign a seat, accept human input
   and request one proposal each time the engine returns control to that seat.
 - A computer-versus-computer runner could compare policies across paired

@@ -36,7 +36,9 @@ checks and partial Android evidence. Phase 06 experienced-player evaluation
 remains pending. The Sha library provides Basic, Strategic and
 [CornerAware](docs/14-Sha-Computer-Opponent.md#step-07c-3a-corner-aware-policy)
 opponents. The corner policy is an alternative playing style. Strategic won
-more games in their paired comparison. Mobile gameplay remains local and
+more games in their paired comparison. Step 07C-3B adds
+[bounded Advanced search and provisional difficulty mapping](docs/18-Sha-Advanced-Search-and-Difficulty.md).
+The long competitions are opt-in. Mobile gameplay remains local and
 human-controlled. Resolve the [mobile release blockers](docs/17-Sha-Jare-Oodan-and-Concession.md#host-boundaries-and-remaining-questions)
 before distributing updated gameplay to external testers.
 

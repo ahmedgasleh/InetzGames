@@ -59,6 +59,13 @@ opening captures. Additional initial-capture planning ends after the
 opponent's granted reply. Policy configuration stays in the Sha library.
 No application, persistence, transport or external inference service is needed.
 
+Step 07C-3B adds a [search policy and difficulty factory](18-Sha-Advanced-Search-and-Difficulty.md)
+within the same library. AdvancedShaComputerOpponent creates one isolated
+ShaSearchEngine per request. It queries legal actions, submits hypothetical
+actions to ShaGameEngine and evaluates immutable leaves with the existing
+position evaluator. The caller owns scheduling, cancellation and checking
+that a result still belongs to the live turn. No cache crosses selections.
+
 The intended modular design keeps game rules and state transitions in game
 engines that are independent of MAUI, persistence, and networking. The Sha
 project implements approved placement and normal movement transitions,

@@ -26,8 +26,12 @@ internal sealed class ShaPositionEvaluator(ShaGameEngine engine, ShaHeuristicWei
             return Unresolved;
         }
 
-        return Strength(state, player) - Strength(state, player.Opponent());
+        return PositionalScore(state, player);
     }
+
+    // Search owns terminal and cutoff handling, including playable Jare Oodan decisions.
+    internal long PositionalScore(ShaGameState state, ShaPlayerId player) =>
+        Strength(state, player) - Strength(state, player.Opponent());
 
     private long Strength(ShaGameState state, ShaPlayerId player)
     {

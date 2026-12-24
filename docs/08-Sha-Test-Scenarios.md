@@ -308,3 +308,13 @@ OpeningBenchmarkTests keeps the three no-prefix Step 07C-2 comparisons.
 CornerCompetition adds nine paired schedules with four seeded placements.
 See [metrics and reproduction](14-Sha-Computer-Opponent.md#step-07c-3a-corner-aware-policy).
 Win rates and elapsed times are observations, never test thresholds.
+
+### Step 07C-3B advanced search
+
+AdvancedOpponentTests covers immutable inputs, node budgets, deterministic
+replay, interruption, cancellation, compound captures, defensive replies,
+recurring lines, path repetition, Jare Oodan and completed games. Tests
+use an expired budget or a pre-cancelled token rather than a timing threshold.
+ShaReferenceSearchTests compares scores and selected branches against
+exhaustive search on placement, initial captures and opening requests.
+AdvancedBenchmarkTests is opt-in. See [reproduction and results](18-Sha-Advanced-Search-and-Difficulty.md).

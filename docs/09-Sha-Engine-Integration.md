@@ -149,7 +149,11 @@ Pass an optional immutable `ShaHeuristicWeights` to adjust preferences.
 For positional play, assign `IShaComputerOpponent selector = new CornerAwareShaComputerOpponent();`.
 To compare without reply planning pass `new ShaCornerWeights(InitialCaptureLookahead: false)`
 as the first argument. The second optional argument configures the shared
-tactical weights. Use the same dispatch below for all three opponents.
+tactical weights. For search use
+`ShaOpponentFactory.Create(ShaDifficulty.Advanced, search: ShaSearchOptions.Standard)`.
+The concrete AdvancedShaComputerOpponent also returns per-call statistics
+and accepts a cancellation token. [Schedule search off the UI thread](18-Sha-Advanced-Search-and-Difficulty.md)
+and discard stale or cancelled proposals. Use the same dispatch for all four policies.
 Hypothetical captures are discarded. After submitting a movement, query
 the accepted snapshot again if the engine requires a pending capture. Supply
 the configured computer seat even when the current turn belongs to a human.
